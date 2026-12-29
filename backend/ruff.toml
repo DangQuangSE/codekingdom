@@ -1,0 +1,32 @@
+# Mã BE-xx chỉ tới quy tắc trong rules/backend.md
+line-length = 100
+src = ["src"]
+
+[lint]
+select = [
+  "E", "F", "I", "UP", "B", "DTZ", "N", "SIM", "RET", "PT", "PIE",
+  "ANN", "BLE", "C90", "PLR0912", "PLR0913", "PLR0915", "PGH", "T20", "TID251",
+]
+
+[lint.mccabe]
+max-complexity = 8
+
+[lint.pylint]
+max-args = 5
+
+[lint.flake8-tidy-imports.banned-api]
+"datetime.datetime.now".msg = "Nhận `now` làm tham số (BE-12)."
+"datetime.datetime.today".msg = "Nhận `now` làm tham số (BE-12)."
+"time.time".msg = "Nhận `now` làm tham số (BE-12)."
+"random.random".msg = "Nhận một `random.Random` làm tham số (BE-13)."
+"random.choice".msg = "Nhận một `random.Random` làm tham số (BE-13)."
+"random.choices".msg = "Nhận một `random.Random` làm tham số (BE-13)."
+"random.sample".msg = "Nhận một `random.Random` làm tham số (BE-13)."
+"random.shuffle".msg = "Nhận một `random.Random` làm tham số (BE-13)."
+"random.randint".msg = "Nhận một `random.Random` làm tham số (BE-13)."
+
+[lint.per-file-ignores]
+# Nơi duy nhất lấy giờ thật
+"src/codekingdom/api/deps.py" = ["TID251"]
+"tests/**" = ["ANN", "PLR0913"]
+"migrations/**" = ["ANN"]

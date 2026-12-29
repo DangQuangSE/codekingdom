@@ -1,0 +1,33 @@
+[importlinter]
+root_package = codekingdom
+include_external_packages = True
+
+[importlinter:contract:layers]
+name = BE-01 upper layers only call lower layers
+type = layers
+layers =
+    codekingdom.api
+    codekingdom.services
+    codekingdom.db
+    (codekingdom.oracle)
+    codekingdom.core
+
+[importlinter:contract:pure-core]
+name = BE-02 game rules do not know any framework
+type = forbidden
+source_modules =
+    codekingdom.core
+forbidden_modules =
+    fastapi
+    sqlalchemy
+    pydantic
+
+[importlinter:contract:thin-routes]
+name = BE-03 routes do not touch the database
+type = forbidden
+source_modules =
+    codekingdom.api.routes
+forbidden_modules =
+    codekingdom.db
+    sqlalchemy
+allow_indirect_imports = True

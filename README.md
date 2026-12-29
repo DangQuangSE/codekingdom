@@ -33,7 +33,7 @@ Game ở http://localhost:3000, tài liệu API ở http://localhost:8000/api/do
 
 ```bash
 cd backend
-uv run ruff check . && uv run ruff format --check . && uv run lint-imports
+uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run lint-imports
 TEST_DATABASE_URL=postgresql+psycopg://codekingdom:codekingdom@localhost:5434/codekingdom_test uv run pytest
 
 cd ../frontend
