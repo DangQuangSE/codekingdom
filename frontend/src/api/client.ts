@@ -1,0 +1,34 @@
+import createClient from "openapi-fetch";
+import type { components, paths } from "./schema";
+
+type Schemas = components["schemas"];
+export type Kingdom = Schemas["KingdomOut"];
+export type Building = Schemas["BuildingOut"];
+export type Question = Schemas["QuestionOut"];
+export type AnswerResult = Schemas["AnswerOut"];
+
+export const api = createClient<paths>();
+
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+/** Trả về dữ liệu, hoặc ném ApiError để TanStack Query xử lý. */
+export async function unwrap<T>(
+  request: Promise<{ data?: T; error?: unknown; response: Response }>,
+): Promise<T> {
+  const { data, error, response } = await request;
+  if (response.ok) return data as T;
+  const { code, message } = (error ?? {}) as { code?: string; message?: string };
+  throw new ApiError(
+    response.status,
+    code ?? "UNKNOWN",
+    message ?? "Không kết nối được máy chủ. Hãy thử lại.",
+  );
+}
