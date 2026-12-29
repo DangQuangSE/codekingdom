@@ -32,3 +32,12 @@ export async function unwrap<T>(
     message ?? "Không kết nối được máy chủ. Hãy thử lại.",
   );
 }
+
+export function isSignedOut(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 401;
+}
+
+/** Lỗi có chủ đích từ server (401, 409...) thì thử lại cũng vô ích. */
+export function shouldRetry(failureCount: number, error: unknown): boolean {
+  return !(error instanceof ApiError && error.status < 500) && failureCount < 2;
+}

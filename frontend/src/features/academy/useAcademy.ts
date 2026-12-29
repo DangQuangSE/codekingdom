@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { type AnswerResult, api, type Question, unwrap } from "../../api/client";
-import { kingdomKey } from "../kingdom/useKingdom";
+import { queryKeys } from "../../api/queryKeys";
 
 export function useNextQuestion() {
   return useMutation({
@@ -18,6 +18,6 @@ export function useAnswer() {
           body: { answer },
         }),
       ),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: kingdomKey }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.kingdom }),
   });
 }

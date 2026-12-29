@@ -1,0 +1,2 @@
+# Để lệnh dạng `BIEN=giatri lenh` chạy được cả trên Windows
+shellEmulator: true

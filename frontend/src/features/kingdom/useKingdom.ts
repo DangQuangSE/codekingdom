@@ -1,20 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type Building, type Kingdom, unwrap } from "../../api/client";
-
-export const kingdomKey = ["kingdom"];
+import { queryKeys } from "../../api/queryKeys";
 
 export function useKingdom() {
   return useQuery({
-    queryKey: kingdomKey,
+    queryKey: queryKeys.kingdom,
     queryFn: () => unwrap<Kingdom>(api.GET("/api/kingdom")),
-  });
-}
-
-export function useStartGuest() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: () => unwrap(api.POST("/api/session/guest")),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: kingdomKey }),
   });
 }
 
@@ -28,6 +19,6 @@ export function useUpgrade() {
           body: { from_level: level },
         }),
       ),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: kingdomKey }),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.kingdom }),
   });
 }

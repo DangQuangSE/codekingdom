@@ -1,0 +1,54 @@
+import type { FormEvent } from "react";
+import type { Question } from "../../api/client";
+
+type Props = {
+  question: Question;
+  locked: boolean;
+  onAnswer: (answer: string) => void;
+};
+
+export function QuestionCard({ question, locked, onAnswer }: Props) {
+  return (
+    <article>
+      <p className="meta">
+        {question.skill} · {question.difficulty}
+      </p>
+      <p>{question.prompt}</p>
+      {question.code && (
+        <pre>
+          <code>{question.code}</code>
+        </pre>
+      )}
+      {question.options ? (
+        <div className="options">
+          {question.options.map((option) => (
+            <button key={option} type="button" disabled={locked} onClick={() => onAnswer(option)}>
+              {option}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <TypedAnswer locked={locked} onAnswer={onAnswer} />
+      )}
+    </article>
+  );
+}
+
+function TypedAnswer({ locked, onAnswer }: Omit<Props, "question">) {
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    onAnswer(String(new FormData(event.currentTarget).get("answer") ?? ""));
+  }
+
+  return (
+    <form onSubmit={submit}>
+      <label>
+        Kết quả in ra
+        <textarea name="answer" rows={3} required disabled={locked} />
+      </label>
+      <button type="submit" disabled={locked}>
+        Trả lời
+      </button>
+    </form>
+  );
+}

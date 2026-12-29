@@ -25,5 +25,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Type của API phải khớp với openapi.json
         run: pnpm gen:api && git diff --exit-code src/api/schema.d.ts
-      - run: pnpm build
+      - run: pnpm lint
+      - run: pnpm typecheck
       - run: pnpm test
+      - run: pnpm build

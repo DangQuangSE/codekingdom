@@ -5,9 +5,13 @@ __pycache__/
 .ruff_cache/
 .import_linter_cache/
 node_modules/
-dist/
+.next/
+out/
+next-env.d.ts
 *.tsbuildinfo
 # Dữ liệu công khai và model: chỉ commit script tải và số đo
 backend/data/
 *.pt
 *.joblib
+# Cấu hình Claude Code của riêng từng người
+.claude/settings.local.json
