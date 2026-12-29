@@ -1,0 +1,611 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CodeKingdom",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/session/guest": {
+      "post": {
+        "tags": [
+          "session"
+        ],
+        "summary": "Start Guest Session",
+        "description": "Bắt đầu chơi thử. Đang có phiên thì giữ nguyên, để không mất tiến độ.",
+        "operationId": "start_guest_session_api_session_guest_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/kingdom": {
+      "get": {
+        "tags": [
+          "kingdom"
+        ],
+        "summary": "Get Kingdom",
+        "operationId": "get_kingdom_api_kingdom_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KingdomOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/buildings/{name}/upgrade": {
+      "post": {
+        "tags": [
+          "kingdom"
+        ],
+        "summary": "Upgrade Building",
+        "operationId": "upgrade_building_api_buildings__name__upgrade_post",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Building"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpgradeIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KingdomOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/questions/next": {
+      "post": {
+        "tags": [
+          "quiz"
+        ],
+        "summary": "Next Question",
+        "operationId": "next_question_api_questions_next_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuestionOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/attempts/{attempt_id}/answer": {
+      "post": {
+        "tags": [
+          "quiz"
+        ],
+        "summary": "Answer Question",
+        "operationId": "answer_question_api_attempts__attempt_id__answer_post",
+        "parameters": [
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Attempt Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnswerOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Api Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnswerIn": {
+        "properties": {
+          "answer": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Answer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "answer"
+        ],
+        "title": "AnswerIn"
+      },
+      "AnswerOut": {
+        "properties": {
+          "is_correct": {
+            "type": "boolean",
+            "title": "Is Correct"
+          },
+          "correct_answer": {
+            "type": "string",
+            "title": "Correct Answer"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "gold_earned": {
+            "type": "integer",
+            "title": "Gold Earned"
+          },
+          "knowledge_earned": {
+            "type": "integer",
+            "title": "Knowledge Earned"
+          },
+          "combo": {
+            "type": "integer",
+            "title": "Combo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "is_correct",
+          "correct_answer",
+          "explanation",
+          "gold_earned",
+          "knowledge_earned",
+          "combo"
+        ],
+        "title": "AnswerOut"
+      },
+      "Building": {
+        "type": "string",
+        "enum": [
+          "town_hall",
+          "academy",
+          "treasury"
+        ],
+        "title": "Building"
+      },
+      "BuildingOut": {
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Building"
+          },
+          "level": {
+            "type": "integer",
+            "title": "Level"
+          },
+          "upgrade_cost": {
+            "type": "integer",
+            "title": "Upgrade Cost"
+          },
+          "level_capped": {
+            "type": "boolean",
+            "title": "Level Capped"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "level",
+          "upgrade_cost",
+          "level_capped"
+        ],
+        "title": "BuildingOut"
+      },
+      "Difficulty": {
+        "type": "string",
+        "enum": [
+          "EASY",
+          "MEDIUM",
+          "HARD"
+        ],
+        "title": "Difficulty"
+      },
+      "ErrorOut": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorOut"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "KingdomOut": {
+        "properties": {
+          "gold": {
+            "type": "integer",
+            "title": "Gold"
+          },
+          "gold_rate_per_hour": {
+            "type": "integer",
+            "title": "Gold Rate Per Hour"
+          },
+          "gold_capacity": {
+            "type": "integer",
+            "title": "Gold Capacity"
+          },
+          "knowledge_points": {
+            "type": "integer",
+            "title": "Knowledge Points"
+          },
+          "combo": {
+            "type": "integer",
+            "title": "Combo"
+          },
+          "buildings": {
+            "items": {
+              "$ref": "#/components/schemas/BuildingOut"
+            },
+            "type": "array",
+            "title": "Buildings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "gold",
+          "gold_rate_per_hour",
+          "gold_capacity",
+          "knowledge_points",
+          "combo",
+          "buildings"
+        ],
+        "title": "KingdomOut"
+      },
+      "QuestionKind": {
+        "type": "string",
+        "enum": [
+          "knowledge",
+          "output"
+        ],
+        "title": "QuestionKind"
+      },
+      "QuestionOut": {
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Attempt Id"
+          },
+          "skill": {
+            "type": "string",
+            "title": "Skill"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/QuestionKind"
+          },
+          "difficulty": {
+            "$ref": "#/components/schemas/Difficulty"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "options": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Options",
+            "description": "null nghĩa là người chơi tự gõ đáp án"
+          }
+        },
+        "type": "object",
+        "required": [
+          "attempt_id",
+          "skill",
+          "kind",
+          "difficulty",
+          "prompt",
+          "code",
+          "options"
+        ],
+        "title": "QuestionOut",
+        "description": "Không thêm đáp án hay lời giải thích vào đây: người chơi đọc được toàn bộ JSON này."
+      },
+      "UpgradeIn": {
+        "properties": {
+          "from_level": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "From Level"
+          }
+        },
+        "type": "object",
+        "required": [
+          "from_level"
+        ],
+        "title": "UpgradeIn"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
