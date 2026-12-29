@@ -1,0 +1,50 @@
+[project]
+name = "codekingdom"
+version = "0.1.0"
+description = "Web game ôn Python và SQL"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.14",
+  "fastapi>=0.121",
+  "psycopg[binary]>=3.2",
+  "pydantic-settings>=2.7",
+  "sqlalchemy>=2.0.36",
+  "uvicorn>=0.32",
+]
+
+[dependency-groups]
+dev = ["httpx2", "import-linter>=2.1", "pytest>=8.3", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codekingdom"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+markers = ["db: cần PostgreSQL thật"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "DTZ"]
+
+[tool.importlinter]
+root_package = "codekingdom"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Lớp trên chỉ gọi xuống lớp dưới"
+type = "layers"
+layers = ["codekingdom.api", "codekingdom.services", "codekingdom.db", "codekingdom.core"]
+
+[[tool.importlinter.contracts]]
+name = "Luật game không biết framework"
+type = "forbidden"
+source_modules = ["codekingdom.core"]
+forbidden_modules = ["fastapi", "sqlalchemy", "pydantic"]
