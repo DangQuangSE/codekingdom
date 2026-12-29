@@ -56,6 +56,7 @@ cd ../frontend && pnpm gen:api
 ## Quy tắc code
 
 Đọc [rules/backend.md](rules/backend.md) hoặc [rules/frontend.md](rules/frontend.md) trước khi sửa phần tương ứng.
+Đọc [rules/commit.md](rules/commit.md) trước khi commit.
 
 Khi dùng Claude Code, mở nó tại thư mục gốc của repo để hook chạy. Hook sẽ:
 

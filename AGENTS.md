@@ -19,6 +19,12 @@ Read; đọc bằng `cat` thì hook không ghi nhận.
 2. Đọc lại diff, đối chiếu quy tắc, sửa hết vi phạm.
 3. Báo cáo: quy tắc nào từng bị vi phạm và đã sửa, test nào chưa chạy được.
 
+## Bắt buộc trước khi commit
+
+Chỉ commit khi người dùng yêu cầu. Đọc toàn bộ `rules/commit.md` trước khi commit; hook không kiểm tra bước này.
+
+## Không lách luật
+
 Không sửa `rules/`, `.claude/` hay cấu hình lint để hết báo lỗi. Thấy quy tắc sai thì hỏi người dùng.
 
-Claude Code có hook tự động chặn nếu bỏ qua các bước trên. Công cụ AI khác phải tự tuân thủ.
+Claude Code có hook tự động chặn nếu bỏ qua việc đọc quy tắc code hoặc kiểm tra sau khi xong chức năng. Công cụ AI khác phải tự tuân thủ.
