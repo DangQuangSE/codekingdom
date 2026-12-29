@@ -1,0 +1,67 @@
+# CodeKingdom
+
+Web game ôn Python và SQL: trả lời câu hỏi để xây thành trì. Thiết kế đầy đủ nằm ở
+[docs/game-design.md](docs/game-design.md).
+
+## Cần cài
+
+[uv](https://docs.astral.sh/uv/getting-started/installation/), Node.js 22.13 trở lên, pnpm 11 và Docker.
+
+## Chạy trên máy
+
+```bash
+docker compose up -d
+
+cd backend
+uv sync
+uv run alembic upgrade head
+uv run uvicorn codekingdom.api.app:app --reload
+```
+
+Mở terminal thứ hai:
+
+```bash
+cd frontend
+pnpm install
+pnpm dev          # dùng backend thật
+pnpm dev:mock     # dùng API giả, không cần backend hay Docker
+```
+
+Game ở http://localhost:5173, tài liệu API ở http://localhost:8000/api/docs.
+
+## Kiểm tra trước khi tạo pull request
+
+```bash
+cd backend
+uv run ruff check . && uv run ruff format --check . && uv run lint-imports
+TEST_DATABASE_URL=postgresql+psycopg://codekingdom:codekingdom@localhost:5434/codekingdom_test uv run pytest
+
+cd ../frontend
+pnpm build && pnpm test
+```
+
+Không đặt `TEST_DATABASE_URL` thì các test cần database bị bỏ qua. CI luôn chạy đủ.
+
+Trên PowerShell, đặt biến bằng `$env:TEST_DATABASE_URL = "..."` rồi chạy `uv run pytest`.
+
+## Khi đổi API
+
+Sửa `backend/src/codekingdom/api/`, rồi sinh lại hai file sau và commit cùng nhau:
+
+```bash
+cd backend && uv run python -m codekingdom.api.export_openapi
+cd ../frontend && pnpm gen:api
+```
+
+## Cấu trúc
+
+| Thư mục | Nội dung |
+|---|---|
+| `backend/src/codekingdom/core` | Luật game, Python thuần. Hàm nhận `now` thay vì tự lấy giờ |
+| `backend/src/codekingdom/db` | Bảng dữ liệu và kết nối |
+| `backend/src/codekingdom/services` | Mỗi thao tác của người chơi: khóa dòng, áp luật, commit |
+| `backend/src/codekingdom/api` | Route và khuôn dạng JSON, không chứa luật game |
+| `frontend/src/features` | Mỗi màn hình một thư mục |
+| `frontend/src/mocks` | API giả |
+
+`import-linter` chặn việc gọi ngược từ lớp dưới lên lớp trên.
