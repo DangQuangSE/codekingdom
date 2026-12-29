@@ -68,7 +68,8 @@ def upgrade_building(
 
 
 def _level(kingdom: Kingdom, building: Building) -> int:
-    return getattr(kingdom, f"{building.value}_level")
+    level: int = getattr(kingdom, f"{building.value}_level")
+    return level
 
 
 def _settled_gold(kingdom: Kingdom, now: datetime) -> GoldState:
