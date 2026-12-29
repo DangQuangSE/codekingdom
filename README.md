@@ -27,7 +27,7 @@ pnpm dev          # dùng backend thật
 pnpm dev:mock     # dùng API giả, không cần backend hay Docker
 ```
 
-Game ở http://localhost:5173, tài liệu API ở http://localhost:8000/api/docs.
+Game ở http://localhost:3000, tài liệu API ở http://localhost:8000/api/docs.
 
 ## Kiểm tra trước khi tạo pull request
 
@@ -37,7 +37,7 @@ uv run ruff check . && uv run ruff format --check . && uv run lint-imports
 TEST_DATABASE_URL=postgresql+psycopg://codekingdom:codekingdom@localhost:5434/codekingdom_test uv run pytest
 
 cd ../frontend
-pnpm build && pnpm test
+pnpm lint && pnpm typecheck && pnpm test && pnpm build
 ```
 
 Không đặt `TEST_DATABASE_URL` thì các test cần database bị bỏ qua. CI luôn chạy đủ.
@@ -61,6 +61,7 @@ cd ../frontend && pnpm gen:api
 | `backend/src/codekingdom/db` | Bảng dữ liệu và kết nối |
 | `backend/src/codekingdom/services` | Mỗi thao tác của người chơi: khóa dòng, áp luật, commit |
 | `backend/src/codekingdom/api` | Route và khuôn dạng JSON, không chứa luật game |
+| `frontend/src/app` | Trang Next.js, ghép các màn hình lại. Build ra file tĩnh, không có server Node |
 | `frontend/src/features` | Mỗi màn hình một thư mục |
 | `frontend/src/mocks` | API giả |
 

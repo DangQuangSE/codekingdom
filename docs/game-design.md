@@ -217,7 +217,7 @@ Bốn dòng đầu đo trên cùng một tập test của dữ liệu công khai
 |---|---|
 | Backend | FastAPI, SQLAlchemy, Alembic, Pydantic |
 | Cơ sở dữ liệu | PostgreSQL |
-| Frontend | React, TypeScript, Vite, TanStack Query |
+| Frontend | Next.js (xuất file tĩnh), TypeScript, TanStack Query |
 | Nối frontend với backend | JSON API, type của frontend sinh từ OpenAPI, dữ liệu giả bằng MSW |
 | Trận Boss | Frontend hỏi lại trạng thái mỗi 2 giây, không cần WebSocket |
 | Tìm kiếm embedding | NumPy, chạy ngoại tuyến. Vài nghìn đoạn tài liệu nên chưa cần pgvector |
@@ -243,8 +243,9 @@ codekingdom/
 │   ├── training/            # huấn luyện, đánh giá (tuần 5)
 │   ├── openapi.json         # hợp đồng API, sinh từ code
 │   └── tests/
-├── frontend/                # React
+├── frontend/                # Next.js
 │   └── src/
+│       ├── app/             # trang, ghép các màn hình
 │       ├── api/             # type sinh từ openapi.json
 │       ├── features/        # mỗi màn hình một thư mục
 │       └── mocks/           # API giả để làm giao diện trước
@@ -255,6 +256,7 @@ codekingdom/
 
 * Lớp trên chỉ gọi xuống lớp dưới: `api` -> `services` -> `db` -> `core`. CI kiểm tra bằng import-linter.
 * `core/` và `oracle/` không import FastAPI hay SQLAlchemy, nên test rất nhanh. `training/` dùng chung đúng file Elo với game.
+* Next.js chỉ làm giao diện, không viết Route Handler hay Server Action. Luật game chỉ nằm ở backend.
 * Server không cài PyTorch hay Transformers.
 * Frontend không tự tính thưởng. Vàng và combo luôn lấy từ server.
 
