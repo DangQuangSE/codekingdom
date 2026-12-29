@@ -53,6 +53,16 @@ cd backend && uv run python -m codekingdom.api.export_openapi
 cd ../frontend && pnpm gen:api
 ```
 
+## Quy tắc code
+
+Đọc [rules/backend.md](rules/backend.md) hoặc [rules/frontend.md](rules/frontend.md) trước khi sửa phần tương ứng.
+
+Khi dùng Claude Code, mở nó tại thư mục gốc của repo để hook chạy. Hook sẽ:
+
+- chặn việc sửa code khi AI chưa đọc file quy tắc;
+- chạy kiểm tra và yêu cầu AI tự review mỗi khi xong một chức năng;
+- hỏi bạn trước khi AI sửa quy tắc, hook hoặc cấu hình lint.
+
 ## Cấu trúc
 
 | Thư mục | Nội dung |
