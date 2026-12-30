@@ -10,6 +10,10 @@ class Difficulty(StrEnum):
 BASE_GOLD = {Difficulty.EASY: 10, Difficulty.MEDIUM: 20, Difficulty.HARD: 35}
 KNOWLEDGE_POINTS = {Difficulty.EASY: 1, Difficulty.MEDIUM: 2, Difficulty.HARD: 3}
 
+# Thưởng thêm khi vá xong một bug, bằng một câu HARD và không nhân combo.
+PATCH_GOLD = BASE_GOLD[Difficulty.HARD]
+PATCH_KNOWLEDGE = KNOWLEDGE_POINTS[Difficulty.HARD]
+
 
 def combo_multiplier(streak: int) -> int:
     """`streak` tính cả câu vừa trả lời đúng."""
