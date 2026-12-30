@@ -1,7 +1,10 @@
-import { useStartGuest } from "./useStartGuest";
+import { useState } from "react";
+import { LogInForm } from "./AccountForms";
+import { useStartGuest } from "./useSession";
 
 export function StartPanel() {
   const startGuest = useStartGuest();
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
 
   return (
     <section className="panel">
@@ -15,6 +18,15 @@ export function StartPanel() {
         Chơi thử ngay
       </button>
       {startGuest.error && <p role="alert">{startGuest.error.message}</p>}
+      <button
+        type="button"
+        className="link"
+        aria-expanded={isLoggingIn}
+        onClick={() => setIsLoggingIn(!isLoggingIn)}
+      >
+        Đã có tài khoản? Đăng nhập
+      </button>
+      {isLoggingIn && <LogInForm />}
     </section>
   );
 }

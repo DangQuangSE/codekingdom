@@ -2,6 +2,8 @@
 import { http, HttpResponse } from "msw";
 import { setupWorker } from "msw/browser";
 import type { AnswerResult, Kingdom, Question } from "../api/client";
+import { isSignedIn, sessionHandlers } from "./session";
+import { refuse } from "./refuse";
 
 const kingdom: Kingdom = {
   gold: 5000,
@@ -48,10 +50,6 @@ const questions: MockQuestion[] = [
 ];
 let asked = 0;
 
-function refuse(status: number, code: string, message: string) {
-  return HttpResponse.json({ code, message }, { status });
-}
-
 /** Khác backend thật: nâng Tòa Thị Chính không cần chuỗi câu hỏi, để xem được hiệu ứng nâng cấp. */
 function upgrade(name: unknown) {
   const building = kingdom.buildings.find((candidate) => candidate.name === name);
@@ -71,8 +69,10 @@ function upgrade(name: unknown) {
 }
 
 const worker = setupWorker(
-  http.post("/api/session/guest", () => new HttpResponse(null, { status: 204 })),
-  http.get("/api/kingdom", () => HttpResponse.json(kingdom)),
+  ...sessionHandlers,
+  http.get("/api/kingdom", () =>
+    isSignedIn() ? HttpResponse.json(kingdom) : refuse(401, "NOT_SIGNED_IN", "Hãy bắt đầu chơi."),
+  ),
   http.post("/api/buildings/:name/upgrade", ({ params }) => upgrade(params.name)),
   http.post("/api/questions/next", () =>
     HttpResponse.json(questions[asked++ % questions.length]?.question),

@@ -2,6 +2,8 @@ import createClient from "openapi-fetch";
 import type { components, paths } from "./schema";
 
 type Schemas = components["schemas"];
+export type SessionInfo = Schemas["SessionOut"];
+export type Credentials = Schemas["CredentialsIn"];
 export type Kingdom = Schemas["KingdomOut"];
 export type Building = Schemas["BuildingOut"];
 export type Question = Schemas["QuestionOut"];
