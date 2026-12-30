@@ -1,9 +1,12 @@
 from datetime import timedelta
 
 import pytest
+from fastapi.testclient import TestClient
 
+from codekingdom.api.app import app
 from codekingdom.core.quiz.enums import Difficulty
 from codekingdom.core.skills.enums import Skill
+from codekingdom.services.content import supply as supply_module
 from codekingdom.services.content.constants import LOW_SUPPLY
 from codekingdom.services.content.supply import measure_supply
 
@@ -44,3 +47,19 @@ def test_players_who_left_are_not_counted(db, player, add_questions, clock):
     add_questions(1)
     answer_one(player)
     assert python_types(db, clock.now + timedelta(days=31)).players == 0
+
+
+def test_only_the_latest_players_are_measured(db, player, add_questions, clock, monkeypatch):
+    add_questions(LOW_SUPPLY, difficulty_rating=1150)
+    answer_one(player)
+    clock.advance(days=8)
+    with TestClient(app) as newcomer:
+        newcomer.post("/api/session/guest")
+        answer_one(newcomer)
+    clock.advance(minutes=1)
+    # Người cũ đã đủ 7 ngày nên không thiếu câu, người mới thì thiếu.
+    everyone = python_types(db, clock.now)
+    assert (everyone.players, everyone.running_out) == (2, 1)
+    monkeypatch.setattr(supply_module, "MAX_REPORTED_PLAYERS", 1)
+    latest = python_types(db, clock.now)
+    assert (latest.players, latest.running_out) == (1, 1)

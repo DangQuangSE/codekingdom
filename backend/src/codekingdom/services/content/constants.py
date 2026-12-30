@@ -20,9 +20,13 @@ NO_FILES = "Không thấy file .jsonl nào trong {folder}\n"
 SYNC_SUMMARY = "Thêm {added}, cập nhật {updated}, gỡ {retired} câu.\n"
 
 ACTIVE_WINDOW = timedelta(days=30)
-MAX_REPORTED_RATINGS = 10_000
+MAX_REPORTED_PLAYERS = 1000
+MAX_REPORTED_QUESTIONS = 10_000
 LOW_SUPPLY = 5
 
 SUPPLY_HEADER = "Kỹ năng            Dễ  Vừa  Khó  Người chơi  Sắp hết câu\n"
 SUPPLY_ROW = "{skill:<17}{easy:>4}{medium:>5}{hard:>5}{players:>12}{running_out:>13}\n"
-SUPPLY_NOTE = "Sắp hết câu: số người còn dưới {low} câu vừa sức chưa gặp trong {days} ngày.\n"
+SUPPLY_NOTE = (
+    "Sắp hết câu: số người còn dưới {low} câu vừa sức chưa gặp trong {days} ngày.\n"
+    "Tính trên tối đa {players} người trả lời gần đây nhất.\n"
+)
