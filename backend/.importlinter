@@ -17,6 +17,7 @@ name = BE-02 game rules do not know any framework
 type = forbidden
 source_modules =
     codekingdom.core
+    codekingdom.oracle
 forbidden_modules =
     fastapi
     sqlalchemy
