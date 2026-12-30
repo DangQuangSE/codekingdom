@@ -7,7 +7,7 @@ import pytest
 
 from codekingdom.core.skills import Skill
 from codekingdom.oracle.elo import Ratings, probability, update
-from codekingdom.oracle.selection import Candidate, choose_question
+from codekingdom.oracle.selection import Candidate, choose_question, choose_review
 
 NOW = datetime(2026, 1, 31, tzinfo=UTC)
 TYPES, JOIN, NULL = Skill.PYTHON_TYPES, Skill.SQL_JOIN, Skill.SQL_NULL
@@ -112,3 +112,19 @@ def test_players_of_different_levels_get_different_questions():
 def test_players_of_every_level_succeed_about_seventy_percent(true_skill):
     answers = [is_correct for seed in range(20) for _, is_correct in simulate(true_skill, seed)]
     assert sum(answers) / len(answers) == pytest.approx(0.7, abs=0.05)
+
+
+def test_review_asks_a_similar_question_of_the_same_skill():
+    original = candidate(1, 1, difficulty=1300)
+    others = [
+        candidate(2, difficulty=1000),
+        candidate(3, difficulty=1320),
+        candidate(4, skill=JOIN, difficulty=1300),
+    ]
+    assert choose_review([original, *others], original, 1200, NOW).question_id.int == 3
+
+
+def test_review_falls_back_to_the_original_question():
+    original = candidate(1, 1)
+    assert choose_review([original], original, 1200, NOW).question_id.int == 1
+    assert choose_review([], original, 1200, NOW).question_id.int == 1

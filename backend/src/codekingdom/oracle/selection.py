@@ -55,6 +55,20 @@ def choose_question(
     return Choice(chosen.question_id, _probability(chosen, skills), is_random=False)
 
 
+def choose_review(
+    candidates: Sequence[Candidate], original: Candidate, skill: float, now: datetime
+) -> Choice:
+    """Câu cùng kỹ năng, chưa gặp gần đây, có độ khó gần nhất với câu đã trả lời sai."""
+    in_skill = [candidate for candidate in candidates if candidate.skill == original.skill]
+    allowed = _not_recent(_without_repeated_templates(in_skill, now) or [original], now)
+    chosen = min(allowed, key=lambda candidate: abs(candidate.difficulty - original.difficulty))
+    return Choice(
+        chosen.question_id,
+        probability(Ratings(skill, chosen.difficulty), chosen.guess),
+        is_random=False,
+    )
+
+
 def _pick_skill(
     available: Sequence[Skill], skills: Mapping[Skill, float], rng: random.Random
 ) -> Skill:
