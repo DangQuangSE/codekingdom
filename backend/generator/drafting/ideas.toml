@@ -1,0 +1,193 @@
+# Ý tưởng để LLM viết mẫu câu, mỗi ý kiểm tra đúng một chỗ dễ nhầm.
+
+[[ideas]]
+key = "py-types-bool-is-int"
+skill = "python_types"
+trap = "bool is a subclass of int: True adds as 1 and False as 0, for example when summing comparisons."
+source = "https://docs.python.org/3/library/stdtypes.html"
+
+[[ideas]]
+key = "py-types-list-alias"
+skill = "python_types"
+trap = "Two names can refer to the same list: += and append change it for both names, while a = a + [...] makes a new list."
+source = "https://docs.python.org/3/faq/programming.html"
+
+[[ideas]]
+key = "py-types-round-half-even"
+skill = "python_types"
+trap = "round() sends a value exactly halfway between two integers to the even one, so round(0.5) is 0 and round(2.5) is 2."
+source = "https://docs.python.org/3/library/functions.html"
+
+[[ideas]]
+key = "py-types-slice-bounds"
+skill = "python_types"
+trap = "A slice that goes past the end does not raise an error, and a negative step walks backwards."
+source = "https://docs.python.org/3/tutorial/introduction.html"
+
+[[ideas]]
+key = "py-functions-mutable-default"
+skill = "python_functions"
+trap = "A mutable default argument is created once, when the function is defined, and is shared by later calls."
+source = "https://docs.python.org/3/tutorial/controlflow.html"
+
+[[ideas]]
+key = "py-functions-late-closure"
+skill = "python_functions"
+trap = "Functions created in a loop look the loop variable up when they are called, so they all see its last value."
+source = "https://docs.python.org/3/faq/programming.html"
+
+[[ideas]]
+key = "py-functions-rebinding"
+skill = "python_functions"
+trap = "Rebinding a parameter inside a function does not affect the caller, but mutating the object it refers to does."
+source = "https://docs.python.org/3/tutorial/controlflow.html"
+
+[[ideas]]
+key = "py-functions-decorator-order"
+skill = "python_functions"
+trap = "Stacked decorators are applied from the bottom up, so the top one wraps everything else."
+source = "https://docs.python.org/3/reference/compound_stmts.html"
+
+[[ideas]]
+key = "py-classes-shared-list"
+skill = "python_classes"
+trap = "A list stored as a class attribute is shared by all instances, unless an instance assigns its own attribute."
+source = "https://docs.python.org/3/tutorial/classes.html"
+
+[[ideas]]
+key = "py-classes-super-order"
+skill = "python_classes"
+trap = "With multiple inheritance, super() follows the method resolution order, so a sibling class can run before the common base."
+source = "https://docs.python.org/3/tutorial/classes.html"
+
+[[ideas]]
+key = "py-classes-equality"
+skill = "python_classes"
+trap = "== calls __eq__, while 'is' compares identity, so two different objects can be equal but not the same."
+source = "https://docs.python.org/3/reference/datamodel.html"
+
+[[ideas]]
+key = "py-classes-str-repr"
+skill = "python_classes"
+trap = "print(obj) uses __str__, but printing a list that contains obj uses its __repr__."
+source = "https://docs.python.org/3/reference/datamodel.html"
+
+[[ideas]]
+key = "py-iterators-used-up"
+skill = "python_iterators"
+trap = "A generator can be consumed only once: a second pass over it gives nothing."
+source = "https://docs.python.org/3/tutorial/classes.html"
+
+[[ideas]]
+key = "py-iterators-zip-leftover"
+skill = "python_iterators"
+trap = "zip() stops at the shortest input, and it has already taken one extra item from a longer iterator that comes before it."
+source = "https://docs.python.org/3/library/functions.html"
+
+[[ideas]]
+key = "py-iterators-lazy-body"
+skill = "python_iterators"
+trap = "Calling a generator function runs none of its body; the body runs step by step on each next()."
+source = "https://docs.python.org/3/reference/expressions.html"
+
+[[ideas]]
+key = "py-iterators-any-stops"
+skill = "python_iterators"
+trap = "any() stops at the first true item, so the shared iterator still holds the items after it."
+source = "https://docs.python.org/3/library/functions.html"
+
+[[ideas]]
+key = "sql-join-left-where"
+skill = "sql_join"
+trap = "A WHERE condition on a column of the right table removes the unmatched rows of a LEFT JOIN, because the column is NULL there."
+source = "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+
+[[ideas]]
+key = "sql-join-left-on"
+skill = "sql_join"
+trap = "An extra condition in the ON clause of a LEFT JOIN never removes left rows; those rows get NULL instead."
+source = "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+
+[[ideas]]
+key = "sql-join-null-keys"
+skill = "sql_join"
+trap = "Join keys that are NULL never match each other, so those rows are missing from an INNER JOIN."
+source = "https://www.postgresql.org/docs/current/functions-comparison.html"
+
+[[ideas]]
+key = "sql-join-left-count"
+skill = "sql_join"
+trap = "After a LEFT JOIN with GROUP BY, count(*) gives 1 for an unmatched left row, while count(right column) gives 0."
+source = "https://www.postgresql.org/docs/current/tutorial-agg.html"
+
+[[ideas]]
+key = "sql-group-having"
+skill = "sql_group_by"
+trap = "HAVING filters whole groups after aggregation, for example by their count or sum."
+source = "https://www.postgresql.org/docs/current/tutorial-agg.html"
+
+[[ideas]]
+key = "sql-group-null-group"
+skill = "sql_group_by"
+trap = "GROUP BY puts all rows whose key is NULL into one group."
+source = "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+
+[[ideas]]
+key = "sql-group-count-distinct"
+skill = "sql_group_by"
+trap = "count(DISTINCT column) counts different non-NULL values, unlike count(column) and count(*)."
+source = "https://www.postgresql.org/docs/current/sql-expressions.html"
+
+[[ideas]]
+key = "sql-group-empty-input"
+skill = "sql_group_by"
+trap = "An aggregate without GROUP BY returns one row even when no rows match: count gives 0 and sum gives NULL."
+source = "https://www.postgresql.org/docs/current/functions-aggregate.html"
+
+[[ideas]]
+key = "sql-null-not-in"
+skill = "sql_null"
+trap = "x NOT IN (list) is never true when the list contains NULL, so counting the matching rows gives 0."
+source = "https://www.postgresql.org/docs/current/functions-subquery.html"
+
+[[ideas]]
+key = "sql-null-not-equal"
+skill = "sql_null"
+trap = "WHERE column <> value also drops the rows where the column is NULL, because the comparison gives NULL."
+source = "https://www.postgresql.org/docs/current/functions-comparison.html"
+
+[[ideas]]
+key = "sql-null-average"
+skill = "sql_null"
+trap = "avg(column) ignores NULL, so it can differ from sum(column) / count(*)."
+source = "https://www.postgresql.org/docs/current/functions-aggregate.html"
+
+[[ideas]]
+key = "sql-null-sort-position"
+skill = "sql_null"
+trap = "PostgreSQL puts NULL last when sorting ascending and first when sorting descending, unless NULLS FIRST or NULLS LAST is given."
+source = "https://www.postgresql.org/docs/current/queries-order.html"
+
+[[ideas]]
+key = "sql-window-rank-ties"
+skill = "sql_window"
+trap = "rank() leaves a gap after ties, dense_rank() does not."
+source = "https://www.postgresql.org/docs/current/functions-window.html"
+
+[[ideas]]
+key = "sql-window-peers"
+skill = "sql_window"
+trap = "sum(...) OVER (ORDER BY x) uses a RANGE frame by default, so rows with an equal x all get the same running total."
+source = "https://www.postgresql.org/docs/current/sql-expressions.html"
+
+[[ideas]]
+key = "sql-window-lag-partition"
+skill = "sql_window"
+trap = "lag() restarts in each partition: the first row of each partition gets NULL."
+source = "https://www.postgresql.org/docs/current/functions-window.html"
+
+[[ideas]]
+key = "sql-window-last-value"
+skill = "sql_window"
+trap = "last_value() with ORDER BY sees only up to the current row by default, not the end of the partition."
+source = "https://www.postgresql.org/docs/current/functions-window.html"

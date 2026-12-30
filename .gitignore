@@ -13,6 +13,8 @@ next-env.d.ts
 *.tsbuildinfo
 # Dữ liệu công khai và model: chỉ commit script tải và số đo
 backend/data/
+# Mẫu câu LLM vừa viết, chưa ai duyệt
+backend/generator/drafts/
 *.pt
 *.joblib
 # Cấu hình Claude Code của riêng từng người
