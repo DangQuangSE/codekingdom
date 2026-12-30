@@ -34,17 +34,12 @@ def draft_all(
     def draft(idea: Idea) -> str:
         topic = TOPIC_OF[idea.skill]
         try:
-            drafted = draft_template(idea, examples[topic], model, sandboxes[topic])
+            template = draft_template(idea, examples[topic], model, sandboxes[topic])
         except DraftRefusedError as error:
             return REFUSED.format(key=idea.key, problems=error)
         # Ghi ngay từng mẫu, để dừng giữa chừng không mất các mẫu đã viết.
-        write_template(drafted.template, folder)
-        return DRAFTED.format(
-            key=idea.key,
-            variants=len(drafted.template.variants),
-            right_share=drafted.right_share,
-            difficulty=drafted.template.difficulty,
-        )
+        write_template(template, folder)
+        return DRAFTED.format(key=idea.key, variants=len(template.variants))
 
     with ThreadPoolExecutor(PARALLEL_QUESTIONS) as pool:
         for line in pool.map(draft, ideas):

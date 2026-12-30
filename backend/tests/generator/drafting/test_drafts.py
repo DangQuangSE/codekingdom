@@ -21,14 +21,11 @@ GOOD = Draft(
 
 
 class FakeModel:
-    def __init__(self, drafts, guesses=("wrong",)):
+    def __init__(self, drafts):
         self.drafts = list(drafts)
-        self.guesses = guesses
         self.requests = []
 
     def ask(self, question, shape):
-        if shape is not Draft:
-            return shape(steps="", output=self.guesses[question.seed % len(self.guesses)])
         self.requests.append(question.text)
         draft = self.drafts.pop(0) if self.drafts else None
         if draft is None:
@@ -48,23 +45,14 @@ def draft(model):
 
 
 def test_a_good_draft_becomes_a_template():
-    drafted = draft(FakeModel([GOOD], guesses=("7", "8", "9")))
-    template = drafted.template
+    template = draft(FakeModel([GOOD]))
     assert (template.key, template.skill, template.source) == ("py-add", IDEA.skill, IDEA.source)
     assert [variant.values["a"] for variant in template.variants] == [0, 1, 2, 3]
-    assert all(set(variant.distractors) == {"7", "8", "9"} for variant in template.variants)
-    assert template.difficulty == "HARD"
-    assert drafted.right_share == 0
-
-
-def test_only_wrong_guesses_become_distractors():
-    first = draft(FakeModel([GOOD], guesses=("1", "7"))).template.variants[0]
-    assert first.distractors == ["7"]
 
 
 def test_a_broken_variant_is_left_out():
     variants = [*GOOD.variants, {"a": "bad"}]
-    template = draft(FakeModel([GOOD.model_copy(update={"variants": variants})])).template
+    template = draft(FakeModel([GOOD.model_copy(update={"variants": variants})]))
     assert len(template.variants) == 4
 
 
@@ -79,7 +67,7 @@ def test_a_broken_variant_is_left_out():
 )
 def test_the_next_attempt_is_told_what_was_wrong(refused, reason):
     model = FakeModel([refused, GOOD])
-    assert draft(model).template.key == "py-add"
+    assert draft(model).key == "py-add"
     first, second = model.requests
     assert reason not in first
     assert reason in second

@@ -53,6 +53,8 @@ Write a corrected template.
 """
 
 TOO_FEW_VARIANTS = "chỉ có {count} biến thể dùng được"
-DRAFTED = "{key}: {variants} biến thể, LLM đoán đúng {right_share:.0%}, gợi ý {difficulty}\n"
+DRAFTED = "{key}: {variants} biến thể\n"
+GUESSED = "{key}: LLM đoán đúng {right_share:.0%}, gợi ý {difficulty}\n"
+NO_DRAFTS = "Không có bản nháp nào trong {folder}.\n"
 REFUSED = "{key}: không viết được, {problems}\n"
 NOTHING_LEFT = "Mọi ý tưởng đã có mẫu câu.\n"

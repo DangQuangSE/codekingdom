@@ -2,17 +2,11 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from codekingdom.core.skills.constants import TOPIC_OF
+from generator.drafting.checked import CheckedVariant
 from generator.guessing.guesses import guess_output, pick_distractors, suggest_difficulty
 from generator.llm.client import LanguageModel
 from generator.variants.constants import DISTRACTOR_COUNT
-from generator.variants.templates import QuestionTemplate, Variant
-
-
-@dataclass(frozen=True)
-class CheckedVariant:
-    variant: Variant
-    code: str
-    answer: str
+from generator.variants.templates import QuestionTemplate
 
 
 @dataclass(frozen=True)
