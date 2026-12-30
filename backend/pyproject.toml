@@ -18,6 +18,7 @@ dev = [
     "httpx2",
     "import-linter>=2.1",
     "mypy>=2.5.0",
+    "numpy>=2.2",
     "pytest>=8.3",
     "ruff>=0.8",
 ]
@@ -36,5 +37,5 @@ addopts = "--import-mode=importlib"
 markers = ["db: cần PostgreSQL thật", "docker: cần Docker để chạy sandbox"]
 
 [tool.mypy]
-files = ["src", "generator"]
+files = ["src", "generator", "training"]
 strict = true
