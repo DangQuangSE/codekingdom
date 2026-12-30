@@ -30,6 +30,8 @@ pnpm dev:mock     # dùng API giả, không cần backend hay Docker
 
 Game ở http://localhost:3000, tài liệu API ở http://localhost:8000/api/docs.
 
+Cách đưa game lên máy chủ nằm ở [docs/deploy.md](docs/deploy.md).
+
 ## Kiểm tra trước khi tạo pull request
 
 ```bash
