@@ -30,7 +30,7 @@ button:disabled { opacity: 0.55; cursor: default; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .primary { margin-top: 1rem; background: var(--gold); border-color: var(--gold); color: #1b1505; font-weight: 700; }
 .options { display: grid; gap: 0.5rem; }
-.options button { text-align: left; font-family: ui-monospace, monospace; }
+.options button { text-align: left; font-family: ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 pre { overflow-x: auto; padding: 0.75rem; background: var(--bg); border-radius: 8px; }
 input, textarea { display: block; width: 100%; margin: 0.25rem 0 0.5rem; padding: 0.5rem; }
 input { min-height: 44px; }
@@ -41,6 +41,8 @@ textarea { font-family: ui-monospace, monospace; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .link { border-color: transparent; color: var(--muted); text-decoration: underline; }
 .result { margin-top: 1rem; padding: 0.75rem; border-left: 4px solid; border-radius: 4px; background: var(--bg); }
+.result p, .result pre { margin: 0.5rem 0 0; }
+.result pre { background: var(--panel); white-space: pre-wrap; overflow-wrap: anywhere; }
 .correct { border-color: var(--good); }
 .wrong { border-color: var(--bad); }
 [role="alert"] { color: var(--bad); }
