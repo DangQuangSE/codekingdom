@@ -237,7 +237,7 @@ Dòng câu đoán output đo `qwen3.5:9b` trên 207 biến thể của 40 mẫu 
 | Nối frontend với backend | JSON API, type của frontend sinh từ OpenAPI, dữ liệu giả bằng MSW |
 | Trận Boss | Frontend hỏi lại trạng thái mỗi 2 giây, không cần WebSocket |
 | Tìm kiếm embedding | NumPy, chạy ngoại tuyến. Vài nghìn đoạn tài liệu nên chưa cần pgvector |
-| AI | scikit-learn, PyTorch, Hugging Face Transformers |
+| AI | NumPy (logistic regression), PyTorch (Deep Knowledge Tracing), Ollama (LLM và embedding chạy trên máy) |
 | Kiểm thử, đóng gói | pytest, Ruff, import-linter, Vitest, Docker Compose, GitHub Actions |
 
 ### 5.2. Cấu Trúc Thư Mục
@@ -273,7 +273,7 @@ codekingdom/
 * Lớp trên chỉ gọi xuống lớp dưới: `api` -> `services` -> `db` -> `core`. CI kiểm tra bằng import-linter.
 * `core/` và `oracle/` không import FastAPI hay SQLAlchemy, nên test rất nhanh. `training/` dùng chung đúng file Elo với game.
 * Next.js chỉ làm giao diện, không viết Route Handler hay Server Action. Luật game chỉ nằm ở backend.
-* Server không cài PyTorch hay Transformers.
+* Server không cài NumPy hay PyTorch, và không gọi LLM.
 * Frontend không tự tính thưởng. Vàng và combo luôn lấy từ server.
 
 ### 5.3. Bảng Dữ Liệu Chính
@@ -281,6 +281,7 @@ codekingdom/
 | Bảng | Nội dung |
 |---|---|
 | `users` | Tài khoản, gồm cả người chơi thử. Khi đăng ký thì giữ nguyên tiến độ |
+| `login_sessions` | Phiên đăng nhập, gồm cả người chơi thử |
 | `kingdoms` | Vàng, Điểm Tri Thức, cấp công trình, combo, thời điểm cập nhật cuối |
 | `questions` | Nội dung, dạng câu, lựa chọn, đáp án, giải thích, kỹ năng, điểm độ khó, mẫu câu gốc, còn dùng hay đã gỡ, nguồn |
 | `attempts` | Ai trả lời câu nào, đúng/sai, mất bao lâu, và các cột phục vụ đánh giá bên dưới |
@@ -307,6 +308,7 @@ Mọi đường dẫn có tiền tố `/api`, nhận và trả JSON.
 
 | Phương thức | Đường dẫn | Việc |
 |---|---|---|
+| GET | `/health` | Server còn chạy không |
 | GET | `/session` | Tên người chơi, rỗng nếu đang chơi thử |
 | POST | `/session/guest` | Bắt đầu chơi thử |
 | POST | `/session/register` | Tạo tài khoản, giữ nguyên tiến độ chơi thử |
