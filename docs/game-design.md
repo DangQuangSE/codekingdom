@@ -216,7 +216,7 @@ Chạy ngoại tuyến theo lô trên máy cá nhân hoặc Google Colab. Server
 | Elo | AUC / log loss | *điền sau* |
 | Logistic regression | AUC / log loss | *điền sau* |
 | Deep Knowledge Tracing | AUC / log loss | *điền sau* |
-| Câu đoán output | % LLM tự đoán đúng output, so với kết quả chạy thật | 53,8% (Python 69,6%, SQL 36,6%) |
+| Câu đoán output | % LLM tự đoán đúng output, so với kết quả chạy thật | 52,9% (Python 69,7%, SQL 34,6%) |
 | Sinh câu hỏi từ tài liệu | % dùng được, duyệt tay 100 câu | 43% (43/99, Claude duyệt sơ bộ, chờ người duyệt xác nhận) |
 
 Bốn dòng đầu đo trên cùng một tập test của dữ liệu công khai.
