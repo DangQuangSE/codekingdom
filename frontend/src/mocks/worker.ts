@@ -4,15 +4,15 @@ import { setupWorker } from "msw/browser";
 import type { AnswerResult, Kingdom, Question } from "../api/client";
 
 const kingdom: Kingdom = {
-  gold: 120,
+  gold: 5000,
   gold_rate_per_hour: 60,
-  gold_capacity: 200,
+  gold_capacity: 5000,
   knowledge_points: 0,
   combo: 0,
   buildings: [
-    { name: "town_hall", level: 2, upgrade_cost: 300, level_capped: false },
-    { name: "academy", level: 1, upgrade_cost: 80, level_capped: false },
-    { name: "treasury", level: 2, upgrade_cost: 200, level_capped: true },
+    { name: "town_hall", level: 1, upgrade_cost: 150, level_capped: false },
+    { name: "academy", level: 1, upgrade_cost: 80, level_capped: true },
+    { name: "treasury", level: 1, upgrade_cost: 100, level_capped: true },
   ],
 };
 
@@ -52,12 +52,28 @@ function refuse(status: number, code: string, message: string) {
   return HttpResponse.json({ code, message }, { status });
 }
 
+/** Khác backend thật: nâng Tòa Thị Chính không cần chuỗi câu hỏi, để xem được hiệu ứng nâng cấp. */
+function upgrade(name: unknown) {
+  const building = kingdom.buildings.find((candidate) => candidate.name === name);
+  if (!building) return refuse(404, "BUILDING_NOT_FOUND", "Không tìm thấy công trình.");
+  if (building.level_capped) return refuse(409, "LEVEL_CAPPED", "Hãy nâng cấp Tòa Thị Chính trước.");
+  if (kingdom.gold < building.upgrade_cost) {
+    return refuse(409, "NOT_ENOUGH_GOLD", "Không đủ vàng để nâng cấp.");
+  }
+  kingdom.gold -= building.upgrade_cost;
+  building.level += 1;
+  building.upgrade_cost *= 2;
+  const townHallLevel = kingdom.buildings.find((other) => other.name === "town_hall")?.level ?? 1;
+  for (const other of kingdom.buildings) {
+    other.level_capped = other.name !== "town_hall" && other.level >= townHallLevel;
+  }
+  return HttpResponse.json(kingdom);
+}
+
 const worker = setupWorker(
   http.post("/api/session/guest", () => new HttpResponse(null, { status: 204 })),
   http.get("/api/kingdom", () => HttpResponse.json(kingdom)),
-  http.post("/api/buildings/:name/upgrade", () =>
-    refuse(409, "LEVEL_CHANGED", "Bản giả lập chưa hỗ trợ nâng cấp."),
-  ),
+  http.post("/api/buildings/:name/upgrade", ({ params }) => upgrade(params.name)),
   http.post("/api/questions/next", () =>
     HttpResponse.json(questions[asked++ % questions.length]?.question),
   ),
