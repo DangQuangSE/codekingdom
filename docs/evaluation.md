@@ -1,6 +1,6 @@
 # So sánh model dự đoán
 
-Viết để điền ba dòng đầu của bảng ở mục 4.5 trong [game-design.md](game-design.md). Code nằm ở `backend/training/`, chạy trên
+Viết để điền bốn dòng đầu của bảng ở mục 4.5 trong [game-design.md](game-design.md). Code nằm ở `backend/training/`, chạy trên
 máy cá nhân, không có trên server.
 
 ## Lấy dữ liệu
@@ -34,6 +34,10 @@ Lệnh in ra bảng AUC và log loss. Chép số vào mục 4.5.
 | Tỷ lệ đúng trung bình | Tỷ lệ đúng của từng câu trong tập train |
 | Elo | Công thức và hằng số của game (`oracle/elo.py`). Độ khó học từ tập train, trình độ cập nhật sau mỗi lượt |
 | Logistic regression | Số lần đúng, sai theo kỹ năng và tổng, khoảng cách từ lần ôn trước, tỷ lệ đúng của câu và kỹ năng |
+| Deep Knowledge Tracing | LSTM đọc chuỗi kỹ năng và kết quả, đoán kỹ năng kế tiếp. Không thấy câu cụ thể, chỉ thấy kỹ năng |
+
+DKT chạy bằng PyTorch bản CPU. 10% người học của tập train dùng làm tập kiểm định để biết lúc dừng, tập test không dùng vào
+việc này. Hạt giống cố định, nên chạy lại trên cùng một máy cho cùng kết quả.
 
 ## Hạn chế
 

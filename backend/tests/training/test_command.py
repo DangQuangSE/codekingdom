@@ -22,4 +22,4 @@ def test_every_model_gets_a_row(tmp_path, monkeypatch, capsys):
             writer.writerow([order, learner, question, 1, is_correct, "algebra", question % 2])
     assert main() == 0
     rows = [line for line in capsys.readouterr().out.splitlines() if line.startswith("|")]
-    assert len(rows) == 5
+    assert len(rows) == 6
