@@ -62,6 +62,13 @@ thì chạy lại lệnh nạp ở trên. Database được đưa về đúng n�
 - Không đổi `key` của câu đã có, vì lượt trả lời cũ gắn với nó.
 - Đáp án của câu đoán output phải lấy từ kết quả chạy thật.
 
+Xem các câu bị người chơi báo lỗi:
+
+```bash
+docker compose exec postgres psql -U codekingdom -c "SELECT q.prompt, q.code, r.reason, r.reported_at
+  FROM question_reports r JOIN questions q ON q.id = r.question_id ORDER BY r.reported_at DESC LIMIT 50"
+```
+
 ## Quy tắc code
 
 Đọc [rules/backend.md](rules/backend.md) hoặc [rules/frontend.md](rules/frontend.md) trước khi sửa phần tương ứng.

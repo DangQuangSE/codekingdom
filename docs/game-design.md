@@ -272,6 +272,7 @@ codekingdom/
 | `attempts` | Ai trả lời câu nào, đúng/sai, mất bao lâu, và các cột phục vụ đánh giá bên dưới |
 | `challenges` | Mỗi lần thử nâng Tòa Thị Chính và kết quả |
 | `skills` | Kỹ năng đã mở, trình độ của từng người theo từng kỹ năng |
+| `question_reports` | Câu hỏi bị người chơi báo lỗi, kèm lý do |
 | `reviews` | Sổ Sửa Bug: câu cần ôn và ngày đến hạn |
 | `battles` | Trận Boss: thời điểm bắt đầu, máu và kết quả |
 
@@ -302,6 +303,7 @@ Mọi đường dẫn có tiền tố `/api`, nhận và trả JSON.
 | POST | `/challenges` | Mở thử thách nâng Tòa Thị Chính, hoặc lấy câu tiếp theo |
 | POST | `/questions/next` | The Oracle chọn câu tiếp theo |
 | POST | `/attempts/{id}/answer` | Trả lời, nhận thưởng |
+| POST | `/attempts/{id}/report` | Báo lỗi câu hỏi |
 | GET | `/skills` | Bản đồ kỹ năng của người chơi |
 | POST | `/skills/{name}/unlock` | Mở kỹ năng bằng Điểm Tri Thức |
 | POST | `/battles` | Bắt đầu trận Boss |
