@@ -1,4 +1,4 @@
-# Database cho máy lập trình viên. Image web và cấu hình deploy thêm ở tuần 2.
+# Database cho máy lập trình viên. Bản chạy thật ở compose.prod.yml.
 services:
   postgres:
     image: postgres:17-alpine
