@@ -13,7 +13,7 @@ export const TEXT = {
   invite: "NoneType Phantom đang rình rập và luôn đánh vào kỹ năng yếu nhất của bạn.",
   enter: "Đến chỗ Boss",
   rules:
-    "Trả lời đúng để trừ máu Boss, câu càng khó trừ càng nhiều. Cứ 12 giây Boss ra đòn một lần, nên bạn có khoảng 4 phút. Kết quả trận không đổi điểm kỹ năng hay combo.",
+    "Trả lời đúng để trừ máu Boss, câu càng khó trừ càng nhiều. Boss ra đòn đều đặn cả khi bạn đang đọc câu hỏi, nên hãy hạ nó trước khi thành trì sập. Kết quả trận không đổi điểm kỹ năng hay combo.",
   start: "Vào trận",
   next: "Câu tiếp theo",
   retry: "Đánh trận mới",
