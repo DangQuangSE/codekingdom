@@ -8,8 +8,8 @@ ACADEMY_CONTEXTS = (AttemptContext.LEARN, AttemptContext.REVIEW)
 BASE_GOLD = {Difficulty.EASY: 10, Difficulty.MEDIUM: 20, Difficulty.HARD: 35}
 KNOWLEDGE_POINTS = {Difficulty.EASY: 1, Difficulty.MEDIUM: 2, Difficulty.HARD: 3}
 
-DOUBLE_GOLD_STREAK = 3
-TRIPLE_GOLD_STREAK = 5
+# (số câu đúng liên tiếp tối thiểu, hệ số nhân vàng), mốc cao đứng trước
+COMBO_STEPS = ((5, 3), (3, 2))
 
 PATCH_GOLD = BASE_GOLD[Difficulty.HARD]
 PATCH_KNOWLEDGE = KNOWLEDGE_POINTS[Difficulty.HARD]
