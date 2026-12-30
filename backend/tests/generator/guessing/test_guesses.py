@@ -28,8 +28,9 @@ def test_guesses_are_compared_with_the_real_output():
     assert set(result.wrong) == {"1 3"}
 
 
-def test_line_ends_do_not_make_a_guess_wrong():
-    result = guess_output(FakeModel("a \nb\n"), Topic.SQL, "SELECT 1", "a\nb")
+@pytest.mark.parametrize("guess", ["a \nb\n", "a |\nb |", "a, b"])
+def test_separators_do_not_make_a_guess_wrong(guess):
+    result = guess_output(FakeModel(guess), Topic.SQL, "SELECT 1", "a\nb")
     assert result.right_share == 1
 
 

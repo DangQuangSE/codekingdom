@@ -7,7 +7,7 @@ GUESS_COUNT = 10
 # Đủ cao để các lần đoán khác nhau, vì cần nhiều cách sai khác nhau làm lựa chọn nhiễu.
 GUESS_TEMPERATURE = 1.0
 NO_GUESS = ""
-# Khác nhau chỉ ở những ký tự này thì người chơi không coi là hai đáp án khác nhau.
+# Khác nhau chỉ ở những ký tự này thì LLM vẫn hiểu đúng, và người chơi không phân biệt được.
 UNSEEN_DIFFERENCE = re.compile(r"[\s,|\"']+")
 
 # Tỷ lệ đoán sai từ mức này trở lên thì gợi ý độ khó tương ứng, xét từ khó đến dễ.
@@ -24,8 +24,8 @@ GUESS_REQUEST = {
     ),
     Topic.SQL: (
         "What rows does this PostgreSQL 17 query return? It runs without errors.\n"
-        "Reply with one row per line, columns separated by ' | ', NULL written as NULL, "
-        "without a header.\n\n{code}"
+        "Reply with one row per line and no header. Write NULL as NULL. Put ' | ' between two "
+        "columns; a row with a single column has no '|'.\n\n{code}"
     ),
 }
 REPLY_FORMAT = (

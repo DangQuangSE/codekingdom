@@ -5,7 +5,6 @@ from dataclasses import dataclass
 from pydantic import BaseModel
 
 from codekingdom.core.quiz.enums import Difficulty
-from codekingdom.core.quiz.questions import is_answer_correct
 from codekingdom.core.skills.enums import Topic
 from generator.guessing.constants import (
     GUESS_COUNT,
@@ -40,7 +39,7 @@ def guess_output(model: LanguageModel, topic: Topic, code: str, answer: str) -> 
     guesses = [
         _guess(model, Question(text, seed, GUESS_TEMPERATURE)) for seed in range(GUESS_COUNT)
     ]
-    wrong = [guess for guess in guesses if not is_answer_correct(guess, answer, has_options=False)]
+    wrong = [guess for guess in guesses if _look(guess) != _look(answer)]
     return GuessResult(len(guesses) - len(wrong), wrong)
 
 
