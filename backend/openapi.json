@@ -321,6 +321,7 @@
           "quiz"
         ],
         "summary": "Next Question",
+        "description": "Còn câu chưa trả lời thì trả lại đúng câu đó.",
         "operationId": "next_question_api_questions_next_post",
         "responses": {
           "200": {
@@ -343,8 +344,8 @@
               }
             }
           },
-          "501": {
-            "description": "Not Implemented",
+          "409": {
+            "description": "Conflict",
             "content": {
               "application/json": {
                 "schema": {
@@ -416,7 +417,7 @@
             },
             "description": "Unauthorized"
           },
-          "501": {
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -424,7 +425,7 @@
                 }
               }
             },
-            "description": "Not Implemented"
+            "description": "Conflict"
           },
           "404": {
             "content": {
@@ -435,16 +436,6 @@
               }
             },
             "description": "Not Found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            },
-            "description": "Conflict"
           },
           "422": {
             "description": "Validation Error",
@@ -519,6 +510,11 @@
             "type": "integer",
             "title": "Gold Earned"
           },
+          "gold_lost": {
+            "type": "integer",
+            "title": "Gold Lost",
+            "description": "Phần thưởng bị mất vì Kho Báu đầy"
+          },
           "knowledge_earned": {
             "type": "integer",
             "title": "Knowledge Earned"
@@ -534,6 +530,7 @@
           "correct_answer",
           "explanation",
           "gold_earned",
+          "gold_lost",
           "knowledge_earned",
           "combo"
         ],

@@ -11,10 +11,12 @@ from sqlalchemy.orm import Session
 
 from codekingdom.api.app import app
 from codekingdom.api.deps import get_now
-from codekingdom.db.models import Base
+from codekingdom.db.models import Base, Question
 from codekingdom.db.session import get_engine
 from codekingdom.settings import get_settings
 
+RIGHT = "đúng"
+WRONG = "sai 1"
 BACKEND = Path(__file__).parents[2]
 
 
@@ -66,3 +68,26 @@ def client(db, clock):
 def player(client):
     assert client.post("/api/session/guest").status_code == 204
     return client
+
+
+@pytest.fixture
+def add_questions(db):
+    """Thêm câu trắc nghiệm có đáp án đúng là `RIGHT`."""
+
+    def add(count=1, **fields):
+        defaults = {
+            "skill": "python_types",
+            "kind": "knowledge",
+            "difficulty": "EASY",
+            "difficulty_rating": 1000,
+            "prompt": "Câu hỏi",
+            "options": [RIGHT, WRONG, "sai 2", "sai 3"],
+            "correct_answer": RIGHT,
+            "explanation": "Giải thích",
+        }
+        questions = [Question(**defaults | fields) for _ in range(count)]
+        db.add_all(questions)
+        db.commit()
+        return questions
+
+    return add

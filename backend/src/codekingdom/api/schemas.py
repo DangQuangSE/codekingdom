@@ -51,6 +51,8 @@ class UpgradeIn(BaseModel):
 class QuestionOut(BaseModel):
     """Không thêm đáp án hay lời giải thích vào đây: người chơi đọc được toàn bộ JSON này."""
 
+    model_config = ConfigDict(from_attributes=True)
+
     attempt_id: UUID
     skill: Skill
     kind: QuestionKind
@@ -65,9 +67,12 @@ class AnswerIn(BaseModel):
 
 
 class AnswerOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     is_correct: bool
     correct_answer: str
     explanation: str
     gold_earned: int
+    gold_lost: int = Field(description="Phần thưởng bị mất vì Kho Báu đầy")
     knowledge_earned: int
     combo: int

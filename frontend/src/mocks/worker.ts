@@ -88,6 +88,7 @@ const worker = setupWorker(
       correct_answer: asking.answer,
       explanation: asking.explanation,
       gold_earned: isCorrect ? 10 : 0,
+      gold_lost: 0,
       knowledge_earned: isCorrect ? 1 : 0,
       combo: kingdom.combo,
     });

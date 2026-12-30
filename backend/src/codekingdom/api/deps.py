@@ -1,3 +1,4 @@
+import random
 from datetime import UTC, datetime
 from typing import Annotated
 from uuid import UUID
@@ -16,8 +17,13 @@ def get_now() -> datetime:
     return datetime.now(UTC)
 
 
+def get_rng() -> random.Random:
+    return random.Random()
+
+
 DbSession = Annotated[Session, Depends(get_session)]
 Now = Annotated[datetime, Depends(get_now)]
+Rng = Annotated[random.Random, Depends(get_rng)]
 SessionToken = Annotated[str | None, Cookie(alias=SESSION_COOKIE, include_in_schema=False)]
 
 

@@ -135,7 +135,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Next Question */
+        /**
+         * Next Question
+         * @description Còn câu chưa trả lời thì trả lại đúng câu đó.
+         */
         post: operations["next_question_api_questions_next_post"];
         delete?: never;
         options?: never;
@@ -196,6 +199,11 @@ export interface components {
             explanation: string;
             /** Gold Earned */
             gold_earned: number;
+            /**
+             * Gold Lost
+             * @description Phần thưởng bị mất vì Kho Báu đầy
+             */
+            gold_lost: number;
             /** Knowledge Earned */
             knowledge_earned: number;
             /** Combo */
@@ -634,6 +642,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorOut"];
                 };
             };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
             /** @description Validation Error */
             422: {
                 headers: {
@@ -641,15 +658,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description Not Implemented */
-            501: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorOut"];
                 };
             };
         };
@@ -712,15 +720,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description Not Implemented */
-            501: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorOut"];
                 };
             };
         };
