@@ -1,6 +1,6 @@
 /** API giả cho `pnpm dev:mock`, để làm giao diện mà không cần chạy backend. */
 import { setupWorker } from "msw/browser";
-import { kingdom, kingdomHandlers } from "./kingdom";
+import { kingdomHandlers } from "./kingdom";
 import { quizHandlers } from "./quiz";
 import { reviewHandlers } from "./reviews";
 import { sessionHandlers } from "./session";
@@ -11,7 +11,7 @@ const worker = setupWorker(
   ...kingdomHandlers,
   ...quizHandlers,
   ...reviewHandlers,
-  ...skillHandlers(kingdom),
+  ...skillHandlers,
 );
 
 let starting: ReturnType<typeof worker.start> | undefined;

@@ -1,8 +1,7 @@
 import { http, HttpResponse } from "msw";
 import type { Question, Review, ReviewResult } from "../api/client";
+import { DAY_MS, REVIEWS_TO_PATCH } from "./constants";
 
-const DAY_MS = 86_400_000;
-const REVIEWS_TO_PATCH = 3;
 const reviews: Review[] = [];
 
 export function openReview(question: Question): ReviewResult {

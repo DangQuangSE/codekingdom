@@ -21,13 +21,13 @@ async function readCredentials(request: Request) {
 
 export const sessionHandlers = [
   http.get("/api/session", () =>
-    session ? HttpResponse.json(session) : refuse(401, "NOT_SIGNED_IN", "Hãy bắt đầu chơi."),
+    session ? HttpResponse.json(session) : refuse("NOT_SIGNED_IN"),
   ),
   http.post("/api/session/guest", () => signIn(null)),
   http.post("/api/session/register", async ({ request }) => {
     const { username, password } = await readCredentials(request);
     if (passwords.has(username)) {
-      return refuse(409, "USERNAME_TAKEN", "Tên đăng nhập này đã có người dùng.");
+      return refuse("USERNAME_TAKEN");
     }
     passwords.set(username, password);
     return signIn(username);
@@ -35,7 +35,7 @@ export const sessionHandlers = [
   http.post("/api/session/login", async ({ request }) => {
     const { username, password } = await readCredentials(request);
     if (passwords.get(username) !== password) {
-      return refuse(403, "WRONG_CREDENTIALS", "Tên đăng nhập hoặc mật khẩu không đúng.");
+      return refuse("WRONG_CREDENTIALS");
     }
     return signIn(username);
   }),
