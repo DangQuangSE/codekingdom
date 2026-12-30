@@ -7,6 +7,7 @@ GUESS_COUNT = 10
 # Đủ cao để các lần đoán khác nhau, vì cần nhiều cách sai khác nhau làm lựa chọn nhiễu.
 GUESS_TEMPERATURE = 1.0
 NO_GUESS = ""
+CELL_BORDER = re.compile(r" *\| *")
 # Khác nhau chỉ ở những ký tự này thì LLM vẫn hiểu đúng, và người chơi không phân biệt được.
 UNSEEN_DIFFERENCE = re.compile(r"[\s,|\"']+")
 

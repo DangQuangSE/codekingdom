@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from codekingdom.core.quiz.enums import Difficulty
 from codekingdom.core.skills.enums import Topic
 from generator.guessing.constants import (
+    CELL_BORDER,
     GUESS_COUNT,
     GUESS_REQUEST,
     GUESS_TEMPERATURE,
@@ -16,6 +17,7 @@ from generator.guessing.constants import (
     WRONG_SHARE_LEVELS,
 )
 from generator.llm.client import LanguageModel, Question
+from generator.sandbox.constants import COLUMN_SEPARATOR
 
 
 class Guess(BaseModel):
@@ -44,7 +46,7 @@ def guess_output(model: LanguageModel, topic: Topic, code: str, answer: str) -> 
 
 
 def pick_distractors(wrong: Sequence[str], answer: str, count: int) -> list[str]:
-    seen = Counter(guess for guess in wrong if guess != NO_GUESS)
+    seen = Counter(guess for guess in wrong if guess != NO_GUESS and _has_columns_of(answer, guess))
     different: dict[str, str] = {}
     for guess, _ in seen.most_common():
         different.setdefault(_look(guess), guess)
@@ -54,6 +56,13 @@ def pick_distractors(wrong: Sequence[str], answer: str, count: int) -> list[str]
 
 def suggest_difficulty(wrong_share: float) -> Difficulty:
     return next(level for least, level in WRONG_SHARE_LEVELS if wrong_share >= least)
+
+
+def _has_columns_of(answer: str, guess: str) -> bool:
+    # Sai số cột thì người chơi loại được ngay mà không cần hiểu câu truy vấn.
+    columns = answer.splitlines()[0].count(COLUMN_SEPARATOR)
+    rows = [line.split(COLUMN_SEPARATOR) for line in guess.splitlines()]
+    return all(len(row) == columns + 1 and all(row) for row in rows)
 
 
 def _look(output: str) -> str:
@@ -66,4 +75,6 @@ def _guess(model: LanguageModel, question: Question) -> str:
     except ValueError:
         # Trả lời hỏng vẫn là một lần không đoán được, bỏ đi thì tỷ lệ đúng cao hơn thật.
         return NO_GUESS
-    return "\n".join(line.rstrip() for line in output.strip("\n").splitlines())
+    # LLM lúc viết "1|2", lúc viết "1 | 2". Để lẫn thì khoảng trắng làm lộ đáp án.
+    aligned = CELL_BORDER.sub(COLUMN_SEPARATOR, output.strip("\n"))
+    return "\n".join(line.rstrip() for line in aligned.splitlines())

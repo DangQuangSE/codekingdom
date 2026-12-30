@@ -59,6 +59,16 @@ def test_distractors_must_look_different():
     assert pick_distractors(wrong, "15 25", 3) == ["15 15", "-15 25"]
 
 
+def test_columns_are_written_the_same_way_as_the_answer():
+    result = guess_output(FakeModel("1|3\n2|4"), Topic.SQL, "SELECT 1", "1 | 2")
+    assert set(result.wrong) == {"1 | 3\n2 | 4"}
+
+
+def test_distractors_have_as_many_columns_as_the_answer():
+    wrong = ["1", "1 | 2 | 3", "1 |", " | 2", "1 | 3", "1 | 3\n2 | 4"]
+    assert pick_distractors(wrong, "1 | 2", 3) == ["1 | 3", "1 | 3\n2 | 4"]
+
+
 @pytest.mark.parametrize(
     ("wrong_share", "difficulty"),
     [(0, "EASY"), (0.19, "EASY"), (0.2, "MEDIUM"), (0.6, "HARD"), (1, "HARD")],
