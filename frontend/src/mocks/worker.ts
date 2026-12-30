@@ -2,6 +2,7 @@
 import { http, HttpResponse } from "msw";
 import { setupWorker } from "msw/browser";
 import type { AnswerResult, Kingdom, Question } from "../api/client";
+import { skillHandlers } from "./skills";
 import { isSignedIn, sessionHandlers } from "./session";
 import { refuse } from "./refuse";
 
@@ -9,7 +10,7 @@ const kingdom: Kingdom = {
   gold: 5000,
   gold_rate_per_hour: 60,
   gold_capacity: 5000,
-  knowledge_points: 0,
+  knowledge_points: 15,
   combo: 0,
   buildings: [
     { name: "town_hall", level: 1, upgrade_cost: 150, level_capped: false },
@@ -70,6 +71,7 @@ function upgrade(name: unknown) {
 
 const worker = setupWorker(
   ...sessionHandlers,
+  ...skillHandlers(kingdom),
   http.get("/api/kingdom", () =>
     isSignedIn() ? HttpResponse.json(kingdom) : refuse(401, "NOT_SIGNED_IN", "Hãy bắt đầu chơi."),
   ),
@@ -83,6 +85,7 @@ const worker = setupWorker(
     const { answer } = (await request.json()) as { answer: string };
     const isCorrect = answer.trim() === asking.answer;
     kingdom.combo = isCorrect ? kingdom.combo + 1 : 0;
+    kingdom.knowledge_points += isCorrect ? 1 : 0;
     return HttpResponse.json<AnswerResult>({
       is_correct: isCorrect,
       correct_answer: asking.answer,

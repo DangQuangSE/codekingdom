@@ -17,12 +17,13 @@ main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
 .layout { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
 .panel { min-width: 0; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
 .panel h2 { margin-top: 0; }
+.panel h3 { margin: 1rem 0 0.5rem; font-size: 1rem; }
 .stats { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0 0 1rem; }
 .stats dt, .meta { color: var(--muted); font-size: 0.875rem; }
 .stats dd { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
-.buildings { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.buildings li { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; padding: 0.75rem; border: 1px solid var(--line); border-radius: 8px; }
-.buildings span { margin-left: 0.5rem; color: var(--muted); }
+.card-list { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.card-list li { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; padding: 0.75rem; border: 1px solid var(--line); border-radius: 8px; }
+.card-list span { margin-left: 0.5rem; color: var(--muted); }
 button, input, textarea { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; }
 button { min-height: 44px; padding: 0.5rem 1rem; cursor: pointer; }
 button:hover:enabled { border-color: var(--gold); }

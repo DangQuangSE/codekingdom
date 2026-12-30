@@ -6,6 +6,8 @@ export type SessionInfo = Schemas["SessionOut"];
 export type Credentials = Schemas["CredentialsIn"];
 export type Kingdom = Schemas["KingdomOut"];
 export type Building = Schemas["BuildingOut"];
+export type SkillMap = Schemas["SkillMapOut"];
+export type Skill = Schemas["SkillOut"];
 export type Question = Schemas["QuestionOut"];
 export type AnswerResult = Schemas["AnswerOut"];
 

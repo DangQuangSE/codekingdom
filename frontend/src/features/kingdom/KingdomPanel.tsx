@@ -39,7 +39,7 @@ export function KingdomPanel({ kingdom, loadedAt }: { kingdom: Kingdom; loadedAt
           <dd>{kingdom.combo}</dd>
         </div>
       </dl>
-      <ul className="buildings">
+      <ul className="card-list">
         {kingdom.buildings.map((building) => (
           <li key={building.name}>
             <div>

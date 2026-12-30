@@ -2,4 +2,5 @@
 export const queryKeys = {
   session: ["session"],
   kingdom: ["kingdom"],
+  skills: ["skills"],
 } as const;

@@ -4,6 +4,7 @@ import { isSignedOut } from "../api/client";
 import { AcademyPanel } from "../features/academy/AcademyPanel";
 import { KingdomPanel } from "../features/kingdom/KingdomPanel";
 import { useKingdom } from "../features/kingdom/useKingdom";
+import { SkillPanel } from "../features/skills/SkillPanel";
 import { AccountBar } from "../features/session/AccountBar";
 import { StartPanel } from "../features/session/StartPanel";
 
@@ -18,6 +19,7 @@ export function GameScreen() {
         <div className="layout">
           <KingdomPanel kingdom={kingdom.data} loadedAt={kingdom.dataUpdatedAt} />
           <AcademyPanel />
+          <SkillPanel knowledgePoints={kingdom.data.knowledge_points} />
         </div>
       </>
     );
