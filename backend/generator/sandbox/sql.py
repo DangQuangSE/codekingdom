@@ -6,6 +6,7 @@ from uuid import uuid4
 from generator.sandbox.constants import (
     COLUMN_SEPARATOR,
     CONTAINER_NAME,
+    CONTAINER_SUFFIX_LENGTH,
     DATABASE_FLAGS,
     DATABASE_POLL_SECONDS,
     DATABASE_READY_SECONDS,
@@ -29,7 +30,7 @@ from generator.sandbox.sql_order import (
 
 class SqlSandbox:
     def __init__(self) -> None:
-        self.container = CONTAINER_NAME.format(suffix=uuid4().hex[:12])
+        self.container = CONTAINER_NAME.format(suffix=uuid4().hex[:CONTAINER_SUFFIX_LENGTH])
 
     def __enter__(self) -> Self:
         docker(
