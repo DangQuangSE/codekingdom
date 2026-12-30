@@ -23,6 +23,7 @@ from codekingdom.services.attempts import (
 from codekingdom.services.challenges import ChallengeView, record_answer
 from codekingdom.services.errors import GameError
 from codekingdom.services.kingdoms import lock_kingdom, save_gold, settled_gold
+from codekingdom.services.ratings import learn_from_answer
 
 ACADEMY_CONTEXTS = (AttemptContext.LEARN, AttemptContext.REVIEW)
 
@@ -69,6 +70,7 @@ def answer_question(
     attempt.answer = answer
     attempt.answered_at = now
     attempt.is_correct = is_correct
+    learn_from_answer(db, user_id, question, is_correct)
 
     # Trong thử thách, phần thưởng là việc nâng cấp, nên không cộng vàng hay đổi combo.
     challenge = record_answer(db, attempt, kingdom, now)

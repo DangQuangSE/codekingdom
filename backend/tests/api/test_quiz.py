@@ -70,7 +70,9 @@ def test_attempt_records_what_the_evaluation_needs(player, add_questions, clock,
     clock.advance(seconds=9)
     reply(player, question, WRONG)
     attempt = db.scalars(select(Attempt)).one()
-    assert (attempt.context, attempt.is_random) == ("learn", True)
+    assert (attempt.context, attempt.model_version) == ("learn", "elo-1")
+    assert attempt.is_random in (True, False)
+    assert 0.25 < attempt.predicted_p < 1
     assert (attempt.asked_at, attempt.answered_at) == (asked_at, clock.now)
     assert (attempt.answer, attempt.is_correct) == (WRONG, False)
 

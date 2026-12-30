@@ -13,8 +13,10 @@ from codekingdom.core.questions import AttemptContext, QuestionKind
 from codekingdom.core.rewards import Difficulty
 from codekingdom.core.skills import Skill
 from codekingdom.db.models import Attempt, Question
-from codekingdom.oracle.selection import Candidate, pick_random
+from codekingdom.oracle.elo import MODEL_VERSION, guess_chance
+from codekingdom.oracle.selection import Candidate, choose_question
 from codekingdom.services.errors import GameError
+from codekingdom.services.ratings import load_skills
 from codekingdom.services.skills import unlocked_skills
 
 MAX_CANDIDATES = 2000
@@ -49,14 +51,24 @@ def load_candidates(db: Session, user_id: UUID, excluded: Collection[UUID] = ())
         .subquery()
     )
     rows = db.execute(
-        select(Question.id, last_asked.c.asked_at)
+        select(
+            Question.id,
+            Question.skill,
+            Question.difficulty_rating,
+            Question.options.is_not(None),
+            Question.template_key,
+            last_asked.c.asked_at,
+        )
         .outerjoin(last_asked, last_asked.c.question_id == Question.id)
         .where(Question.is_active, Question.skill.in_(unlocked_skills(user_id)))
         # Có thứ tự cố định thì cùng một hạt giống ngẫu nhiên luôn chọn cùng một câu.
         .order_by(Question.id)
         .limit(MAX_CANDIDATES)
     )
-    candidates = [Candidate(question_id, asked_at) for question_id, asked_at in rows]
+    candidates = [
+        Candidate(question_id, Skill(skill), difficulty, guess_chance(has_options), key, asked_at)
+        for question_id, skill, difficulty, has_options, key, asked_at in rows
+    ]
     if not candidates:
         raise GameError("NO_QUESTIONS", "Học Viện chưa có câu hỏi nào.")
     # Thà hỏi lại câu cũ còn hơn để người chơi kẹt giữa chừng vì hết câu.
@@ -67,10 +79,13 @@ def ask(
     db: Session, attempt: Attempt, candidates: list[Candidate], rng: random.Random
 ) -> QuestionView:
     """Chọn câu cho `attempt` rồi ghi lại. `attempt` đã có người chơi, giờ hỏi và lý do hỏi."""
-    chosen = pick_random(candidates, attempt.asked_at, rng)
-    question = db.get_one(Question, chosen.question_id)
+    skills = load_skills(db, attempt.user_id)
+    choice = choose_question(candidates, skills, attempt.asked_at, rng)
+    question = db.get_one(Question, choice.question_id)
     attempt.question_id = question.id
-    attempt.is_random = True
+    attempt.is_random = choice.is_random
+    attempt.predicted_p = choice.probability
+    attempt.model_version = MODEL_VERSION
     db.add(attempt)
     db.flush()
     return _to_view(attempt, question)
