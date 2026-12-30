@@ -26,7 +26,7 @@ values = { action = "numbers += [4]" }
 values = { action = "numbers[0] = 9" }
 
 [[variants]]
-values = { action = "numbers.append(5); numbers = []" }
+values = { action = "numbers.append(5)\n    numbers = []" }
 
 [[variants]]
 values = { action = "numbers[:] = [7]" }

@@ -14,7 +14,10 @@ class Knight(Soldier):
     power = {{own}}
 
 
-print(Soldier().attack(), Knight().attack())
+print(
+    Soldier().attack(),
+    Knight().attack(),
+)
 '''
 explanation = "Knight dùng lại attack của Soldier, nhưng self.power được tìm từ class của đối tượng trước, nên Knight lấy power = {{own}}."
 source = "https://docs.python.org/3/tutorial/classes.html"

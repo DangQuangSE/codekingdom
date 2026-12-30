@@ -9,11 +9,13 @@ class Base:
 
 class Left(Base):
     def run(self):
-        return "Left " + {{left}}
+        rest = {{left}}
+        return "Left " + rest
 
 class Right(Base):
     def run(self):
-        return "Right " + super().run()
+        rest = super().run()
+        return "Right " + rest
 
 class Both({{parents}}):
     pass

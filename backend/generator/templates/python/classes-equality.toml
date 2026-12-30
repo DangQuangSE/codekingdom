@@ -8,7 +8,8 @@ class Coin:
         self.value = value
 
     def __eq__(self, other):
-        return self.value == other.value
+        mine = self.value
+        return mine == other.value
 
 a, b = Coin(5), Coin({{value}})
 {{change}}
