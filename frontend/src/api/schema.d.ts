@@ -428,7 +428,20 @@ export interface components {
             topic: components["schemas"]["Topic"];
             /** Is Unlocked */
             is_unlocked: boolean;
+            strength: components["schemas"]["Strength"];
+            /**
+             * Rating
+             * @description null nếu chưa trả lời câu nào
+             */
+            rating: number | null;
+            /** Answered Count */
+            answered_count: number;
         };
+        /**
+         * Strength
+         * @enum {string}
+         */
+        Strength: "unknown" | "weak" | "average" | "strong";
         /**
          * Topic
          * @enum {string}

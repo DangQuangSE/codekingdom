@@ -6,6 +6,7 @@ from codekingdom.core.buildings import Building
 from codekingdom.core.questions import QuestionKind
 from codekingdom.core.rewards import Difficulty
 from codekingdom.core.skills import Skill, Topic
+from codekingdom.oracle.strength import Strength
 from codekingdom.services.challenges import ChallengeStatus
 
 
@@ -56,6 +57,9 @@ class SkillOut(BaseModel):
     name: Skill
     topic: Topic
     is_unlocked: bool
+    strength: Strength
+    rating: int | None = Field(description="null nếu chưa trả lời câu nào")
+    answered_count: int
 
 
 class SkillMapOut(BaseModel):

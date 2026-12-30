@@ -1140,15 +1140,47 @@
           "is_unlocked": {
             "type": "boolean",
             "title": "Is Unlocked"
+          },
+          "strength": {
+            "$ref": "#/components/schemas/Strength"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating",
+            "description": "null nếu chưa trả lời câu nào"
+          },
+          "answered_count": {
+            "type": "integer",
+            "title": "Answered Count"
           }
         },
         "type": "object",
         "required": [
           "name",
           "topic",
-          "is_unlocked"
+          "is_unlocked",
+          "strength",
+          "rating",
+          "answered_count"
         ],
         "title": "SkillOut"
+      },
+      "Strength": {
+        "type": "string",
+        "enum": [
+          "unknown",
+          "weak",
+          "average",
+          "strong"
+        ],
+        "title": "Strength"
       },
       "Topic": {
         "type": "string",

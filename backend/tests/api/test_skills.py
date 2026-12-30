@@ -5,6 +5,9 @@ from sqlalchemy import select
 
 from codekingdom.db.models import Kingdom
 
+from .conftest import WRONG
+from .test_quiz import play
+
 pytestmark = pytest.mark.db
 
 
@@ -71,3 +74,20 @@ def test_questions_only_come_from_unlocked_skills(player, add_questions, give_po
     give_points(10)
     unlock(player)
     assert player.post("/api/questions/next").json()["skill"] == "python_functions"
+
+
+def skill_of(client, name):
+    skills = client.get("/api/skills").json()["skills"]
+    return next(skill for skill in skills if skill["name"] == name)
+
+
+def test_skill_map_shows_what_the_oracle_learned(player, add_questions):
+    add_questions(10, difficulty_rating=1200)
+    fresh = skill_of(player, "python_types")
+    assert (fresh["strength"], fresh["rating"], fresh["answered_count"]) == ("unknown", None, 0)
+
+    play(player, *[WRONG] * 5)
+    weak = skill_of(player, "python_types")
+    assert (weak["strength"], weak["answered_count"]) == ("weak", 5)
+    assert weak["rating"] < 1150
+    assert skill_of(player, "sql_null")["is_unlocked"] is False
