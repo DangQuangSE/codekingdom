@@ -1,6 +1,7 @@
 from pydantic import BaseModel, ConfigDict, Field
 
 from codekingdom.api.constants import MAX_ANSWER_LENGTH, MAX_REPORT_LENGTH, MIN_REPORT_LENGTH
+from codekingdom.api.schemas.battle import BattleOut
 from codekingdom.api.schemas.challenges import ChallengeOut
 from codekingdom.api.schemas.reviews import ReviewResultOut
 
@@ -25,3 +26,4 @@ class AnswerOut(BaseModel):
     combo: int
     challenge: ChallengeOut | None
     review: ReviewResultOut | None
+    battle: BattleOut | None

@@ -12,7 +12,13 @@ from codekingdom.core.skills.enums import Skill
 from codekingdom.db.models import Attempt, Question, Review
 from codekingdom.oracle.constants import MODEL_VERSION
 from codekingdom.oracle.elo import guess_chance
-from codekingdom.oracle.selection import Candidate, Choice, choose_question, choose_review
+from codekingdom.oracle.selection import (
+    Candidate,
+    Choice,
+    choose_boss_question,
+    choose_question,
+    choose_review,
+)
 from codekingdom.services.errors import GameError
 from codekingdom.services.quiz.constants import MAX_CANDIDATES, NO_QUESTIONS
 from codekingdom.services.skills.ratings import load_skills
@@ -78,6 +84,13 @@ def ask(
 ) -> QuestionView:
     skills = load_skills(db, attempt.user_id)
     return _save(db, attempt, choose_question(candidates, skills, attempt.asked_at, rng))
+
+
+def ask_boss(
+    db: Session, attempt: Attempt, candidates: list[Candidate], rng: random.Random
+) -> QuestionView:
+    skills = load_skills(db, attempt.user_id)
+    return _save(db, attempt, choose_boss_question(candidates, skills, attempt.asked_at, rng))
 
 
 def ask_review(db: Session, attempt: Attempt, review: Review) -> QuestionView:

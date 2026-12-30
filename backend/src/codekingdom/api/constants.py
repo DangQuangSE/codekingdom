@@ -4,6 +4,7 @@ from codekingdom.services.accounts.constants import (
     LOGIN_BLOCKED,
     WRONG_CREDENTIALS,
 )
+from codekingdom.services.battle.constants import BATTLE_NOT_FOUND
 from codekingdom.services.errors import ErrorMessage
 from codekingdom.services.quiz.constants import ATTEMPT_NOT_FOUND
 
@@ -24,4 +25,5 @@ STATUS_BY_CODE = {
     WRONG_CREDENTIALS.code: 403,
     LOGIN_BLOCKED.code: 429,
     ATTEMPT_NOT_FOUND.code: 404,
+    BATTLE_NOT_FOUND.code: 404,
 }

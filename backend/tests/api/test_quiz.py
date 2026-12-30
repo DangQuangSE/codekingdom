@@ -91,6 +91,7 @@ def test_right_answer_earns_gold_and_knowledge(player, add_questions):
         "combo": 1,
         "challenge": None,
         "review": None,
+        "battle": None,
     }
     kingdom = player.get("/api/kingdom").json()
     assert (kingdom["gold"], kingdom["knowledge_points"], kingdom["combo"]) == (35, 3, 1)

@@ -728,6 +728,183 @@
         }
       }
     },
+    "/api/battles": {
+      "post": {
+        "tags": [
+          "battle"
+        ],
+        "summary": "Start Battle",
+        "operationId": "start_battle_api_battles_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BattleOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/battles/{battle_id}": {
+      "get": {
+        "tags": [
+          "battle"
+        ],
+        "summary": "Get Battle",
+        "operationId": "get_battle_api_battles__battle_id__get",
+        "parameters": [
+          {
+            "name": "battle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Battle Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BattleOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/battles/{battle_id}/questions/next": {
+      "post": {
+        "tags": [
+          "battle"
+        ],
+        "summary": "Next Battle Question",
+        "operationId": "next_battle_question_api_battles__battle_id__questions_next_post",
+        "parameters": [
+          {
+            "name": "battle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Battle Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuestionOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/health": {
       "get": {
         "tags": [
@@ -819,6 +996,16 @@
                 "type": "null"
               }
             ]
+          },
+          "battle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BattleOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -831,7 +1018,8 @@
           "knowledge_earned",
           "combo",
           "challenge",
-          "review"
+          "review",
+          "battle"
         ],
         "title": "AnswerOut"
       },
@@ -844,6 +1032,77 @@
           "boss"
         ],
         "title": "AttemptContext"
+      },
+      "BattleOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BattleStatus"
+          },
+          "boss_health": {
+            "type": "integer",
+            "title": "Boss Health"
+          },
+          "boss_max_health": {
+            "type": "integer",
+            "title": "Boss Max Health"
+          },
+          "castle_health": {
+            "type": "integer",
+            "title": "Castle Health"
+          },
+          "castle_max_health": {
+            "type": "integer",
+            "title": "Castle Max Health"
+          },
+          "seconds_to_next_hit": {
+            "type": "integer",
+            "title": "Seconds To Next Hit"
+          },
+          "scores": {
+            "items": {
+              "$ref": "#/components/schemas/SkillScoreOut"
+            },
+            "type": "array",
+            "title": "Scores"
+          },
+          "skill_to_review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Skill"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "boss_health",
+          "boss_max_health",
+          "castle_health",
+          "castle_max_health",
+          "seconds_to_next_hit",
+          "scores",
+          "skill_to_review"
+        ],
+        "title": "BattleOut"
+      },
+      "BattleStatus": {
+        "type": "string",
+        "enum": [
+          "open",
+          "won",
+          "lost"
+        ],
+        "title": "BattleStatus"
       },
       "Building": {
         "type": "string",
@@ -1346,6 +1605,28 @@
           "answered_count"
         ],
         "title": "SkillOut"
+      },
+      "SkillScoreOut": {
+        "properties": {
+          "skill": {
+            "$ref": "#/components/schemas/Skill"
+          },
+          "correct": {
+            "type": "integer",
+            "title": "Correct"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill",
+          "correct",
+          "total"
+        ],
+        "title": "SkillScoreOut"
       },
       "Strength": {
         "type": "string",

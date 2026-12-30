@@ -66,6 +66,9 @@ class Attempt(Base):
     challenge_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("challenges.id", ondelete="CASCADE"), index=True
     )
+    battle_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("battles.id", ondelete="CASCADE"), index=True
+    )
     review_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("reviews.id", ondelete="CASCADE"), index=True
     )

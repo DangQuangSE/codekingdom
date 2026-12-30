@@ -10,6 +10,7 @@ from codekingdom.core.quiz.constants import ACADEMY_CONTEXTS
 from codekingdom.core.quiz.enums import AttemptContext
 from codekingdom.core.quiz.questions import is_answer_correct
 from codekingdom.db.models import Attempt, Question
+from codekingdom.services.battle.battles import BattleView
 from codekingdom.services.errors import GameError
 from codekingdom.services.kingdom.challenges import ChallengeView
 from codekingdom.services.kingdom.kingdoms import lock_kingdom
@@ -37,6 +38,7 @@ class AnswerView:
     combo: int
     challenge: ChallengeView | None
     review: ReviewResult | None
+    battle: BattleView | None
 
 
 def next_question(db: Session, user_id: UUID, now: datetime, rng: random.Random) -> QuestionView:
@@ -77,6 +79,7 @@ def answer_question(
         combo=kingdom.combo,
         challenge=outcome.challenge,
         review=outcome.review,
+        battle=outcome.battle,
     )
     db.commit()
     return view
