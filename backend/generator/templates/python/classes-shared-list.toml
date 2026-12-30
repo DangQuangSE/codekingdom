@@ -1,0 +1,35 @@
+key = "py-classes-shared-list"
+skill = "python_classes"
+difficulty = "MEDIUM"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+class Box:
+    items = []
+
+    def __init__(self, item):
+        {{store}}
+
+red, blue = Box(1), Box(2)
+print(red.items, blue.items)
+'''
+explanation = "items khai báo ở class nên mọi đối tượng dùng chung một danh sách. Chỉ khi gán self.items = ... thì đối tượng mới có danh sách riêng."
+source = "https://docs.python.org/3/tutorial/classes.html"
+
+[[variants]]
+values = { store = "self.items.append(item)" }
+distractors = ["[1] [2]", "[1, 0] [2, 0]", "[2, 1] [2, 1]"]
+
+[[variants]]
+values = { store = "self.items = [item]" }
+
+[[variants]]
+values = { store = "self.items = self.items + [item, 0]" }
+distractors = ["[1, 0, 2, 0] [1, 0, 2, 0]", "[] []", "[1, 0, 0] [2, 0]"]
+
+[[variants]]
+values = { store = "self.items.insert(0, item)" }
+distractors = ["[1, 2] [1, 2]", "[1] [2]", "[1, 0] [2, 0]"]
+
+[[variants]]
+values = { store = "Box.items = [item, item]" }
+distractors = ["[1, 1] [2, 2]", "[1, 2] [1, 2]", "[1] [2]"]

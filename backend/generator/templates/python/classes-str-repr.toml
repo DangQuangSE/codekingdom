@@ -1,0 +1,40 @@
+key = "py-classes-str-repr"
+skill = "python_classes"
+difficulty = "MEDIUM"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+class Hero:
+    def __str__(self):
+        return "hero"
+
+    def __repr__(self):
+        return "Hero()"
+
+hero = Hero()
+print({{shown}})
+'''
+explanation = "print và str() dùng __str__. Danh sách, tuple và dict thì hiển thị từng phần tử bên trong bằng __repr__."
+source = "https://docs.python.org/3/reference/datamodel.html"
+
+[[variants]]
+values = { shown = "hero, [hero]" }
+distractors = ["hero [hero]", "Hero() [Hero()]", "hero ['hero']"]
+
+[[variants]]
+values = { shown = "[hero, str(hero)]" }
+distractors = ["[Hero(), hero]", "[hero, hero]", "[hero, 'hero']"]
+
+[[variants]]
+values = { shown = "f\"{hero} {hero!r}\"" }
+
+[[variants]]
+values = { shown = "{\"a\": hero}" }
+distractors = ["{'a': 'Hero()'}", "{'a': hero}", "{'a': 'hero'}"]
+
+[[variants]]
+values = { shown = "str([hero]), str(hero)" }
+distractors = ["[hero] hero", "[Hero()] Hero()", "['hero'] hero"]
+
+[[variants]]
+values = { shown = "(hero, hero), hero" }
+distractors = ["('hero', 'hero'), hero", "('Hero()', 'Hero()', 'hero')", "(hero, hero) hero"]

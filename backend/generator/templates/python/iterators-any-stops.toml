@@ -1,0 +1,30 @@
+key = "py-iterators-any-stops"
+skill = "python_iterators"
+difficulty = "MEDIUM"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+numbers = iter([1, 4, 6, 7])
+found = {{check}}
+print(found, list(numbers))
+'''
+explanation = "any dừng ở phần tử đúng đầu tiên, all dừng ở phần tử sai đầu tiên, in dừng khi gặp giá trị cần tìm. Các phần tử phía sau vẫn còn trong iterator."
+source = "https://docs.python.org/3/library/functions.html"
+
+[[variants]]
+values = { check = "any(n > 3 for n in numbers)" }
+
+[[variants]]
+values = { check = "any(n > 9 for n in numbers)" }
+
+[[variants]]
+values = { check = "all(n < 6 for n in numbers)" }
+
+[[variants]]
+values = { check = "any([n > 3 for n in numbers])" }
+
+[[variants]]
+values = { check = "6 in numbers" }
+
+[[variants]]
+values = { check = "all(n > 1 for n in numbers)" }
+distractors = ["True []", "False []", "True [6, 7]"]

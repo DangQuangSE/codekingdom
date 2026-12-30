@@ -1,0 +1,34 @@
+key = "py-classes-equality"
+skill = "python_classes"
+difficulty = "EASY"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+class Coin:
+    def __init__(self, value):
+        self.value = value
+
+    def __eq__(self, other):
+        return self.value == other.value
+
+a, b = Coin(5), Coin({{value}})
+{{change}}
+print(a == b, a is b, b.value)
+'''
+explanation = "== gọi __eq__ nên ở đây so sánh value. is chỉ đúng khi hai tên cùng trỏ đến một đối tượng."
+source = "https://docs.python.org/3/reference/datamodel.html"
+
+[[variants]]
+values = { value = 5, change = "c = a" }
+
+[[variants]]
+values = { value = 5, change = "b = a" }
+
+[[variants]]
+values = { value = 7, change = "b.value = a.value" }
+
+[[variants]]
+values = { value = 7, change = "a.value += 1" }
+distractors = ["False True 7", "True False 5", "True True 5"]
+
+[[variants]]
+values = { value = 7, change = "b = a\nb.value = 9" }

@@ -1,0 +1,28 @@
+key = "py-iterators-used-up"
+skill = "python_iterators"
+difficulty = "EASY"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+numbers = {{source}}
+print(sum(numbers), {{second}})
+'''
+explanation = "Generator và iterator chỉ duyệt được một lần, sau sum là hết phần tử. Danh sách và range thì duyệt lại bao nhiêu lần cũng được."
+source = "https://docs.python.org/3/tutorial/classes.html"
+
+[[variants]]
+values = { source = "(n for n in [1, 2, 3])", second = "list(numbers)" }
+
+[[variants]]
+values = { source = "[n for n in [1, 2, 3]]", second = "list(numbers)" }
+
+[[variants]]
+values = { source = "iter([4, 5])", second = "sum(numbers)" }
+
+[[variants]]
+values = { source = "range(4)", second = "max(numbers)" }
+
+[[variants]]
+values = { source = "map(abs, [-1, -2])", second = "len(list(numbers))" }
+
+[[variants]]
+values = { source = "(n for n in [5, 6])", second = "next(numbers, 0)" }

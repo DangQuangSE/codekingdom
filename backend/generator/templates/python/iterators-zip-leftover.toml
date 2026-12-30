@@ -1,0 +1,32 @@
+key = "py-iterators-zip-leftover"
+skill = "python_iterators"
+difficulty = "HARD"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+longer = iter([1, 2, 3, 4])
+shorter = [{{shorter}}]
+pairs = list(zip({{order}}))
+print(len(pairs), list(longer))
+'''
+explanation = "zip lấy phần tử lần lượt từ trái sang phải và dừng khi một bên hết. Nếu longer đứng trước, zip đã lấy của nó một phần tử rồi mới biết shorter hết, nên phần tử đó bị mất."
+source = "https://docs.python.org/3/library/functions.html"
+
+[[variants]]
+values = { shorter = "\"a\", \"b\"", order = "longer, shorter" }
+
+[[variants]]
+values = { shorter = "\"a\", \"b\"", order = "shorter, longer" }
+distractors = ["2 [4]", "2 [4, 5]", "2 []"]
+
+[[variants]]
+values = { shorter = "\"a\"", order = "longer, shorter" }
+
+[[variants]]
+values = { shorter = "\"a\"", order = "shorter, longer" }
+
+[[variants]]
+values = { shorter = "", order = "longer, shorter" }
+distractors = ["0 [1, 2, 3, 4]", "1 [1, 2, 3, 4]", "0 []"]
+
+[[variants]]
+values = { shorter = "\"a\", \"b\", \"c\"", order = "longer, shorter" }

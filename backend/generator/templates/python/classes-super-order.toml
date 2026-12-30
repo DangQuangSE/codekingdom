@@ -1,0 +1,41 @@
+key = "py-classes-super-order"
+skill = "python_classes"
+difficulty = "MEDIUM"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+class Base:
+    def run(self):
+        return "Base"
+
+class Left(Base):
+    def run(self):
+        return "Left " + {{left}}
+
+class Right(Base):
+    def run(self):
+        return "Right " + super().run()
+
+class Both({{parents}}):
+    pass
+
+print(Both().run())
+'''
+explanation = "super() đi theo thứ tự MRO của đối tượng, không phải luôn gọi class cha trực tiếp. Với Both(Left, Right), thứ tự là Both, Left, Right rồi mới đến Base."
+source = "https://docs.python.org/3/tutorial/classes.html"
+
+[[variants]]
+values = { left = "super().run()", parents = "Left, Right" }
+distractors = ["Left Base", "Base Left Right Base", "Right Left Base"]
+
+[[variants]]
+values = { left = "super().run()", parents = "Right, Left" }
+distractors = ["Left Right Base", "Left Base", "Right Base"]
+
+[[variants]]
+values = { left = "Base.run(self)", parents = "Left, Right" }
+
+[[variants]]
+values = { left = "super().run()", parents = "Left" }
+
+[[variants]]
+values = { left = "super().run()", parents = "Right" }

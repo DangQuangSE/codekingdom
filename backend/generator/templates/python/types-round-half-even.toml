@@ -1,0 +1,24 @@
+key = "py-types-round-half-even"
+skill = "python_types"
+difficulty = "EASY"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+print(round({{first}}), round({{second}}))
+'''
+explanation = "Khi phần lẻ đúng bằng 0.5, round() chọn số nguyên chẵn gần nhất, không phải lúc nào cũng làm tròn lên. Phần lẻ khác 0.5 thì làm tròn về số gần nhất như bình thường."
+source = "https://docs.python.org/3/library/functions.html"
+
+[[variants]]
+values = { first = "0.5", second = "1.5" }
+
+[[variants]]
+values = { first = "2.5", second = "3.5" }
+
+[[variants]]
+values = { first = "4.5", second = "4.6" }
+
+[[variants]]
+values = { first = "-0.5", second = "-1.5" }
+
+[[variants]]
+values = { first = "6.5", second = "7.5" }

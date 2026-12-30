@@ -1,0 +1,29 @@
+key = "py-types-bool-is-int"
+skill = "python_types"
+difficulty = "EASY"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+scores = [4, 7, 9, 7]
+print({{expression}})
+'''
+explanation = "bool là một loại int: True được tính là 1, False được tính là 0. Vì vậy có thể cộng, đếm và so sánh chúng như số."
+source = "https://docs.python.org/3/library/stdtypes.html"
+
+[[variants]]
+values = { expression = "sum(score > 6 for score in scores)" }
+
+[[variants]]
+values = { expression = "sum(scores) + (scores[0] > 5)" }
+
+[[variants]]
+values = { expression = "scores.count(7) == True" }
+
+[[variants]]
+values = { expression = "scores[scores[0] > 5]" }
+distractors = ["True", "[7]", "7"]
+
+[[variants]]
+values = { expression = "(scores[0] < 5) + (scores[2] < 5)" }
+
+[[variants]]
+values = { expression = "(scores[1] == scores[3]) * 10" }

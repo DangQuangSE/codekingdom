@@ -1,0 +1,33 @@
+key = "py-functions-decorator-order"
+skill = "python_functions"
+difficulty = "MEDIUM"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+def bold(function):
+    return lambda: "<b>" + function() + "</b>"
+
+def shout(function):
+    return lambda: function().upper() + "!"
+
+@{{top}}
+@{{bottom}}
+def name():
+    return "{{text}}"
+
+print(name())
+'''
+explanation = "Decorator nằm sát hàm được áp dụng trước, decorator ở trên bọc lấy kết quả đó. Vì vậy decorator ở trên xử lý chuỗi sau cùng."
+source = "https://docs.python.org/3/reference/compound_stmts.html"
+
+[[variants]]
+values = { top = "bold", bottom = "shout", text = "an" }
+
+[[variants]]
+values = { top = "shout", bottom = "bold", text = "an" }
+
+[[variants]]
+values = { top = "shout", bottom = "shout", text = "hi" }
+
+[[variants]]
+values = { top = "bold", bottom = "bold", text = "hi" }
+distractors = ["<b>hi</b>", "<b>hi</b><b>hi</b>", "<b><b>hi</b>"]

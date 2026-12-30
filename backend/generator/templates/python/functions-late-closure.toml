@@ -1,0 +1,29 @@
+key = "py-functions-late-closure"
+skill = "python_functions"
+difficulty = "EASY"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+actions = []
+for number in range({{count}}):
+    actions.append(lambda {{parameter}}: number * 10)
+print([action() for action in actions])
+'''
+explanation = "Hàm tìm biến number lúc được gọi, khi vòng lặp đã xong, nên mọi hàm thấy giá trị cuối cùng. Viết number=number thì mỗi hàm giữ giá trị tại lúc nó được tạo."
+source = "https://docs.python.org/3/faq/programming.html"
+
+[[variants]]
+values = { count = 3, parameter = "" }
+
+[[variants]]
+values = { count = 3, parameter = "number=number" }
+
+[[variants]]
+values = { count = 4, parameter = "value=number" }
+distractors = ["[0, 10, 20, 30]", "[0, 20, 40, 60]", "[20, 20, 20]"]
+
+[[variants]]
+values = { count = 4, parameter = "number=number" }
+distractors = ["[30, 20, 10, 0]", "[30, 30, 30, 30]", "[20, 20, 20]"]
+
+[[variants]]
+values = { count = 2, parameter = "" }
