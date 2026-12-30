@@ -1,8 +1,5 @@
-import json
 from dataclasses import dataclass
 from typing import Protocol
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
 from pydantic import BaseModel
 
@@ -12,10 +9,9 @@ from generator.llm.constants import (
     FINISHED,
     MAX_REPLY_TOKENS,
     MODEL,
-    NOT_RUNNING,
-    REPLY_LIMIT_SECONDS,
     UNFINISHED_REPLY,
 )
+from generator.llm.server import post
 
 
 @dataclass(frozen=True)
@@ -65,13 +61,4 @@ class LocalModel:
                 "num_predict": MAX_REPLY_TOKENS,
             },
         }
-        headers = {"Content-Type": "application/json"}
-        request = Request(self._url, json.dumps(body).encode(), headers)
-        try:
-            with urlopen(request, timeout=REPLY_LIMIT_SECONDS) as response:
-                content: bytes = response.read()
-                return content
-        except HTTPError as error:
-            raise RuntimeError(error.read().decode()) from error
-        except URLError as error:
-            raise ConnectionError(NOT_RUNNING.format(url=self._url)) from error
+        return post(self._url, body)
