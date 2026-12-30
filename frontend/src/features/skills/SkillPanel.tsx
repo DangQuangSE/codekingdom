@@ -1,5 +1,6 @@
 import type { Skill, SkillMap } from "../../api/client";
 import { SKILL_NAMES } from "../../api/labels";
+import { SkillStrength } from "./SkillStrength";
 import { useSkills, useUnlockSkill } from "./useSkills";
 
 const TOPIC_NAMES: Record<Skill["topic"], string> = { python: "Python", sql: "SQL" };
@@ -38,7 +39,7 @@ function SkillMapView({ skillMap, knowledgePoints }: Props) {
                 <li key={skill.name}>
                   <strong>{SKILL_NAMES[skill.name]}</strong>
                   {skill.is_unlocked ? (
-                    <span>Đã mở</span>
+                    <SkillStrength skill={skill} />
                   ) : (
                     <button
                       type="button"

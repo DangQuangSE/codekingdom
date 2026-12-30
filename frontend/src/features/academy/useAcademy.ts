@@ -28,7 +28,11 @@ export function useAnswer() {
           body: { answer },
         }),
       ),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.kingdom }),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.kingdom }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.skills }),
+      ]),
   });
 }
 

@@ -46,4 +46,5 @@ textarea { font-family: ui-monospace, monospace; }
 .result pre { background: var(--panel); white-space: pre-wrap; overflow-wrap: anywhere; }
 .correct { border-color: var(--good); }
 .wrong { border-color: var(--bad); }
+.card-list meter { flex-basis: 100%; width: 100%; }
 [role="alert"] { color: var(--bad); }
