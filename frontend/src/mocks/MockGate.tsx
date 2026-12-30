@@ -11,7 +11,7 @@ export function MockGate({ children }: { children: ReactNode }) {
     if (typeof window === "undefined") return;
     let active = true;
     void import("./worker")
-      .then(({ worker }) => worker.start({ onUnhandledFrame: "bypass" }))
+      .then(({ startWorker }) => startWorker())
       .then(() => active && setReady(true));
     return () => {
       active = false;

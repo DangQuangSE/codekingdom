@@ -52,7 +52,7 @@ function refuse(status: number, code: string, message: string) {
   return HttpResponse.json({ code, message }, { status });
 }
 
-export const worker = setupWorker(
+const worker = setupWorker(
   http.post("/api/session/guest", () => new HttpResponse(null, { status: 204 })),
   http.get("/api/kingdom", () => HttpResponse.json(kingdom)),
   http.post("/api/buildings/:name/upgrade", () =>
@@ -77,3 +77,11 @@ export const worker = setupWorker(
     });
   }),
 );
+
+let starting: ReturnType<typeof worker.start> | undefined;
+
+/** Ở chế độ dev, React chạy effect hai lần, còn MSW báo lỗi nếu bị bật lần thứ hai. */
+export function startWorker() {
+  starting ??= worker.start({ onUnhandledFrame: "bypass" });
+  return starting;
+}
