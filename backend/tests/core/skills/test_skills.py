@@ -1,4 +1,4 @@
-from codekingdom.core.skills import STARTER_SKILLS, TOPIC_OF, Skill, Topic
+from codekingdom.core.skills.skills import STARTER_SKILLS, TOPIC_OF, Skill, Topic
 
 
 def test_every_skill_has_a_topic():

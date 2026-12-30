@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from codekingdom.api.errors import ApiError
 from codekingdom.db.session import get_session
-from codekingdom.services import accounts
+from codekingdom.services.accounts import accounts
 
 SESSION_COOKIE = "ck_session"
 

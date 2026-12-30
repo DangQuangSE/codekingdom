@@ -8,7 +8,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from codekingdom.core.credentials import (
+from codekingdom.core.accounts.credentials import (
     LOGIN_BLOCK,
     MAX_FAILED_LOGINS,
     Credentials,
@@ -16,10 +16,10 @@ from codekingdom.core.credentials import (
     is_valid_username,
     normalize_username,
 )
-from codekingdom.core.skills import STARTER_SKILLS
+from codekingdom.core.skills.skills import STARTER_SKILLS
 from codekingdom.db.models import Kingdom, LoginSession, User, UserSkill
+from codekingdom.services.accounts.passwords import hash_password, is_password_correct
 from codekingdom.services.errors import GameError
-from codekingdom.services.passwords import hash_password, is_password_correct
 
 SESSION_LIFETIME = timedelta(days=30)
 

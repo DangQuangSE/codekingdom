@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from uuid import UUID
 
-from codekingdom.core.skills import Skill
+from codekingdom.core.skills.skills import Skill
 from codekingdom.oracle.elo import Ratings, probability
 
 # Đủ khó để học, đủ dễ để không nản.

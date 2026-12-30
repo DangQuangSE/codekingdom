@@ -1,8 +1,9 @@
 from fastapi import APIRouter
 
 from codekingdom.api.deps import CurrentUserId, DbSession, Now
-from codekingdom.api.schemas import ErrorOut, NotebookOut
-from codekingdom.services import reviews
+from codekingdom.api.schemas.common import ErrorOut
+from codekingdom.api.schemas.reviews import NotebookOut
+from codekingdom.services.quiz import reviews
 
 router = APIRouter(tags=["reviews"], responses={401: {"model": ErrorOut}})
 

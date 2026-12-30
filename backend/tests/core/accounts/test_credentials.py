@@ -1,6 +1,6 @@
 import pytest
 
-from codekingdom.core.credentials import (
+from codekingdom.core.accounts.credentials import (
     Credentials,
     is_valid_password,
     is_valid_username,

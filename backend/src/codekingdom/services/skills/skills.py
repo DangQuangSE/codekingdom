@@ -5,11 +5,11 @@ from uuid import UUID
 from sqlalchemy import Select, select
 from sqlalchemy.orm import Session
 
-from codekingdom.core.skills import TOPIC_OF, UNLOCK_COST, Skill, Topic
+from codekingdom.core.skills.skills import TOPIC_OF, UNLOCK_COST, Skill, Topic
 from codekingdom.db.models import UserSkill
 from codekingdom.oracle.strength import Strength, strength_of
 from codekingdom.services.errors import GameError
-from codekingdom.services.kingdoms import lock_kingdom
+from codekingdom.services.kingdom.kingdoms import lock_kingdom
 
 
 @dataclass(frozen=True)

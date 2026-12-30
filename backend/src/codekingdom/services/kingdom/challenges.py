@@ -9,28 +9,28 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from codekingdom.core.buildings import (
+from codekingdom.core.kingdom.buildings import (
     CHALLENGE_PASS,
     CHALLENGE_QUESTIONS,
     Building,
     passes_challenge,
     upgrade_cost,
 )
-from codekingdom.core.questions import AttemptContext
+from codekingdom.core.quiz.questions import AttemptContext
 from codekingdom.db.models import Attempt, Challenge, Kingdom
-from codekingdom.services.attempts import (
-    QuestionView,
-    ask,
-    find_pending,
-    load_candidates,
-    new_attempt,
-)
-from codekingdom.services.kingdoms import (
+from codekingdom.services.kingdom.kingdoms import (
     find_open_challenge,
     lock_kingdom,
     pay_and_level_up,
     require_gold,
     require_same_level,
+)
+from codekingdom.services.quiz.attempts import (
+    QuestionView,
+    ask,
+    find_pending,
+    load_candidates,
+    new_attempt,
 )
 
 

@@ -8,9 +8,9 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from codekingdom.core.reviews import REVIEW_GAPS, ReviewPlan, first_plan, next_plan
-from codekingdom.core.rewards import Difficulty
-from codekingdom.core.skills import Skill
+from codekingdom.core.quiz.reviews import REVIEW_GAPS, ReviewPlan, first_plan, next_plan
+from codekingdom.core.quiz.rewards import Difficulty
+from codekingdom.core.skills.skills import Skill
 from codekingdom.db.models import Attempt, Question, Review
 
 MAX_SHOWN = 50

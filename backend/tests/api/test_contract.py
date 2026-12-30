@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from codekingdom.api.export_openapi import render
-from codekingdom.api.schemas import QuestionOut
+from codekingdom.api.schemas.questions import QuestionOut
 
 
 def test_question_never_exposes_the_answer():

@@ -2,8 +2,8 @@ import pytest
 from sqlalchemy import select
 
 from codekingdom.db.models import Question
-from codekingdom.services.question_bank import SyncResult, sync_questions
-from codekingdom.services.question_records import QuestionRecord
+from codekingdom.services.content.question_bank import SyncResult, sync_questions
+from codekingdom.services.content.question_records import QuestionRecord
 
 pytestmark = pytest.mark.db
 

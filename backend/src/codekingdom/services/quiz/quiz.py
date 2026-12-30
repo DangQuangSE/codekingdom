@@ -8,10 +8,10 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from codekingdom.core.buildings import gold_capacity
-from codekingdom.core.gold import deposit
-from codekingdom.core.questions import AttemptContext, is_answer_correct
-from codekingdom.core.rewards import (
+from codekingdom.core.kingdom.buildings import gold_capacity
+from codekingdom.core.kingdom.gold import deposit
+from codekingdom.core.quiz.questions import AttemptContext, is_answer_correct
+from codekingdom.core.quiz.rewards import (
     KNOWLEDGE_POINTS,
     PATCH_GOLD,
     PATCH_KNOWLEDGE,
@@ -19,7 +19,10 @@ from codekingdom.core.rewards import (
     gold_reward,
 )
 from codekingdom.db.models import Attempt, Kingdom, Question
-from codekingdom.services.attempts import (
+from codekingdom.services.errors import GameError
+from codekingdom.services.kingdom.challenges import ChallengeView, record_answer
+from codekingdom.services.kingdom.kingdoms import lock_kingdom, save_gold, settled_gold
+from codekingdom.services.quiz.attempts import (
     QuestionView,
     ask,
     ask_review,
@@ -27,16 +30,13 @@ from codekingdom.services.attempts import (
     load_candidates,
     new_attempt,
 )
-from codekingdom.services.challenges import ChallengeView, record_answer
-from codekingdom.services.errors import GameError
-from codekingdom.services.kingdoms import lock_kingdom, save_gold, settled_gold
-from codekingdom.services.ratings import learn_from_answer
-from codekingdom.services.reviews import (
+from codekingdom.services.quiz.reviews import (
     ReviewResult,
     ReviewStatus,
     find_due_review,
     record_review,
 )
+from codekingdom.services.skills.ratings import learn_from_answer
 
 ACADEMY_CONTEXTS = (AttemptContext.LEARN, AttemptContext.REVIEW)
 

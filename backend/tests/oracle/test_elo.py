@@ -1,6 +1,6 @@
 import pytest
 
-from codekingdom.core.rewards import Difficulty
+from codekingdom.core.quiz.rewards import Difficulty
 from codekingdom.oracle.elo import (
     STARTING_DIFFICULTY,
     Ratings,

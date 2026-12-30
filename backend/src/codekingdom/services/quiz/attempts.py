@@ -9,15 +9,15 @@ from uuid import UUID
 from sqlalchemy import ColumnElement, func, select
 from sqlalchemy.orm import Session
 
-from codekingdom.core.questions import AttemptContext, QuestionKind
-from codekingdom.core.rewards import Difficulty
-from codekingdom.core.skills import Skill
+from codekingdom.core.quiz.questions import AttemptContext, QuestionKind
+from codekingdom.core.quiz.rewards import Difficulty
+from codekingdom.core.skills.skills import Skill
 from codekingdom.db.models import Attempt, Question, Review
 from codekingdom.oracle.elo import MODEL_VERSION, guess_chance
 from codekingdom.oracle.selection import Candidate, Choice, choose_question, choose_review
 from codekingdom.services.errors import GameError
-from codekingdom.services.ratings import load_skills
-from codekingdom.services.skills import unlocked_skills
+from codekingdom.services.skills.ratings import load_skills
+from codekingdom.services.skills.skills import unlocked_skills
 
 MAX_CANDIDATES = 2000
 

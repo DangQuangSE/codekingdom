@@ -1,4 +1,4 @@
-"""Nạp câu hỏi đã duyệt vào database: python -m codekingdom.services.question_bank"""
+"""Nạp câu hỏi đã duyệt vào database: python -m codekingdom.services.content.question_bank"""
 
 import sys
 from dataclasses import dataclass
@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from codekingdom.db.models import Question
 from codekingdom.db.session import get_engine
 from codekingdom.oracle.elo import STARTING_DIFFICULTY
-from codekingdom.services.question_records import (
+from codekingdom.services.content.question_records import (
     InvalidQuestionsError,
     QuestionRecord,
     parse_questions,

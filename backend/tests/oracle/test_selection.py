@@ -5,7 +5,7 @@ from uuid import UUID
 
 import pytest
 
-from codekingdom.core.skills import Skill
+from codekingdom.core.skills.skills import Skill
 from codekingdom.oracle.elo import Ratings, probability, update
 from codekingdom.oracle.selection import Candidate, choose_question, choose_review
 

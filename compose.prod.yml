@@ -23,7 +23,7 @@ services:
   prepare:
     build: { context: ., dockerfile: docker/backend.Dockerfile }
     image: codekingdom-backend
-    command: ["sh", "-c", "alembic upgrade head && python -m codekingdom.services.question_bank"]
+    command: ["sh", "-c", "alembic upgrade head && python -m codekingdom.services.content.question_bank"]
     environment: *database
     depends_on:
       postgres: { condition: service_healthy }

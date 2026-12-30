@@ -4,11 +4,11 @@ from pathlib import Path
 
 import pytest
 
-from codekingdom.core.skills import Skill
-from codekingdom.services.question_bank import read_content
-from codekingdom.services.question_records import InvalidQuestionsError, parse_questions
+from codekingdom.core.skills.skills import Skill
+from codekingdom.services.content.question_bank import read_content
+from codekingdom.services.content.question_records import InvalidQuestionsError, parse_questions
 
-CONTENT = Path(__file__).parents[1] / "content" / "questions"
+CONTENT = Path(__file__).parents[2] / "content" / "questions"
 
 VALID = {
     "key": "py-example",

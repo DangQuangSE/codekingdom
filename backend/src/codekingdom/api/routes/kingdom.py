@@ -1,9 +1,11 @@
 from fastapi import APIRouter
 
 from codekingdom.api.deps import CurrentUserId, DbSession, Now, Rng
-from codekingdom.api.schemas import ChallengeTurnOut, ErrorOut, KingdomOut, UpgradeIn
-from codekingdom.core.buildings import Building
-from codekingdom.services import challenges, kingdoms
+from codekingdom.api.schemas.challenges import ChallengeTurnOut
+from codekingdom.api.schemas.common import ErrorOut
+from codekingdom.api.schemas.kingdom import KingdomOut, UpgradeIn
+from codekingdom.core.kingdom.buildings import Building
+from codekingdom.services.kingdom import challenges, kingdoms
 
 router = APIRouter(tags=["kingdom"], responses={401: {"model": ErrorOut}})
 

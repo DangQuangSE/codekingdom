@@ -6,9 +6,9 @@ from uuid import NAMESPACE_URL, UUID, uuid5
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 from pydantic_core import ErrorDetails
 
-from codekingdom.core.questions import CHOICE_COUNT, QuestionKind
-from codekingdom.core.rewards import Difficulty
-from codekingdom.core.skills import Skill
+from codekingdom.core.quiz.questions import CHOICE_COUNT, QuestionKind
+from codekingdom.core.quiz.rewards import Difficulty
+from codekingdom.core.skills.skills import Skill
 
 
 class QuestionRecord(BaseModel):

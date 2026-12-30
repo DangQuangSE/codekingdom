@@ -1,6 +1,6 @@
 import pytest
 
-from codekingdom.core.buildings import (
+from codekingdom.core.kingdom.buildings import (
     Building,
     gold_capacity,
     is_level_capped,

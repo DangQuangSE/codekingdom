@@ -5,7 +5,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from codekingdom.core.skills import TOPIC_OF, Skill
+from codekingdom.core.skills.skills import TOPIC_OF, Skill
 from codekingdom.db.models import Question, UserSkill
 from codekingdom.oracle.elo import Ratings, guess_chance, starting_skill, update
 

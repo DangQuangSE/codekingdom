@@ -1,6 +1,6 @@
 from datetime import UTC, datetime, timedelta
 
-from codekingdom.core.reviews import ReviewPlan, first_plan, next_plan
+from codekingdom.core.quiz.reviews import ReviewPlan, first_plan, next_plan
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 

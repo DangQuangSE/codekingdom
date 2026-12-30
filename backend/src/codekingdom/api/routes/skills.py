@@ -1,9 +1,10 @@
 from fastapi import APIRouter
 
 from codekingdom.api.deps import CurrentUserId, DbSession, Now
-from codekingdom.api.schemas import ErrorOut, SkillMapOut
-from codekingdom.core.skills import Skill
-from codekingdom.services import skills
+from codekingdom.api.schemas.common import ErrorOut
+from codekingdom.api.schemas.skills import SkillMapOut
+from codekingdom.core.skills.skills import Skill
+from codekingdom.services.skills import skills
 
 router = APIRouter(tags=["skills"], responses={401: {"model": ErrorOut}})
 

@@ -1,6 +1,6 @@
 from datetime import UTC, datetime, timedelta
 
-from codekingdom.core.gold import GoldState, deposit, settle
+from codekingdom.core.kingdom.gold import GoldState, deposit, settle
 
 START = datetime(2026, 1, 1, tzinfo=UTC)
 

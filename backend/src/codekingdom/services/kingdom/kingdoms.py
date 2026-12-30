@@ -5,14 +5,14 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from codekingdom.core.buildings import (
+from codekingdom.core.kingdom.buildings import (
     Building,
     gold_capacity,
     gold_rate_per_hour,
     is_level_capped,
     upgrade_cost,
 )
-from codekingdom.core.gold import GoldState, settle
+from codekingdom.core.kingdom.gold import GoldState, settle
 from codekingdom.db.models import Challenge, Kingdom
 from codekingdom.services.errors import GameError
 

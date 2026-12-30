@@ -15,7 +15,7 @@ docker compose up -d
 cd backend
 uv sync
 uv run alembic upgrade head
-uv run python -m codekingdom.services.question_bank   # nạp câu hỏi
+uv run python -m codekingdom.services.content.question_bank   # nạp câu hỏi
 uv run uvicorn codekingdom.api.app:app --reload
 ```
 
@@ -58,7 +58,7 @@ cd ../frontend && pnpm gen:api
 
 ## Khi thêm hoặc sửa câu hỏi
 
-Mỗi dòng trong `backend/content/questions/*.jsonl` là một câu, khuôn dạng ở `services/question_records.py`. Sửa xong
+Mỗi dòng trong `backend/content/questions/*.jsonl` là một câu, khuôn dạng ở `services/content/question_records.py`. Sửa xong
 thì chạy lại lệnh nạp ở trên. Database được đưa về đúng nội dung các file: câu bị xóa khỏi file sẽ ngừng xuất hiện.
 
 - Không đổi `key` của câu đã có, vì lượt trả lời cũ gắn với nó.

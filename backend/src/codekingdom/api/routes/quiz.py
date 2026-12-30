@@ -3,9 +3,11 @@ from uuid import UUID
 from fastapi import APIRouter
 
 from codekingdom.api.deps import CurrentUserId, DbSession, Now, Rng
-from codekingdom.api.schemas import AnswerIn, AnswerOut, ErrorOut, QuestionOut, ReportIn
-from codekingdom.services import quiz, reports
-from codekingdom.services.attempts import QuestionView
+from codekingdom.api.schemas.answers import AnswerIn, AnswerOut, ReportIn
+from codekingdom.api.schemas.common import ErrorOut
+from codekingdom.api.schemas.questions import QuestionOut
+from codekingdom.services.quiz import quiz, reports
+from codekingdom.services.quiz.attempts import QuestionView
 
 router = APIRouter(tags=["quiz"], responses={401: {"model": ErrorOut}, 409: {"model": ErrorOut}})
 

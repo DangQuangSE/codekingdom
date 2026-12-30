@@ -3,8 +3,8 @@
 from collections.abc import Collection
 from dataclasses import dataclass
 
-from codekingdom.core.questions import CHOICE_COUNT
-from codekingdom.core.rewards import Difficulty
+from codekingdom.core.quiz.questions import CHOICE_COUNT
+from codekingdom.core.quiz.rewards import Difficulty
 
 # Đổi công thức hay hằng số thì đổi tên phiên bản, vì `attempts` ghi lại nó để đánh giá.
 MODEL_VERSION = "elo-1"

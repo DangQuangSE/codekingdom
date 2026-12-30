@@ -1,6 +1,6 @@
 import pytest
 
-from codekingdom.core.questions import is_answer_correct
+from codekingdom.core.quiz.questions import is_answer_correct
 
 
 @pytest.mark.parametrize("answer", ["a\nNone", "a\nNone\n", "a  \r\nNone\t\n\n"])

@@ -8,9 +8,10 @@ from codekingdom.api.deps import (
     OptionalUserId,
     SessionToken,
 )
-from codekingdom.api.schemas import CredentialsIn, ErrorOut, SessionOut
-from codekingdom.core.credentials import Credentials
-from codekingdom.services import accounts
+from codekingdom.api.schemas.accounts import CredentialsIn, SessionOut
+from codekingdom.api.schemas.common import ErrorOut
+from codekingdom.core.accounts.credentials import Credentials
+from codekingdom.services.accounts import accounts
 from codekingdom.settings import get_settings
 
 router = APIRouter(tags=["session"])
