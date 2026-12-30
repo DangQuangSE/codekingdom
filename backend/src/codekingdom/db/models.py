@@ -1,7 +1,17 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, MetaData, String, Text, text
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    MetaData,
+    String,
+    Text,
+    UniqueConstraint,
+    text,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -119,6 +129,24 @@ class Challenge(Base):
     is_passed: Mapped[bool | None]
 
 
+class Review(Base):
+    """Một bug trong Sổ Sửa Bug: câu đã trả lời sai và ngày phải ôn lại."""
+
+    __tablename__ = "reviews"
+    __table_args__ = (
+        UniqueConstraint("user_id", "question_id", name="uq_reviews_user_question"),
+        Index("ix_reviews_user_id_due_at", "user_id", "due_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    question_id: Mapped[UUID] = mapped_column(ForeignKey("questions.id"), index=True)
+    # Số lần ôn đúng liên tiếp
+    passed: Mapped[int] = mapped_column(default=0)
+    # NULL nghĩa là đã vá xong
+    due_at: Mapped[datetime | None]
+
+
 class Attempt(Base):
     """Một lượt hỏi. Tạo khi đưa câu hỏi, điền kết quả khi người chơi trả lời."""
 
@@ -130,6 +158,9 @@ class Attempt(Base):
     question_id: Mapped[UUID] = mapped_column(ForeignKey("questions.id"), index=True)
     challenge_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("challenges.id", ondelete="CASCADE"), index=True
+    )
+    review_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("reviews.id", ondelete="CASCADE"), index=True
     )
     asked_at: Mapped[datetime]
     answered_at: Mapped[datetime | None]
