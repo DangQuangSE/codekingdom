@@ -1,6 +1,5 @@
 import pytest
 from generator.guessing.guesses import (
-    Guess,
     GuessResult,
     guess_output,
     pick_distractors,
@@ -20,7 +19,7 @@ class FakeModel:
         output = self.outputs[question.seed % len(self.outputs)]
         if output is None:
             raise ValueError("cắt giữa chừng")
-        return shape(output=output)
+        return shape(steps="", output=output)
 
 
 def test_guesses_are_compared_with_the_real_output():
@@ -37,7 +36,7 @@ def test_line_ends_do_not_make_a_guess_wrong():
 def test_a_broken_reply_counts_as_wrong_but_is_not_a_distractor():
     result = guess_output(FakeModel(None, "7"), Topic.PYTHON, "print(1)", "1")
     assert result.right_share == 0
-    assert pick_distractors(result.wrong, 3) == ["7"]
+    assert pick_distractors(result.wrong, "1", 3) == ["7"]
 
 
 def test_each_guess_sees_the_code_and_has_its_own_seed():
@@ -50,7 +49,13 @@ def test_each_guess_sees_the_code_and_has_its_own_seed():
 
 
 def test_the_most_common_wrong_guesses_become_distractors():
-    assert pick_distractors(["a", "b", "b", "c", "c", "c", "d", "d"], 3) == ["c", "b", "d"]
+    wrong = ["a", "b", "b", "c", "c", "c", "d", "d"]
+    assert pick_distractors(wrong, "x", 3) == ["c", "b", "d"]
+
+
+def test_distractors_must_look_different():
+    wrong = ["15, 25", "15 15", "15, 15", "'15' 25", "-15 25"]
+    assert pick_distractors(wrong, "15 25", 3) == ["15 15", "-15 25"]
 
 
 @pytest.mark.parametrize(
@@ -63,4 +68,3 @@ def test_more_wrong_guesses_mean_a_harder_question(wrong_share, difficulty):
 
 def test_right_share_counts_every_guess():
     assert GuessResult(3, ["a"]).right_share == 0.75
-    assert Guess.model_validate_json('{"output": "1"}').output == "1"

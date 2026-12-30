@@ -12,12 +12,16 @@ from generator.guessing.constants import (
     GUESS_REQUEST,
     GUESS_TEMPERATURE,
     NO_GUESS,
+    REPLY_FORMAT,
+    UNSEEN_DIFFERENCE,
     WRONG_SHARE_LEVELS,
 )
 from generator.llm.client import LanguageModel, Question
 
 
 class Guess(BaseModel):
+    # Phải đứng trước `output`: không nháp thì LLM đoán bừa, các lần sai không giống người học.
+    steps: str
     output: str
 
 
@@ -32,7 +36,7 @@ class GuessResult:
 
 
 def guess_output(model: LanguageModel, topic: Topic, code: str, answer: str) -> GuessResult:
-    text = GUESS_REQUEST[topic].format(code=code)
+    text = GUESS_REQUEST[topic].format(code=code) + REPLY_FORMAT
     guesses = [
         _guess(model, Question(text, seed, GUESS_TEMPERATURE)) for seed in range(GUESS_COUNT)
     ]
@@ -40,13 +44,21 @@ def guess_output(model: LanguageModel, topic: Topic, code: str, answer: str) -> 
     return GuessResult(len(guesses) - len(wrong), wrong)
 
 
-def pick_distractors(wrong: Sequence[str], count: int) -> list[str]:
+def pick_distractors(wrong: Sequence[str], answer: str, count: int) -> list[str]:
     seen = Counter(guess for guess in wrong if guess != NO_GUESS)
-    return [guess for guess, _ in seen.most_common(count)]
+    different: dict[str, str] = {}
+    for guess, _ in seen.most_common():
+        different.setdefault(_look(guess), guess)
+    different.pop(_look(answer), None)
+    return list(different.values())[:count]
 
 
 def suggest_difficulty(wrong_share: float) -> Difficulty:
     return next(level for least, level in WRONG_SHARE_LEVELS if wrong_share >= least)
+
+
+def _look(output: str) -> str:
+    return UNSEEN_DIFFERENCE.sub(" ", output).strip()
 
 
 def _guess(model: LanguageModel, question: Question) -> str:

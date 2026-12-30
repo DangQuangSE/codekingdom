@@ -28,7 +28,7 @@ class FakeModel:
 
     def ask(self, question, shape):
         if shape is not Draft:
-            return shape(output=self.guesses[question.seed % len(self.guesses)])
+            return shape(steps="", output=self.guesses[question.seed % len(self.guesses)])
         self.requests.append(question.text)
         draft = self.drafts.pop(0) if self.drafts else None
         if draft is None:

@@ -21,7 +21,7 @@ EXAMPLE = QuestionTemplate(
 class OneIdeaModel:
     def ask(self, question, shape):
         if shape is not Draft:
-            return shape(output="0")
+            return shape(steps="", output="0")
         if "Hopeless" in question.text:
             raise ValueError("cắt giữa chừng")
         values = [{"a": number} for number in range(4)]

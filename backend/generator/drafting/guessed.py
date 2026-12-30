@@ -29,7 +29,7 @@ def add_guesses(
     ]
     variants = [
         run.variant.model_copy(
-            update={"distractors": pick_distractors(result.wrong, DISTRACTOR_COUNT)}
+            update={"distractors": pick_distractors(result.wrong, run.answer, DISTRACTOR_COUNT)}
         )
         for run, result in zip(checked, results, strict=True)
     ]
