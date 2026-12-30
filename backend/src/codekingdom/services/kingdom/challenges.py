@@ -60,11 +60,7 @@ def take_turn(
     return turn
 
 
-def record_answer(
-    db: Session, attempt: Attempt, kingdom: Kingdom, now: datetime
-) -> ChallengeView | None:
-    if attempt.challenge_id is None:
-        return None
+def record_answer(db: Session, attempt: Attempt, kingdom: Kingdom, now: datetime) -> ChallengeView:
     challenge = db.get_one(Challenge, attempt.challenge_id)
     db.flush()
     progress = _progress(db, challenge)
