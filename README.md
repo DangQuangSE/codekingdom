@@ -100,21 +100,21 @@ Khi dùng Claude Code, mở nó tại thư mục gốc của repo để hook ch�
 
 ## Cấu trúc
 
-Backend chia theo lớp, trong mỗi lớp chia theo module: `accounts`, `kingdom`, `quiz`, `skills`.
+Backend chia theo lớp, trong mỗi lớp chia theo module: `accounts`, `battle`, `kingdom`, `quiz`, `skills`.
 
 ```text
 backend/src/codekingdom/
 ├── api/            # route, schema JSON; không chứa luật game
 │   ├── constants.py
-│   ├── routes/     # accounts, kingdom, quiz, skills, reviews
+│   ├── routes/     # accounts, battle, kingdom, quiz, skills, reviews
 │   └── schemas/
 ├── services/       # mỗi thao tác của người chơi: khóa dòng, áp luật, commit
-│   ├── accounts/   ├── kingdom/   ├── quiz/   ├── skills/
+│   ├── accounts/   ├── battle/   ├── kingdom/   ├── quiz/   ├── skills/
 │   └── content/    # nạp câu hỏi từ file JSONL
 ├── oracle/         # Elo, chọn câu hỏi
 ├── db/             # bảng dữ liệu (models/<module>.py), kết nối
 └── core/           # luật game, Python thuần; hàm nhận `now` thay vì tự lấy giờ
-    ├── accounts/   ├── kingdom/   ├── quiz/   └── skills/
+    ├── accounts/   ├── battle/   ├── kingdom/   ├── quiz/   └── skills/
 ```
 
 `import-linter` chặn việc gọi ngược từ lớp dưới lên lớp trên.
@@ -129,7 +129,8 @@ backend/generator/  # chạy trên máy người soạn câu hỏi, không có t
 ```text
 frontend/src/
 ├── app/            # trang Next.js, ghép các màn hình. Build ra file tĩnh, không có server Node
-├── features/       # academy, kingdom, reviews, session, skills: mỗi màn hình một thư mục
+├── features/       # academy, battle, kingdom, reviews, session, skills: mỗi màn hình một thư mục
+├── components/     # thành phần dùng chung cho nhiều feature
 ├── api/            # client, type sinh tự động, khóa cache, tên hiển thị
 └── mocks/          # API giả
 ```

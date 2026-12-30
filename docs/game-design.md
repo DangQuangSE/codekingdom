@@ -92,14 +92,16 @@ Phần thưởng tính theo độ khó và trả lời sai làm mất combo, nê
 
 Tính năng này chỉ làm khi còn thời gian.
 
-* **Lối chơi:** Boss có 100 máu, thành trì có 100 máu. Trả lời đúng gây sát thương theo độ khó.
-* **Nhịp tấn công (Tick Rate):** cứ 12 giây Boss ra đòn một lần. Trả lời sai không bị phạt thêm, nhưng đã mất thời gian.
+* **Lối chơi:** Boss có 100 máu, thành trì có 100 máu. Trả lời đúng gây sát thương theo độ khó: EASY 10, MEDIUM 15, HARD 20.
+* **Nhịp tấn công (Tick Rate):** cứ 12 giây Boss ra đòn một lần, mỗi đòn trừ 5 máu, nên một trận dài nhất 4 phút. Trả lời sai không bị phạt thêm, nhưng đã mất thời gian.
 * **Cách tính đòn:** server không chạy bộ đếm. Mỗi lần có yêu cầu, server tính lại từ mốc bắt đầu: `so_don = (bay_gio - bat_dau) // 12`. Server khởi động lại cũng không mất trận.
 * **Boss thích nghi:** khoảng 60% câu hỏi rơi vào kỹ năng yếu nhất của người chơi theo The Oracle, 40% còn lại chia cho các kỹ năng khác.
-* **Không cập nhật trình độ từ trận Boss:** áp lực thời gian đo cả tốc độ đọc, nên kết quả trận chỉ dùng để thưởng.
+* **Không cập nhật trình độ từ trận Boss:** áp lực thời gian đo cả tốc độ đọc, nên kết quả trận chỉ dùng để thưởng. Câu sai cũng không vào Sổ Sửa Bug, combo giữ nguyên.
+* **Thắng:** nhận 100 vàng và 5 Điểm Tri Thức. **Thua:** không mất gì, đánh lại được ngay.
+* **Rời trận:** Boss vẫn ra đòn. Quay lại khi trận chưa kết thúc thì đánh tiếp đúng câu đang dở.
 * **Sau trận:** hiện bảng điểm theo kỹ năng và gợi ý phần nên ôn.
 
-Boss đầu tiên là `NoneType Phantom`. Chỉ số máu và nhịp ra đòn là giá trị khởi điểm, cần chỉnh lại sau khi chơi thử.
+Boss đầu tiên là `NoneType Phantom`. Máu, sát thương, nhịp ra đòn và phần thưởng là giá trị khởi điểm, cần chỉnh lại sau khi chơi thử.
 
 ### 3.4. Các Tính Năng Làm Sau
 
@@ -307,8 +309,9 @@ Mọi đường dẫn có tiền tố `/api`, nhận và trả JSON.
 | GET | `/skills` | Bản đồ kỹ năng của người chơi |
 | POST | `/skills/{name}/unlock` | Mở kỹ năng bằng Điểm Tri Thức |
 | GET | `/reviews` | Sổ Sửa Bug: câu chưa vá và ngày đến hạn |
-| POST | `/battles` | Bắt đầu trận Boss |
+| POST | `/battles` | Bắt đầu trận Boss, hoặc quay lại trận đang dở |
 | GET | `/battles/{id}` | Trạng thái trận Boss, tính lại số đòn đã ra |
+| POST | `/battles/{id}/questions/next` | Câu tiếp theo trong trận |
 
 ### 5.5. Quy Tắc Chống Lỗi Và Gian Lận
 
