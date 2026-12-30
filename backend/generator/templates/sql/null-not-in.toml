@@ -1,0 +1,29 @@
+key = "sql-null-not-in"
+skill = "sql_null"
+difficulty = "MEDIUM"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH items(x) AS (
+  VALUES (1), (2), (3)
+)
+SELECT count(*)
+FROM items
+WHERE x {{condition}};
+'''
+explanation = "x NOT IN (1, NULL) nghĩa là x <> 1 AND x <> NULL. Vế sau luôn là NULL nên điều kiện không bao giờ đúng. IN thì vẫn đúng khi x bằng một giá trị trong danh sách."
+source = "https://www.postgresql.org/docs/current/functions-subquery.html"
+
+[[variants]]
+values = { condition = "NOT IN (1, NULL)" }
+
+[[variants]]
+values = { condition = "NOT IN (1)" }
+
+[[variants]]
+values = { condition = "IN (1, NULL)" }
+
+[[variants]]
+values = { condition = "IN (1, 2, 3, NULL)" }
+
+[[variants]]
+values = { condition = "NOT IN (4, NULL)" }

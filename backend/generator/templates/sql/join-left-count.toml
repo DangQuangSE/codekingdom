@@ -1,0 +1,38 @@
+key = "sql-join-left-count"
+skill = "sql_join"
+difficulty = "HARD"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH heroes(id, name) AS (
+  VALUES (1, 'An'), (2, 'Bo')
+), quests(hero, reward) AS (
+  VALUES (1, 10), (1, NULL)
+)
+SELECT name, {{expression}}
+FROM heroes
+LEFT JOIN quests ON hero = id
+GROUP BY name
+ORDER BY name;
+'''
+explanation = "Bo không có nhiệm vụ nhưng LEFT JOIN vẫn tạo một dòng cho Bo, với các cột của quests là NULL. count(*) đếm cả dòng đó, còn count(cột) và sum bỏ qua NULL."
+source = "https://www.postgresql.org/docs/current/tutorial-agg.html"
+
+[[variants]]
+values = { expression = "count(*)" }
+distractors = ["An | 2\nBo | 0", "An | 2\nBo | 2", "An | 2\nNULL | 0"]
+
+[[variants]]
+values = { expression = "count(hero)" }
+distractors = ["An | 1\nBo | 0", "An | 2\nBo | 1", "An | 2\nNULL | 0"]
+
+[[variants]]
+values = { expression = "count(reward)" }
+distractors = ["An | 2\nBo | NULL", "An | 1\nBo | 1", "An | 2\nBo | 0"]
+
+[[variants]]
+values = { expression = "sum(reward)" }
+distractors = ["An | 10\nNULL | NULL", "An | 10\nBo | 0", "An | NULL\nBo | NULL"]
+
+[[variants]]
+values = { expression = "count(DISTINCT id)" }
+distractors = ["An | 1\nBo | 0", "An | 1\nBo | 2", "An | 1\nNULL | 0"]

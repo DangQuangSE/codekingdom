@@ -1,0 +1,34 @@
+key = "sql-window-lag-partition"
+skill = "sql_window"
+difficulty = "HARD"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH scores(player, round, points) AS (
+  VALUES ('An', 1, 5), ('An', 2, 8), ('Bo', 1, 6), ('Bo', 2, 4)
+)
+SELECT player, round, {{expression}}
+FROM scores
+ORDER BY player, round;
+'''
+explanation = "PARTITION BY tách riêng từng người chơi, nên lag và lead không lấy dòng của người khác. Dòng không có dòng trước hoặc sau trong phần của nó thì nhận NULL."
+source = "https://www.postgresql.org/docs/current/functions-window.html"
+
+[[variants]]
+values = { expression = "lag(points) OVER (PARTITION BY player ORDER BY round)" }
+distractors = ["An | 1 | NULL\nAn | 2 | 5\nBo | 1 | 8\nBo | 2 | 6", "An | 1 | 8\nAn | 2 | NULL\nBo | 1 | 4\nBo | 2 | NULL", "An | 1 | NULL\nAn | 2 | 3\nBo | 1 | NULL\nBo | 2 | -2"]
+
+[[variants]]
+values = { expression = "lag(points) OVER (ORDER BY player, round)" }
+distractors = ["An | 1 | NULL\nAn | 2 | 5\nBo | 1 | NULL\nBo | 2 | 6", "An | 1 | 8\nAn | 2 | NULL\nBo | 1 | 4\nBo | 2 | NULL", "An | 1 | NULL\nAn | 2 | 3\nBo | 1 | NULL\nBo | 2 | -2"]
+
+[[variants]]
+values = { expression = "lead(points) OVER (PARTITION BY player ORDER BY round)" }
+distractors = ["An | 1 | NULL\nAn | 2 | NULL\nBo | 1 | NULL\nBo | 2 | NULL", "An | 1 | NULL\nAn | 2 | 8\nBo | 1 | NULL\nBo | 2 | 4", "An | 1 | NULL\nAn | 2 | 5\nBo | 1 | NULL\nBo | 2 | 6"]
+
+[[variants]]
+values = { expression = "points - lag(points) OVER (PARTITION BY player ORDER BY round)" }
+distractors = ["An | 1 | 5\nAn | 2 | 3\nBo | 1 | 6\nBo | 2 | -2", "An | 1 | NULL\nAn | 2 | 5\nBo | 1 | NULL\nBo | 2 | 6", "An | 1 | NULL\nAn | 2 | 5\nBo | 1 | 8\nBo | 2 | 6"]
+
+[[variants]]
+values = { expression = "lag(points, 1, 0) OVER (PARTITION BY player ORDER BY round)" }
+distractors = ["An | 1 | 5\nAn | 2 | 8\nBo | 1 | 6\nBo | 2 | 4", "An | 1 | NULL\nAn | 2 | 5\nBo | 1 | NULL\nBo | 2 | 6", "An | 1 | NULL\nAn | 2 | 5\nBo | 1 | 8\nBo | 2 | 6"]

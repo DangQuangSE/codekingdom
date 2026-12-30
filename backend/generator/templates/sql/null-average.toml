@@ -1,0 +1,30 @@
+key = "sql-null-average"
+skill = "sql_null"
+difficulty = "HARD"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH results(score) AS (
+  VALUES {{scores}}
+)
+SELECT round(avg(score)), sum(score) / count(*)
+FROM results;
+'''
+explanation = "avg chỉ chia cho số dòng có điểm, còn count(*) đếm cả dòng NULL. Hai cách tính chỉ giống nhau khi không có NULL."
+source = "https://www.postgresql.org/docs/current/functions-aggregate.html"
+
+[[variants]]
+values = { scores = "(6), (NULL), (12)" }
+distractors = ["9 | NULL", "9 | 18", "9 | 9"]
+
+[[variants]]
+values = { scores = "(6), (9), (12)" }
+
+[[variants]]
+values = { scores = "(10), (NULL)" }
+distractors = ["10 | 10", "5 | 5", "10 | NULL"]
+
+[[variants]]
+values = { scores = "(8), (NULL), (NULL), (NULL)" }
+
+[[variants]]
+values = { scores = "(4), (8), (NULL)" }

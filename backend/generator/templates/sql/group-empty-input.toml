@@ -1,0 +1,29 @@
+key = "sql-group-empty-input"
+skill = "sql_group_by"
+difficulty = "MEDIUM"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH orders(city, total) AS (
+  VALUES ('Huế', 10), ('Huế', 30)
+)
+SELECT {{columns}}
+FROM orders
+WHERE city = 'Vinh';
+'''
+explanation = "Không có GROUP BY thì hàm tổng hợp luôn trả về đúng một dòng, kể cả khi không dòng nào qua được WHERE. Khi đó count bằng 0, còn sum và max là NULL."
+source = "https://www.postgresql.org/docs/current/functions-aggregate.html"
+
+[[variants]]
+values = { columns = "count(*), sum(total)" }
+
+[[variants]]
+values = { columns = "count(total), coalesce(sum(total), 0)" }
+
+[[variants]]
+values = { columns = "max(total)" }
+
+[[variants]]
+values = { columns = "sum(total) + 1, count(*) + 1" }
+
+[[variants]]
+values = { columns = "coalesce(max(total), -1)" }

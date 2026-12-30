@@ -1,0 +1,30 @@
+key = "sql-null-sort-position"
+skill = "sql_null"
+difficulty = "HARD"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH heroes(name, level) AS (
+  VALUES ('An', 3), ('Bo', NULL), ('Chi', 7)
+)
+SELECT name
+FROM heroes
+ORDER BY {{order}};
+'''
+explanation = "PostgreSQL coi NULL lớn hơn mọi giá trị khi sắp xếp: tăng dần thì NULL ở cuối, giảm dần thì ở đầu. NULLS FIRST và NULLS LAST đổi vị trí này."
+source = "https://www.postgresql.org/docs/current/queries-order.html"
+
+[[variants]]
+values = { order = "level" }
+distractors = ["Bo\nAn\nChi", "Bo\nChi\nAn", "Chi\nAn\nBo"]
+
+[[variants]]
+values = { order = "level DESC" }
+distractors = ["An\nChi\nBo", "Chi\nAn\nBo", "Bo\nAn\nChi"]
+
+[[variants]]
+values = { order = "level NULLS FIRST" }
+distractors = ["An\nChi\nBo", "Bo\nChi\nAn", "Chi\nAn\nBo"]
+
+[[variants]]
+values = { order = "level DESC NULLS LAST" }
+distractors = ["An\nBo\nChi", "An\nChi\nBo", "Bo\nChi\nAn"]

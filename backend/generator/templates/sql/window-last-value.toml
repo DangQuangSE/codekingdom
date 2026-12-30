@@ -1,0 +1,34 @@
+key = "sql-window-last-value"
+skill = "sql_window"
+difficulty = "MEDIUM"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH sales(day, amount) AS (
+  VALUES (1, 10), (2, 30), (3, 20)
+)
+SELECT day, {{expression}}
+FROM sales
+ORDER BY day;
+'''
+explanation = "Khi OVER có ORDER BY, khung mặc định kết thúc ở dòng hiện tại, nên last_value trả về chính dòng đó. Muốn lấy dòng cuối thật thì phải mở khung đến UNBOUNDED FOLLOWING."
+source = "https://www.postgresql.org/docs/current/functions-window.html"
+
+[[variants]]
+values = { expression = "last_value(amount) OVER (ORDER BY day)" }
+distractors = ["1 | 40\n2 | 70\n3 | 90", "1 | NULL\n2 | NULL\n3 | 20", "1 | 10\n2 | 60\n3 | 80"]
+
+[[variants]]
+values = { expression = "first_value(amount) OVER (ORDER BY day)" }
+distractors = ["1 | 10\n2 | 30\n3 | 20", "1 | 10\n2 | 40\n3 | 60", "1 | 20\n2 | 20\n3 | 20"]
+
+[[variants]]
+values = { expression = "last_value(amount) OVER (\n    ORDER BY day ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING\n  )" }
+distractors = ["1 | 60\n2 | 50\n3 | 20", "1 | 10\n2 | 20\n3 | NULL", "1 | 30\n2 | 20\n3 | NULL"]
+
+[[variants]]
+values = { expression = "max(amount) OVER (ORDER BY day)" }
+distractors = ["1 | 30\n2 | 30\n3 | 30", "1 | 10\n2 | 30\n3 | 50", "1 | 10\n2 | 30\n3 | 20"]
+
+[[variants]]
+values = { expression = "last_value(amount) OVER (\n    ORDER BY day ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING\n  )" }
+distractors = ["1 | 40\n2 | 50\n3 | 20", "1 | 40\n2 | 50\n3 | 50", "1 | 10\n2 | 30\n3 | 40"]

@@ -1,0 +1,34 @@
+key = "sql-window-peers"
+skill = "sql_window"
+difficulty = "HARD"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH sales(id, day, amount) AS (
+  VALUES (1, 1, 10), (2, 2, 20), (3, 2, 30), (4, 3, 40)
+)
+SELECT sum(amount) OVER ({{window}})
+FROM sales
+ORDER BY id;
+'''
+explanation = "Khung mặc định khi có ORDER BY là RANGE, gồm cả các dòng cùng giá trị sắp xếp với dòng hiện tại. ROWS thì chỉ tính đến đúng dòng hiện tại. Không có ORDER BY thì tính cả phần."
+source = "https://www.postgresql.org/docs/current/sql-expressions.html"
+
+[[variants]]
+values = { window = "ORDER BY day" }
+distractors = ["10\n30\n60\n70", "10\n30\n60\n100", "10\n50\n50\n40"]
+
+[[variants]]
+values = { window = "ORDER BY id" }
+distractors = ["10\n30\n60\nNULL", "10\n60\n60\n100", "10\n50\n50\n40"]
+
+[[variants]]
+values = { window = "PARTITION BY day" }
+distractors = ["10\n60\n60\n100", "10\n30\n60\n100", "100\n100\n100\n100"]
+
+[[variants]]
+values = { window = "" }
+distractors = ["10\n60\n60\n100", "10\n30\n60\n100", "10\n50\n50\n40"]
+
+[[variants]]
+values = { window = "ORDER BY day, id DESC" }
+distractors = ["10\n50\n80\n40", "60\n50\n120\n30", "10\n60\n60\n100"]
