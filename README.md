@@ -43,7 +43,8 @@ cd ../frontend
 pnpm lint && pnpm typecheck && pnpm test && pnpm build
 ```
 
-Không đặt `TEST_DATABASE_URL` thì các test cần database bị bỏ qua. CI luôn chạy đủ.
+Không đặt `TEST_DATABASE_URL` thì các test cần database bị bỏ qua. Docker không chạy thì các test sandbox bị bỏ qua. CI luôn
+chạy đủ.
 
 Trên PowerShell, đặt biến bằng `$env:TEST_DATABASE_URL = "..."` rồi chạy `uv run pytest`.
 
@@ -63,6 +64,14 @@ thì chạy lại lệnh nạp ở trên. Database được đưa về đúng n�
 
 - Không đổi `key` của câu đã có, vì lượt trả lời cũ gắn với nó.
 - Đáp án của câu đoán output phải lấy từ kết quả chạy thật.
+
+Câu đoán output nên viết thành mẫu câu trong `backend/generator/templates/*/*.toml`: một đoạn code có `{{tham_so}}` và
+các bộ giá trị. Lệnh sau chạy từng biến thể trong container cô lập, lấy kết quả làm đáp án, rồi ghi lại hai file
+`content/questions/*-variants.jsonl`. Không sửa tay hai file này. Có biến thể nào hỏng thì không file nào được ghi.
+
+```bash
+cd backend && uv run python -m generator.variants.command
+```
 
 Xem các câu bị người chơi báo lỗi:
 
@@ -102,6 +111,13 @@ backend/src/codekingdom/
 ```
 
 `import-linter` chặn việc gọi ngược từ lớp dưới lên lớp trên.
+
+```text
+backend/generator/  # chạy trên máy người soạn câu hỏi, không có trên server
+├── sandbox/        # chạy Python và SQL trong container cô lập
+├── variants/       # sinh biến thể từ mẫu câu
+└── templates/      # mẫu câu: python/, sql/
+```
 
 ```text
 frontend/src/
