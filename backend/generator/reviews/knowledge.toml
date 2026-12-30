@@ -1,0 +1,2078 @@
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "truth value testing, which values are false"
+evidence = "By default, an object is considered true unless its class defines either a __bool__() method that returns False or a __len__() method that returns zero, when called with the object."
+[candidates.question]
+key = "py-doc-ce2d230c59"
+skill = "python_types"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào một đối tượng trong Python được coi là sai (false)?"
+options = [
+  "Chỉ khi đối tượng đó là số 0 hoặc chuỗi rỗng.",
+  "Chỉ khi đối tượng đó là biến None.",
+  "Khi lớp của nó định nghĩa __bool__ trả về False hoặc __len__ trả về 0.",
+  "Khi đối tượng được khởi tạo bằng từ khóa False.",
+]
+correct_answer = "Khi lớp của nó định nghĩa __bool__ trả về False hoặc __len__ trả về 0."
+explanation = "Một đối tượng chỉ sai mặc định nếu lớp của nó định nghĩa __bool__ trả về False hoặc __len__ trả về 0. Các trường hợp khác đều xem là đúng trừ khi có định nghĩa đặc biệt."
+source = "https://docs.python.org/3.13/library/stdtypes.html#truth-value-testing"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "truth value testing, which values are false"
+evidence = "The bool type has exactly two constant instances: True and False."
+[candidates.question]
+key = "py-doc-d125d5c7bb"
+skill = "python_types"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong Python 3.13, kiểu dữ liệu bool có bao nhiêu giá trị hằng số hợp lệ?"
+options = [
+  "Vô hạn vì mọi số đều là bool",
+  "Ba: True, False và None",
+  "Bốn: True, False, None và Null",
+  "Chỉ hai: True và False",
+]
+correct_answer = "Chỉ hai: True và False"
+explanation = "Kiểu bool chỉ định nghĩa chính xác hai giá trị hằng số là True và False."
+source = "https://docs.python.org/3.13/library/stdtypes.html#boolean-type-bool"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "mutable and immutable types, lists and strings"
+evidence = "The subscription and slicing notations can be used as the target of assignment and del (delete) statements."
+[candidates.question]
+key = "py-doc-b45bbfae64"
+skill = "python_types"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Tại sao danh sách [list] cho phép thay đổi phần tử sau khi tạo ra nhưng chuỗi lại không? Hãy chọn câu trả lời đúng về cơ chế này."
+options = [
+  "Chuỗi cũng cho phép thay đổi nhưng chậm hơn danh sách.",
+  "Danh sách được tạo bằng ngoặc đơn trong khi chuỗi dùng ngoặc vuông.",
+  "Danh sách không thể chứa các phần tử tùy ý như chuỗi.",
+  "Vì danh sách là cấu trúc dữ liệu khả biến có thể được gán hoặc xóa giá trị.",
+]
+correct_answer = "Vì danh sách là cấu trúc dữ liệu khả biến có thể được gán hoặc xóa giá trị."
+explanation = "Đáp án đúng là vì văn bản nêu rõ rằng các ký hiệu truy cập và cắt có thể dùng để gán hoặc xóa, đặc tính này của cấu trúc khả biến giúp thay đổi phần tử sau khi tạo."
+source = "https://docs.python.org/3.13/reference/datamodel.html#mutable-sequences"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "mutable and immutable types, lists and strings"
+evidence = "If we have an immutable object (such as str, int, tuple), all the variables that refer to it will always see the same value, but operations that transform that value into a new value always return a new object."
+[candidates.question]
+key = "py-doc-df4d5485d3"
+skill = "python_types"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi gán chuỗi s = \"hello\" cho biến t, việc thực hiện t += \"!\" sẽ làm gì?"
+options = [
+  "Chuỗi mới được tạo và chỉ biến t thay đổi",
+  "Biến s cũng tự động cập nhật giá trị mới",
+  "Cả hai biến đều hiển thị chuỗi kết hợp",
+  "Toán tử += bị lỗi vì chuỗi không thể thay đổi",
+]
+correct_answer = "Chuỗi mới được tạo và chỉ biến t thay đổi"
+explanation = "Vì chuỗi là kiểu bất biến nên toán tử += sẽ tạo ra một đối tượng mới thay vì sửa nội bộ."
+source = "https://docs.python.org/3.13/faq/programming.html#why-did-changing-list-y-also-change-list-x"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "list methods append extend insert and their return value"
+evidence = "Add an item to the end of the list."
+[candidates.question]
+key = "py-doc-9a9c7a6616"
+skill = "python_types"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Hàm list.append() trong Python thực hiện hành động nào sau đây?"
+options = [
+  "Trả về giá trị phần tử được thêm vào",
+  "Thêm nhiều phần tử từ một iterable vào danh sách",
+  "Xóa phần tử đầu tiên của danh sách",
+  "Thêm một phần tử mới vào cuối danh sách",
+]
+correct_answer = "Thêm một phần tử mới vào cuối danh sách"
+explanation = "Hàm append() có tác dụng thêm một mục vào cuối của danh sách và không trả về giá trị gì (trả về None)."
+source = "https://docs.python.org/3.13/tutorial/datastructures.html#more-on-lists"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "dictionary keys must be hashable"
+evidence = "Values that are not hashable, that is, values containing lists, dictionaries or other mutable types (that are compared by value rather than by object identity) may not be used as keys."
+[candidates.question]
+key = "py-doc-e68b736a07"
+skill = "python_types"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Tại sao ta không thể dùng một danh sách [1, 2] làm chìa khóa trong từ điển Python?"
+options = [
+  "Vì danh sách chứa số nguyên mà từ điển không hỗ trợ.",
+  "Vì danh sách phải được đặt trong ngoặc kép khi làm chìa khóa.",
+  "Vì từ điển Python 3.13 chỉ chấp nhận các chuỗi làm chìa khóa.",
+  "Vì danh sách là loại dữ liệu có thể thay đổi nên không được phép làm chìa khóa.",
+]
+correct_answer = "Vì danh sách là loại dữ liệu có thể thay đổi nên không được phép làm chìa khóa."
+explanation = "Đoạn văn bản khẳng định rằng các giá trị có thể thay đổi như danh sách không thể dùng làm chìa khóa. Do đó, việc sử dụng một danh sách làm chìa khóa sẽ gây lỗi."
+source = "https://docs.python.org/3.13/library/stdtypes.html#mapping-types-dict"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "dictionary keys must be hashable"
+evidence = "Attempting to hash an immutable sequence that contains unhashable values will result in TypeError."
+[candidates.question]
+key = "py-doc-29b0d5d9b0"
+skill = "python_types"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Tại sao tuple chứa danh sách sẽ không thể làm khóa dictionary? Vì việc cố gắng băm (hash) chuỗi bất biến có giá trị không băm được sẽ gây ra lỗi gì?"
+options = [
+  "KeyError",
+  "RuntimeWarning",
+  "TypeError",
+  "ValueError",
+]
+correct_answer = "TypeError"
+explanation = "Tuple chứa danh sách không thể dùng làm khóa dictionary vì hàm hash() sẽ gặp giá trị con là danh sách (không băm được) và trả về TypeError."
+source = "https://docs.python.org/3.13/library/stdtypes.html#immutable-sequence-types"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "== compares values and is compares identity"
+evidence = "The default behavior for equality comparison (== and !=) is based on the identity of the objects."
+[candidates.question]
+key = "py-doc-c3fee4780d"
+skill = "python_types"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong Python, điều gì xảy ra khi sử dụng toán tử == để so sánh hai đối tượng có different identities?"
+options = [
+  "Toán tử này sẽ gây ra lỗi TypeError",
+  "Kết quả luôn là False",
+  "Hai đối tượng được coi là bằng nhau",
+  "Kết quả phụ thuộc vào loại dữ liệu",
+]
+correct_answer = "Kết quả luôn là False"
+explanation = "Theo mặc định, toán tử == trong Python so sánh dựa trên identity của các đối tượng. Nếu hai đối tượng có identity khác nhau, chúng luôn bị coi là không bằng nhau."
+source = "https://docs.python.org/3.13/reference/expressions.html#value-comparisons"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "== compares values and is compares identity"
+evidence = "x is y is true if and only if x and y are the same object."
+[candidates.question]
+key = "py-doc-a87fdaa3f8"
+skill = "python_types"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong Python, biểu thức 'a is b' trả về True khi nào?"
+options = [
+  "Khi a và b là cùng một đối tượng trong bộ nhớ.",
+  "Khi giá trị của a bằng giá trị của b.",
+  "Khi hàm id() trả về kết quả khác nhau cho a và b.",
+  "Khi a và b đều là các biến số nguyên nhỏ hơn 256.",
+]
+correct_answer = "Khi a và b là cùng một đối tượng trong bộ nhớ."
+explanation = "Toán tử 'is' kiểm tra tính đồng nhất (identity) chứ không phải so sánh giá trị, nên chỉ đúng nếu hai biến trỏ đến cùng một đối tượng."
+source = "https://docs.python.org/3.13/reference/expressions.html#is-not"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "== compares values and is compares identity"
+evidence = "The behavior of the is and is not operators cannot be customized; also they can be applied to any two objects and never raise an exception."
+[candidates.question]
+key = "py-doc-5c2cce95c8"
+skill = "python_types"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Nếu hai đối tượng khác nhau về giá trị (value) nhưng cùng là một thực thể trong bộ nhớ, biểu thức nào trả về True?"
+options = [
+  "soi xét thứ tự so sánh",
+  "sử dụng toán tử 'is'",
+  "sử dụng toán tử '=='",
+  "kiểm tra kiểu dữ liệu",
+]
+correct_answer = "sử dụng toán tử 'is'"
+explanation = "Toán tử 'is' kiểm tra tính đồng nhất về mặt bản thể (identity) chứ không phải giá trị. Hành vi của nó không thể tùy chỉnh và không bao giờ gây ra ngoại lệ."
+source = "https://docs.python.org/3.13/library/stdtypes.html#comparisons"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "tuples with one element and tuple unpacking"
+evidence = "a tuple with one item is constructed by following a value with a comma (it is not sufficient to enclose a single value in parentheses)."
+[candidates.question]
+key = "py-doc-89133893d9"
+skill = "python_types"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Để tạo một tuple chứa đúng một phần tử trong Python, cách nào sau đây là chính xác?"
+options = [
+  "\"hello\"",
+  "(\"hello\")",
+  "(\"hello\",)",
+  "[\"hello\"]",
+]
+correct_answer = "(\"hello\",)"
+explanation = "Chỉ đặt giá trị trong dấu ngoặc đơn sẽ tạo ra chuỗi chứ không phải tuple. Phải thêm dấu phẩy sau giá trị để Python nhận diện đó là một tuple có một phần tử."
+source = "https://docs.python.org/3.13/tutorial/datastructures.html#tuples-and-sequences"
+
+[[candidates]]
+decision = "drop"
+reason = "trùng ý câu khác"
+topic = "tuples with one element and tuple unpacking"
+evidence = "Using a trailing comma for a singleton tuple: a, or (a,)"
+[candidates.question]
+key = "py-doc-1488596acd"
+skill = "python_types"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Làm thế nào để tạo một bộ có đúng một phần tử hợp lệ trong Python? Hãy chọn câu trả lời chính xác dựa trên cú pháp."
+options = [
+  "()",
+  "{a}",
+  "(a)",
+  "(a,)",
+]
+correct_answer = "(a,)"
+explanation = "Chỉ dấu phẩy cuối cùng mới biến một biểu thức thành bộ, trong khi dấu ngoặc đơn không bắt buộc nếu có dấu phẩy."
+source = "https://docs.python.org/3.13/library/stdtypes.html#tuple"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "default argument values evaluated once"
+evidence = "The default value is evaluated only once."
+[candidates.question]
+key = "py-doc-a6456ba44b"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Tại sao hàm f(a, L=[]) sẽ lưu lại các phần tử của danh sách khi gọi lặp lại, trong khi f(a, L=None) thì không?"
+options = [
+  "Bởi vì None là một đối tượng bất biến nên không thể thêm phần tử vào.",
+  "Vì giá trị mặc định được đánh giá chỉ một lần tại thời điểm định nghĩa hàm.",
+  "Do danh sách truyền vào trong cú pháp L=None luôn rỗng và độc lập với mỗi lần gọi.",
+  "Vì từ khóa None ngăn chặn bộ nhớ đệm của Python lưu trữ danh sách chung.",
+]
+correct_answer = "Vì giá trị mặc định được đánh giá chỉ một lần tại thời điểm định nghĩa hàm."
+explanation = "Giá trị mặc định như [] được tạo ra ngay khi định nghĩa hàm nên tất cả các lần gọi chia sẻ cùng một đối tượng đó. Khi dùng None, ta mới khởi tạo danh sách mới cho mỗi lần gọi."
+source = "https://docs.python.org/3.13/tutorial/controlflow.html#default-argument-values"
+
+[[candidates]]
+decision = "drop"
+reason = "trùng ý câu khác"
+topic = "default argument values evaluated once"
+evidence = "Default values are created exactly once, when the function is defined."
+[candidates.question]
+key = "py-doc-134b1a46f6"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Tại sao việc gán một từ điển rỗng cho tham số mặc định của hàm Python lại gây lỗi chia sẻ dữ liệu?"
+options = [
+  "Vì Python luôn ưu tiên cập nhật toàn cục thay vì cục bộ.",
+  "Vì tham số mặc định bị phân bổ lại vào mỗi lần gọi hàm.",
+  "Vì từ điển là đối tượng bất biến và không thể lưu trữ dữ liệu mới.",
+  "Vì giá trị mặc định được tạo ra một lần duy nhất khi định nghĩa hàm.",
+]
+correct_answer = "Vì giá trị mặc định được tạo ra một lần duy nhất khi định nghĩa hàm."
+explanation = "Giá trị mặc định được đánh giá ngay khi khai báo hàm, nên mọi thay đổi lên nó sẽ ảnh hưởng đến tất cả các cuộc gọi sau đó. Do đó, việc sử dụng đối tượng có thể thay đổi như từ điển làm giá trị mặc định dẫn đến chia sẻ dữ liệu không mong muốn."
+source = "https://docs.python.org/3.13/faq/programming.html#why-are-default-values-shared-between-objects"
+
+[[candidates]]
+decision = "drop"
+reason = "quá vụn vặt"
+topic = "default argument values evaluated once"
+evidence = "Changed in version 3.13: The globals and locals arguments can now be passed as keywords."
+[candidates.question]
+key = "py-doc-3b6f8402e4"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Trong Python 3.13, biến số nào sau đây có thể được truyền vào hàm built-in eval() dưới dạng tham số từ khóa?"
+options = [
+  "globals và locals",
+  "chỉ globals",
+  "không có biến số nào",
+  "chỉ locals",
+]
+correct_answer = "globals và locals"
+explanation = "Tài liệu ghi nhận rằng trong phiên bản 3.13, cả hai tham số globals và locals đều có thể được truyền vào hàm eval() dưới dạng từ khóa."
+source = "https://docs.python.org/3.13/library/functions.html#eval"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "keyword arguments and positional-only parameters"
+evidence = "If used, these symbols indicate the kind of parameter by how the arguments may be passed to the function: positional-only, positional-or-keyword, and keyword-only."
+[candidates.question]
+key = "py-doc-e52d46c436"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong định nghĩa hàm def f(pos1, pos2, /, pos_or_kwd, *, kwd1), ký tự '/' cho biết tham số nào?"
+options = [
+  "Chỉ có thể truyền theo tên",
+  "Có thể truyền theo vị trí hoặc tên",
+  "Không được phép truyền bất kỳ cách nào",
+  "Chỉ có thể truyền theo vị trí",
+]
+correct_answer = "Chỉ có thể truyền theo vị trí"
+explanation = "Ký tự '/' trong Python phân tách các tham số chỉ chấp nhận giá trị truyền qua vị trí."
+source = "https://docs.python.org/3.13/tutorial/controlflow.html#special-parameters"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "keyword arguments and positional-only parameters"
+evidence = "Use positional-only if you want the name of the parameters to not be available to the user."
+[candidates.question]
+key = "py-doc-a705c88eaa"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào nên dùng tham số chỉ có thể ở vị trí (positional-only) trong định nghĩa hàm?"
+options = [
+  "Khi muốn ngăn người dùng phụ thuộc vào vị trí khi truyền đối số.",
+  "Khi cần bảo đảm thứ tự truyền đối số theo ý nghĩa tên gọi.",
+  "Khi không muốn người dùng thấy tên của tham số đó.",
+  "Khi tên tham số có ý nghĩa rõ ràng và giúp định nghĩa hàm dễ hiểu.",
+]
+correct_answer = "Khi không muốn người dùng thấy tên của tham số đó."
+explanation = "Đáp án đúng vì tài liệu ghi rằng ta dùng positional-only khi muốn tên tham số không sẵn sàng cho người dùng. Các đáp án sai mô tả ngược lại hoặc nhầm lẫn với mục đích của keyword-only."
+source = "https://docs.python.org/3.13/tutorial/controlflow.html#recap"
+
+[[candidates]]
+decision = "drop"
+reason = "có hơn một đáp án đúng"
+topic = "*args and **kwargs arbitrary argument lists"
+evidence = "Normally, these variadic arguments will be last in the list of formal parameters, because they scoop up all remaining input arguments that are passed to the function."
+[candidates.question]
+key = "py-doc-50f998be90"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong hàm Python có tham số *args và **kwargs, vị trí nào cho các đối số biến thiên (*args) là đúng theo quy ước?"
+options = [
+  "Có thể đặt ở bất kỳ đâu trong danh sách tham số.",
+  "Luôn phải đứng trước các tham số bình thường.",
+  "Nằm ngay sau các tham số bình thường đầu tiên.",
+  "Nằm ở cuối danh sách tham số chính thức để thu thập mọi đối số còn lại.",
+]
+correct_answer = "Nằm ở cuối danh sách tham số chính thức để thu thập mọi đối số còn lại."
+explanation = "Các đối số biến thiên *args luôn nằm cuối cùng để bắt tất cả các đối số vị trí còn lại. Nếu có tham số nào sau *args, chúng sẽ trở thành chỉ nhận được khi gọi bằng tên."
+source = "https://docs.python.org/3.13/tutorial/controlflow.html#arbitrary-argument-lists"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "*args and **kwargs arbitrary argument lists"
+evidence = "In the same fashion, dictionaries can deliver keyword arguments with the **-operator:"
+[candidates.question]
+key = "py-doc-ca914e5efa"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào bạn sử dụng toán tử ** trước một biến để gọi hàm trong Python?"
+options = [
+  "Để kiểm tra xem biến có chứa từ điển hay không.",
+  "Để đưa các tham số từ một từ điển thành đối số từ khóa.",
+  "Để mở rộng danh sách hoặc bộ gồm nhiều giá trị vị trí.",
+  "Để gán tên biến động cho các đối số vị trí trong hàm.",
+]
+correct_answer = "Để đưa các tham số từ một từ điển thành đối số từ khóa."
+explanation = "Toán tử ** dùng để trải (unpack) một từ điển thành các đối số từ khóa tương ứng khi gọi hàm. Ngược lại, toán tử * được dùng cho danh sách hoặc bộ với các đối số vị trí."
+source = "https://docs.python.org/3.13/tutorial/controlflow.html#unpacking-argument-lists"
+
+[[candidates]]
+decision = "drop"
+reason = "có hơn một đáp án đúng"
+topic = "local and global variables scope rules"
+evidence = "In Python, variables that are only referenced inside a function are implicitly global."
+[candidates.question]
+key = "py-doc-01b140d447"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Biến nào sau đây được coi là biến toàn cục mặc định khi chỉ được tham chiếu bên trong hàm?"
+options = [
+  "biến z nếu khai báo từ khóa global trước khi dùng",
+  "biến y nếu có lệnh gán giá trị cho nó",
+  "biến x nếu không gán giá trị mới cho nó",
+  "biến w nếu được định nghĩa bên ngoài hàm",
+]
+correct_answer = "biến x nếu không gán giá trị mới cho nó"
+explanation = "Theo quy tắc của Python, biến chỉ bị đọc (tham chiếu) trong hàm sẽ tự động là toàn cục. Việc gán giá trị mới cho biến thì nó trở thành biến cục bộ trừ khi khai báo global."
+source = "https://docs.python.org/3.13/faq/programming.html#what-are-the-rules-for-local-and-global-variables-in-python"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "local and global variables scope rules"
+evidence = "if no global or nonlocal statement is in effect – assignments to names always go into the innermost scope."
+[candidates.question]
+key = "py-doc-fa3751bc18"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi không có từ khóa global hoặc nonlocal, lệnh gán biến mới được thực hiện vào phạm vi nào?"
+options = [
+  "Phạm vi lớp (class scope)",
+  "Phạm vi toàn cục (global scope)",
+  "Phạm vi đóng gói (enclosing scope)",
+  "Phạm vi bên trong nhất (innermost scope)",
+]
+correct_answer = "Phạm vi bên trong nhất (innermost scope)"
+explanation = "Đáp án đúng vì khi thiếu global hoặc nonlocal, Python luôn gán biến vào phạm vi bên trong nhất hiện tại."
+source = "https://docs.python.org/3.13/tutorial/classes.html#python-scopes-and-namespaces"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "lambda expressions"
+evidence = "They are syntactically restricted to a single expression."
+[candidates.question]
+key = "py-doc-88596050d0"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Tại sao không thể viết lambda như sau: lambda x: print(x) + 1? Vì lambda bị giới hạn về cú pháp chỉ cho phép một gì?"
+options = [
+  "hàm return",
+  "biểu thức duy nhất",
+  "nhiều dòng lệnh",
+  "khai báo biến",
+]
+correct_answer = "biểu thức duy nhất"
+explanation = "Lambda trong Python chỉ được phép chứa một biểu thức duy nhất, do đó không thể đặt lệnh print (một câu lệnh) trước toán tử cộng."
+source = "https://docs.python.org/3.13/tutorial/controlflow.html#lambda-expressions"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "lambda expressions"
+evidence = "Note that functions created with lambda expressions cannot contain statements or annotations."
+[candidates.question]
+key = "py-doc-78c018b1d8"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Tại sao không thể đặt chú thích (annotation) trong hàm tạo bằng lambda_expr? Vì hàm đó không chứa được câu lệnh hay gì?"
+options = [
+  "Giá trị biểu thức không được phép thay đổi.",
+  "Lambda không hỗ trợ cú pháp parameter_list.",
+  "Hàm lambda không thể chứa annotations.",
+  "Hàm lambda phải có tên riêng.",
+]
+correct_answer = "Hàm lambda không thể chứa annotations."
+explanation = "Đáp án đúng vì tài liệu nêu rõ hàm tạo bằng lambda_expr không thể chứa annotations hoặc bất kỳ câu lệnh nào khác."
+source = "https://docs.python.org/3.13/reference/expressions.html#lambda"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "functions are objects, decorators"
+evidence = "x(arg1, arg2, ...) roughly translates to type(x).__call__(x, arg1, ...)"
+[candidates.question]
+key = "py-doc-55212b820d"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi gọi một hàm được tạo bằng decorator như f() = my_decorator(my_func), biểu thức bên trong thực chất là gì?"
+options = [
+  "f.__call__(args)",
+  "my_decorator.__call__(f, args)",
+  "Python tự động gọi my_func(args) mà không cần __call__",
+  "type(f).__call__(f, args)",
+]
+correct_answer = "type(f).__call__(f, args)"
+explanation = "Vì mọi hàm trong Python đều là đối tượng có thể gọi được nên việc gọi f() thực chất chuyển đổi thành method __call__ của lớp type(f)."
+source = "https://docs.python.org/3.13/reference/datamodel.html#object.__call__"
+
+[[candidates]]
+decision = "drop"
+reason = "quá vụn vặt"
+topic = "functions are objects, decorators"
+evidence = "The returned property object also has the attributes fget, fset, and fdel corresponding to the constructor arguments."
+[candidates.question]
+key = "py-doc-d1b1a6947a"
+skill = "python_functions"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong Python, đối tượng thuộc tính (property) có các thuộc tính nào để truy xuất hàm getter, setter và deleter?"
+options = [
+  "f_get, f_set và f_del",
+  "get, set và delete",
+  "fget, fset và fdel",
+  "getter, setter và deleter",
+]
+correct_answer = "fget, fset và fdel"
+explanation = "Đáp án đúng là fget, fset và fdel vì đối tượng property lưu trữ các hàm này dưới dạng thuộc tính mang tiền tố 'f' theo quy ước của Python."
+source = "https://docs.python.org/3.13/library/functions.html#property.deleter"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi lộ đáp án"
+topic = "class variables and instance variables"
+evidence = "Generally speaking, instance variables are for data unique to each instance and class variables are for attributes and methods shared by all instances of the class"
+[candidates.question]
+key = "py-doc-3d0d1b1a37"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào nên dùng biến lớp (class variable) và khi nào dùng biến thực thể (instance variable)? Biến lớp dùng cho dữ liệu chia sẻ bởi mọi thực thể của lớp, còn biến thực thể dùng cho dữ liệu độc nhất cho mỗi thực thể."
+options = [
+  "Biến lớp chia sẻ cho tất cả, biến thực thể riêng cho từng đối tượng.",
+  "Biến lớp chỉ dành cho các phương thức, không chứa dữ liệu.",
+  "Nên luôn dùng biến lớp để tiết kiệm bộ nhớ cho tất cả các đối tượng.",
+  "Biến thực thể được dùng để lưu trữ dữ liệu chung cho toàn bộ lớp.",
+]
+correct_answer = "Biến lớp chia sẻ cho tất cả, biến thực thể riêng cho từng đối tượng."
+explanation = "Theo tài liệu, biến lớp chứa thuộc tính được chia sẻ bởi mọi thực thể trong khi biến thực thể chứa dữ liệu duy nhất cho mỗi thực thể."
+source = "https://docs.python.org/3.13/tutorial/classes.html#class-and-instance-variables"
+
+[[candidates]]
+decision = "drop"
+reason = "quá vụn vặt"
+topic = "class variables and instance variables"
+evidence = "__slots__ reserves space for the declared variables and prevents the automatic creation of __dict__ and __weakref__ for each instance."
+[candidates.question]
+key = "py-doc-5c43998aa0"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào việc gán một biến cho object.__slots__ sẽ ngăn chặn tự động tạo ra __dict__ và __weakref__ cho mỗi instance?"
+options = [
+  "Khi sử dụng object.__dict__ thay vì object.__slots__.",
+  "Khi không gán bất kỳ giá trị nào cho __slots__.",
+  "Khi gán một chuỗi, iterable hoặc danh sách các chuỗi tên biến cho __slots__.",
+  "Khi __slots__ chứa các số nguyên thay vì tên biến.",
+]
+correct_answer = "Khi gán một chuỗi, iterable hoặc danh sách các chuỗi tên biến cho __slots__."
+explanation = "Việc thiết lập __slots__ với tên biến giúp tiết kiệm bộ nhớ bằng cách ngăn chặn việc tạo __dict__. Đây là hành vi chính xác khi tối ưu hóa cấu trúc instance."
+source = "https://docs.python.org/3.13/reference/datamodel.html#object.__slots__"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "class variables and instance variables"
+evidence = "Data attributes need not be declared; like local variables, they spring into existence when they are first assigned to."
+[candidates.question]
+key = "py-doc-1c83cb98eb"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong Python 3.13, điều gì xảy ra khi bạn gán giá trị trực tiếp cho một thuộc tính chưa từng được khai báo trong lớp? "
+options = [
+  "Lớp sẽ bị lỗi thời gian biên dịch (compile-time)",
+  "Một thuộc tính toàn cục mới được thêm vào phạm vi module",
+  "Thuộc tính tự động được tạo ra ngay lập tức",
+  "Hệ thống tự động khởi tạo đối tượng đó với giá trị mặc định",
+]
+correct_answer = "Thuộc tính tự động được tạo ra ngay lập tức"
+explanation = "Theo tài liệu chính thức, các thuộc tính dữ liệu không cần khai báo và sẽ xuất hiện ngay khi lần đầu tiên được gán."
+source = "https://docs.python.org/3.13/tutorial/classes.html#instance-objects"
+
+[[candidates]]
+decision = "drop"
+reason = "trùng ý câu khác"
+topic = "the self argument and method objects"
+evidence = "the called method will think it is called as meth(x, a, b, c)."
+[candidates.question]
+key = "py-doc-ba3547971f"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi gọi phương thức x.meth(a, b, c), Python thực sự truyền gì vào tham số đầu tiên 'self' bên trong định nghĩa của meth?"
+options = [
+  "Chỉ số vị trí 0 của danh sách các đối số.",
+  "Giá trị None luôn được truyền vào.",
+  "Đối tượng x mà bạn đang gọi phương thức.",
+  "Chuỗi ký tự 'self' được truyền vào như một chuỗi.",
+]
+correct_answer = "Đối tượng x mà bạn đang gọi phương thức."
+explanation = "Tham số 'self' thực chất là tên thông tục cho đối tượng instance x đang gọi phương thức, không phải là giá trị cố định hay chuỗi. Khi bạn gọi x.meth(...), Python tự động truyền chính đối tượng x vào vị trí đầu tiên của danh sách các tham số."
+source = "https://docs.python.org/3.13/faq/programming.html#what-is-self"
+
+[[candidates]]
+decision = "drop"
+reason = "quá vụn vặt"
+topic = "the self argument and method objects"
+evidence = "In this case, the special read-only attribute __self__ is set to the object denoted by alist."
+[candidates.question]
+key = "py-doc-6cfe4d9e08"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi gọi một built-in method như list.append(), thuộc tính đặc biệt nào của đối tượng nhận được giá trị là chính đối tượng đó (alist)?"
+options = [
+  "self",
+  "__class__",
+  "__func__",
+  "__self__",
+]
+correct_answer = "__self__"
+explanation = "Đáp án đúng là __self__ vì đây là thuộc tính read-only được thiết lập để trỏ đến đối tượng chứa method. Các đáp án khác không phải là tên thuộc tính được Python sử dụng cho mục đích này."
+source = "https://docs.python.org/3.13/reference/datamodel.html#built-in-methods"
+
+[[candidates]]
+decision = "drop"
+reason = "trùng ý câu khác"
+topic = "the self argument and method objects"
+evidence = "When the method object is called with an argument list, a new argument list is constructed from the instance object and the argument list, and the function object is called with this new argument list."
+[candidates.question]
+key = "py-doc-e86eb128ad"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Khi gọi một phương thức như x.f() mà không truyền tham số, điều gì xảy ra với đối tượng thực thể x?"
+options = [
+  "Hệ thống tự động truyền giá trị None vào vị trí đầu tiên của hàm.",
+  "Đối tượng x sẽ được lưu trữ bên trong đối tượng phương thức để gọi sau này.",
+  "Đối tượng x được tự động chèn vào vị trí đầu tiên của danh sách tham số hàm.",
+  "Hàm f() sẽ bị gọi với danh sách rỗng và có thể gây lỗi nếu nó cần tham số.",
+]
+correct_answer = "Đối tượng x được tự động chèn vào vị trí đầu tiên của danh sách tham số hàm."
+explanation = "Khi gọi phương thức, Python tự động đóng gói đối tượng thực thể làm tham số đầu tiên cho hàm gốc. Do đó, x.f() tương đương với việc gọi hàm f(x)."
+source = "https://docs.python.org/3.13/tutorial/classes.html#method-objects"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "inheritance and method resolution order"
+evidence = "Thus, if an attribute is not found in DerivedClassName, it is searched for in Base1, then (recursively) in the base classes of Base1, and if it was not found there, it was searched for in Base2, and so on."
+[candidates.question]
+key = "py-doc-0ad1f82024"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi Python tìm kiếm thuộc tính trong lớp có nhiều cha, nó tuân theo thứ tự nào nếu không tìm thấy ngay tại lớp con?"
+options = [
+  "Luôn ưu tiên tìm trong lớp cha được định nghĩa cuối cùng.",
+  "Tìm trong cha đầu tiên (Base1) trước, rồi mới đến các cha sau đó.",
+  "Bỏ qua việc tìm kiếm đệ quy và chỉ kiểm tra từng lớp cha một lần.",
+  "Tìm đồng thời trong tất cả các cha cùng một lúc.",
+]
+correct_answer = "Tìm trong cha đầu tiên (Base1) trước, rồi mới đến các cha sau đó."
+explanation = "Thứ tự phân giải phương thức thực hiện tìm kiếm theo chiều sâu từ trái sang phải, bắt đầu từ lớp cha thứ nhất trong danh sách."
+source = "https://docs.python.org/3.13/tutorial/classes.html#multiple-inheritance"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "inheritance and method resolution order"
+evidence = "if a requested attribute is not found in the class, the search proceeds to look in the base class."
+[candidates.question]
+key = "py-doc-b9565de6ba"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi truy cập thuộc tính trên một lớp con mà lớp này không định nghĩa thuộc tính đó, cơ chế tìm kiếm sẽ diễn ra như thế nào?"
+options = [
+  "Chỉ kiểm tra trong lớp con rồi bỏ qua",
+  "Dừng lại và báo lỗi ngay lập tức",
+  "Tìm kiếm tiếp tục ở lớp cha",
+  "Tự động tạo ra thuộc tính mặc định",
+]
+correct_answer = "Tìm kiếm tiếp tục ở lớp cha"
+explanation = "Lớp con sẽ tự động tìm kiếm thuộc tính ở lớp cha nếu không tìm thấy trong bản thân nó. Cơ chế này áp dụng đệ quy cho tất cả các lớp cha."
+source = "https://docs.python.org/3.13/tutorial/classes.html#inheritance"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "__init__ and __new__ object creation"
+evidence = "Because __new__() and __init__() work together in constructing objects (__new__() to create it, and __init__() to customize it), no non-None value may be returned by __init__(); doing so will cause a TypeError to be raised at runtime."
+[candidates.question]
+key = "py-doc-54fc11359a"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong Python, nếu hàm __init__() trả về một giá trị không phải là None, điều gì sẽ xảy ra?"
+options = [
+  "Giá trị trả về thay thế cho đối tượng mới",
+  "Hàm __new__() sẽ bị gọi lại ngay lập tức",
+  "Nảy sinh lỗi TypeError",
+  "Đối tượng được tạo thành công với giá trị đó",
+]
+correct_answer = "Nảy sinh lỗi TypeError"
+explanation = "Theo tài liệu, hàm __init__() không được phép trả về giá trị khác None; nếu làm vậy sẽ dẫn đến lỗi TypeError."
+source = "https://docs.python.org/3.13/reference/datamodel.html#object.__init__"
+
+[[candidates]]
+decision = "drop"
+reason = "có hơn một đáp án đúng"
+topic = "__init__ and __new__ object creation"
+evidence = "The arguments of the call are passed to __new__() and, in the typical case, to __init__() to initialize the new instance."
+[candidates.question]
+key = "py-doc-563f1502b0"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong Python, khi gọi một lớp để tạo đối tượng mới, các tham số được truyền trực tiếp vào hàm nào trước tiên?"
+options = [
+  "__new__()",
+  "__init__() luôn nhận tất cả",
+  "Chỉ có hàm khởi tạo",
+  "__call__() nhận trước __new__",
+]
+correct_answer = "__new__()"
+explanation = "Các đối số của lời gọi lớp được truyền đến __new__() ngay trước khi được chuyển sang __init__() để khởi tạo."
+source = "https://docs.python.org/3.13/reference/datamodel.html#classes"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "private name mangling with two underscores"
+evidence = "Any identifier of the form __spam (at least two leading underscores, at most one trailing underscore) is textually replaced with _classname__spam"
+[candidates.question]
+key = "py-doc-187027c261"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi định nghĩa biến trong Python có tên là __value, nó sẽ bị thay thế thành gì nếu lớp hiện tại có tên A?"
+options = [
+  "_A__value",
+  "_value",
+  "A__value",
+  "__value",
+]
+correct_answer = "_A__value"
+explanation = "Biến bắt đầu bằng hai gạch chân sẽ bị gán tên mới là _LớpTênBiến, cụ thể ở đây là _A__value."
+source = "https://docs.python.org/3.13/faq/programming.html#i-try-to-use-spam-and-i-get-an-error-about-someclassname-spam"
+
+[[candidates]]
+decision = "drop"
+reason = "trùng ý câu khác"
+topic = "private name mangling with two underscores"
+evidence = "The class name, with leading underscores removed and a single leading underscore inserted, is inserted in front of the identifier, e.g., the identifier __spam occurring in a class named Foo, _Foo or __Foo is transformed to _Foo__spam."
+[candidates.question]
+key = "py-doc-323979ad6d"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi biến __spam xuất hiện trong lớp Foo, tên nào sau đây Python tạo ra để lưu trữ giá trị đó?"
+options = [
+  "__spam",
+  "_Foo__spam",
+  "_spam",
+  "Foo__spam",
+]
+correct_answer = "_Foo__spam"
+explanation = "Python chuyển đổi tên riêng bằng cách thêm dấu gạch dưới vào trước lớp và xóa dấu gạch dưới thừa từ tên lớp, ví dụ Foo trở thành _Foo."
+source = "https://docs.python.org/3.13/reference/expressions.html#index-5"
+
+[[candidates]]
+decision = "drop"
+reason = "trùng ý câu khác"
+topic = "private name mangling with two underscores"
+evidence = "Any identifier of the form __spam (at least two leading underscores, at most one trailing underscore) is textually replaced with _classname__spam"
+[candidates.question]
+key = "py-doc-ce012a60f5"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi một biến có tên '__dữ_liệu' xuất hiện trong định nghĩa của lớp MyClass, nó sẽ được thay thế bằng gì?"
+options = [
+  "__dữ_liệu",
+  "_My_class__dữ_liệu",
+  "MyClass__dữ_liệu",
+  "_MyClass__dữ_liệu",
+]
+correct_answer = "_MyClass__dữ_liệu"
+explanation = "Tên biến bắt đầu bằng hai gạch chân sẽ được thay thế bằng tên lớp kèm theo hai gạch chân. Việc thêm dấu gạch chân dưới tên lớp là sai vì chỉ cần loại bỏ các gạch chân đầu tiên của tên lớp."
+source = "https://docs.python.org/3.13/tutorial/classes.html#private-variables"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "__eq__ and __hash__ relationship"
+evidence = "A class that overrides __eq__() and does not define __hash__() will have its __hash__() implicitly set to None."
+[candidates.question]
+key = "py-doc-f7735e3173"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào một đối tượng Python sẽ không thể sử dụng làm chìa khóa cho tập hợp (set) hoặc từ điển (dict)?"
+options = [
+  "Khi lớp đó chỉ định nghĩa lại __hash__ mà không chạm đến __eq__",
+  "Khi giá trị trả về của hàm __hash__ là một chuỗi rỗng",
+  "Khi lớp đó định nghĩa lại phương thức __eq__ mà không xác định lại __hash__",
+  "Khi đối tượng được khởi tạo từ một file nhị phân độc hại",
+]
+correct_answer = "Khi lớp đó định nghĩa lại phương thức __eq__ mà không xác định lại __hash__"
+explanation = "Nếu một lớp thừa kế __eq__ mặc định nhưng không khai báo __hash__, hệ thống sẽ tự động đặt giá trị này thành None khiến đối tượng trở nên bất khả hash. Do đó, bạn không thể thêm nó vào set hay dùng làm key trong dict."
+source = "https://docs.python.org/3.13/reference/datamodel.html#object.__hash__"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "__eq__ and __hash__ relationship"
+evidence = "Objects that are equal should either have the same hash value, or be marked as unhashable."
+[candidates.question]
+key = "py-doc-6ca9ec7641"
+skill = "python_classes"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi hai đối tượng Python bằng nhau theo phép so sánh __eq__, điều gì phải xảy ra với giá trị băm của chúng?"
+options = [
+  "Không có yêu cầu gì về giá trị băm của các đối tượng bằng nhau",
+  "Giá trị băm chỉ cần khác nhau một chút để tránh va chạm",
+  "Chúng phải có cùng giá trị băm hoặc cả hai không thể băm được",
+  "Một đối tượng có thể có giá trị băm khác nếu thuộc tính __hash__ được định nghĩa lại",
+]
+correct_answer = "Chúng phải có cùng giá trị băm hoặc cả hai không thể băm được"
+explanation = "Theo quy tắc nhất quán, các đối tượng bằng nhau phải chia sẻ cùng một giá trị băm hoặc bị đánh dấu là không thể băm."
+source = "https://docs.python.org/3.13/reference/expressions.html#value-comparisons"
+
+[[candidates]]
+decision = "drop"
+reason = "trùng ý câu khác"
+topic = "iterator protocol __iter__ and __next__ StopIteration"
+evidence = "If there are no further items, raise the StopIteration exception."
+[candidates.question]
+key = "py-doc-2464a0129c"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào phương thức iterator.__next__() sẽ làm dừng lại quá trình lặp trong Python?"
+options = [
+  "Nó chỉ dừng lại khi người dùng gọi hàm next() thủ công.",
+  "Nó phát sinh lỗi ValueError nếu danh sách đã rỗng từ đầu.",
+  "Nó tự động phát sinh lỗi StopIteration khi hết dữ liệu.",
+  "Nó trả về giá trị None khi không còn phần tử nào nữa.",
+]
+correct_answer = "Nó tự động phát sinh lỗi StopIteration khi hết dữ liệu."
+explanation = "Phương thức này sẽ nâng cao ngoại lệ StopIteration chính xác khi không còn phần tử nào để trả về. Đây là cơ chế chuẩn của giao thức lặp trong Python."
+source = "https://docs.python.org/3.13/library/stdtypes.html#iterator.__next__"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "iterator protocol __iter__ and __next__ StopIteration"
+evidence = "If default is given, it is returned if the iterator is exhausted, otherwise StopIteration is raised."
+[candidates.question]
+key = "py-doc-ebb4c8ecf9"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào hàm next(iterator, default) sẽ trả về giá trị mặc định thay vì拋 ra ngoại lệ StopIteration?"
+options = [
+  "Khi không truyền tham số default vào hàm next",
+  "Khi trình duyệt lặp bị lỗi phần cứng",
+  "Khi trình duyệt lặp (iterator) đã cạn kiệt",
+  "Khi trình duyệt lặp chưa cạn kiệt",
+]
+correct_answer = "Khi trình duyệt lặp (iterator) đã cạn kiệt"
+explanation = "Theo tài liệu, giá trị mặc định chỉ được trả về khi trình duyệt lặp đã hết các phần tử còn lại. Trong trường hợp khác, hàm sẽ luôn phát sinh ngoại lệ StopIteration."
+source = "https://docs.python.org/3.13/library/functions.html#next"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "generator functions and yield"
+evidence = "A function or method which contains a yield expression (see section Yield expressions) is called a generator function."
+[candidates.question]
+key = "py-doc-4eb79d929e"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào một hàm trong Python được coi là hàm tạo (generator function)?"
+options = [
+  "Hàm không chứa biểu thức yield",
+  "Hàm chứa biểu thức yield",
+  "Hàm chứa biến tuple",
+  "Hàm chỉ có câu lệnh return",
+]
+correct_answer = "Hàm chứa biểu thức yield"
+explanation = "Một hàm được gọi là hàm tạo khi nó bao gồm ít nhất một biểu thức yield, giúp trả về một đối tượng lặp lại."
+source = "https://docs.python.org/3.13/reference/datamodel.html#generator-functions"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "generator functions and yield"
+evidence = "On executing the yield expression, the generator outputs the value of i, similar to a return statement."
+[candidates.question]
+key = "py-doc-d555c61323"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào hàm chứa từ khóa yield sẽ dừng lại và lưu trữ trạng thái biến cục bộ?"
+options = [
+  "Khi gặp biểu thức yield",
+  "Khi hàm được gọi lần đầu tiên",
+  "Khi gặp lệnh return",
+  "Khi vòng lặp kết thúc tự động",
+]
+correct_answer = "Khi gặp biểu thức yield"
+explanation = "Câu trả lời đúng là khi gặp từ khóa yield vì nó làm dừng việc thực thi và bảo toàn biến cục bộ, khác với return."
+source = "https://docs.python.org/3.13/howto/functional.html#generators"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "generator expressions compared with list comprehensions"
+evidence = "Generator expressions are more compact but less versatile than full generator definitions and tend to be more memory friendly than equivalent list comprehensions."
+[candidates.question]
+key = "py-doc-01efe0d550"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong Python, biểu thức sinh (generator expression) khác danh sách hiểu (list comprehension) chủ yếu ở khả năng gì?"
+options = [
+  "đọc file nhanh hơn",
+  "tối ưu tốc độ xử lý",
+  "hỗ trợ nhiều loại dữ liệu",
+  "tiết kiệm bộ nhớ hơn",
+]
+correct_answer = "tiết kiệm bộ nhớ hơn"
+explanation = "Biểu thức sinh được thiết kế để tiết kiệm bộ nhớ vì nó chỉ tạo ra các phần tử khi cần, khác với danh sách hiểu lưu toàn bộ kết quả trong RAM. Đây là ưu điểm chính được tài liệu nêu rõ."
+source = "https://docs.python.org/3.13/tutorial/classes.html#generator-expressions"
+
+[[candidates]]
+decision = "drop"
+reason = "có hơn một đáp án đúng"
+topic = "generator expressions compared with list comprehensions"
+evidence = "Generator expressions return an iterator that computes the values as necessary, not needing to materialize all the values at once."
+[candidates.question]
+key = "py-doc-11450a3200"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào nên dùng generator expression thay vì list comprehension trong Python 3.13? Chọn câu trả lời đúng nhất."
+options = [
+  "Để lấy ra một danh sách chứa tất cả các giá trị tính toán ngay lập tức",
+  "Khi cần bộ nhớ nhỏ hơn cho các biểu thức đơn giản chỉ có một vòng lặp",
+  "Khi làm việc với luồng dữ liệu vô hạn hoặc dữ liệu rất lớn",
+  "Để sử dụng dấu ngoặc vuông [] thay vì dấu ngoặc tròn ()",
+]
+correct_answer = "Khi làm việc với luồng dữ liệu vô hạn hoặc dữ liệu rất lớn"
+explanation = "Generator expression trả về iterator để tính toán giá trị khi cần, không lưu trữ toàn bộ dữ liệu vào bộ nhớ như list comprehension."
+source = "https://docs.python.org/3.13/howto/functional.html#generator-expressions-and-list-comprehensions"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "difference between an iterable and an iterator"
+evidence = "An object is called iterable if you can get an iterator for it."
+[candidates.question]
+key = "py-doc-2cd8485c4e"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Một đối tượng được gọi là gì nếu bạn có thể lấy một iterator ra từ nó?"
+options = [
+  "iterable",
+  "sequence",
+  "iterator",
+  "stream",
+]
+correct_answer = "iterable"
+explanation = "Theo tài liệu, một đối tượng được gọi là iterable nếu bạn có thể tạo ra một iterator cho nó bằng cách sử dụng hàm iter()."
+source = "https://docs.python.org/3.13/howto/functional.html#iterators"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "difference between an iterable and an iterator"
+evidence = "Return the iterator object itself."
+[candidates.question]
+key = "py-doc-096ef90fc6"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi gọi phương thức __iter__() trên một đối tượng iterator, nó sẽ trả về điều gì để có thể sử dụng với vòng lặp for?"
+options = [
+  "Chính nó",
+  "Đối tượng iterable ban đầu",
+  "Một danh sách mới",
+  "None",
+]
+correct_answer = "Chính nó"
+explanation = "Phương thức __iter__() trên một iterator luôn trả về chính đối tượng đó, không tạo ra giá trị mới hay trả về None."
+source = "https://docs.python.org/3.13/library/stdtypes.html#iterator.__iter__"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "difference between an iterable and an iterator"
+evidence = "Return an iterator object."
+[candidates.question]
+key = "py-doc-97d697aa3d"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi gọi container.__iter__() trong Python 3.13, kết quả trả về là gì?"
+options = [
+  "một đối tượng iterator",
+  "chỉ số vị trí",
+  "chứa tất cả phần tử",
+  "một danh sách trống",
+]
+correct_answer = "một đối tượng iterator"
+explanation = "Phương thức __iter__() luôn trả về một đối tượng iterator để hỗ trợ giao thức lặp, không phải bản thân container."
+source = "https://docs.python.org/3.13/library/stdtypes.html#container.__iter__"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "zip and enumerate behaviour"
+evidence = "By default, zip() stops when the shortest iterable is exhausted. It will ignore the remaining items in the longer iterables, cutting off the result to the length of the shortest iterable"
+[candidates.question]
+key = "py-doc-5d3cccb7b1"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong Python 3.13, hàm zip([0], ['a', 'b']) sẽ trả về kết quả là gì nếu không có tham số strict?"
+options = [
+  "(0, 'a')",
+  "[[0, 'a'], [1, 'b']] ",
+  "[(0, 'a')]",
+  "[(0, 'a'), (NULL, 'b')] ",
+]
+correct_answer = "[(0, 'a')]"
+explanation = "Hàm zip mặc định dừng lại khi iterable ngắn nhất cạn kiệt và bỏ qua các phần tử còn lại của iterable dài hơn."
+source = "https://docs.python.org/3.13/library/functions.html#zip"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "zip and enumerate behaviour"
+evidence = "With no arguments, it returns an empty iterator."
+[candidates.question]
+key = "py-doc-ad512cf7f7"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Nếu hàm zip() được gọi mà không có bất kỳ đối số nào, kết quả trả về sẽ là gì?"
+options = [
+  "một giá trị NULL đặc biệt",
+  "sai số chia bằng không",
+  "một danh sách chứa một tuple rỗng",
+  "một bộ lặp rỗng",
+]
+correct_answer = "một bộ lặp rỗng"
+explanation = "Theo tài liệu, khi zip() nhận không có đối số, nó trả về một bộ lặp rỗng chứ không phải là danh sách hoặc giá trị NULL."
+source = "https://docs.python.org/3.13/library/functions.html#zip"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "map and filter return lazy iterators"
+evidence = "map(f, iterA, iterB, ...) returns an iterator over the sequence f(iterA[0], iterB[0]), f(iterA[1], iterB[1]), f(iterA[2], iterB[2]), ...."
+[candidates.question]
+key = "py-doc-a381649ee6"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào hàm map() trong Python thực hiện các phép tính của hàm truyền vào?"
+options = [
+  "Ngay lập tức khi gọi hàm map().",
+  "Luôn luôn trả về một danh sách ngay sau khi gọi.",
+  "Chỉ khi kết quả được chuyển đổi thành danh sách hoặc lặp qua nó.",
+  "Tùy thuộc vào độ dài của đối số đầu tiên.",
+]
+correct_answer = "Chỉ khi kết quả được chuyển đổi thành danh sách hoặc lặp qua nó."
+explanation = "Hàm map() trả về một trình lặp lười biếng (lazy iterator) nên các phần tử chỉ được xử lý khi cần thiết, chẳng hạn khi chuyển đổi sang danh sách bằng list()."
+source = "https://docs.python.org/3.13/howto/functional.html#built-in-functions"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "map and filter return lazy iterators"
+evidence = "Note that filter(function, iterable) is equivalent to the generator expression (item for item in iterable if function(item)) if function is not None and (item for item in iterable if item) if function is None."
+[candidates.question]
+key = "py-doc-5104d7d8b8"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào hàm map và filter trả về một bộ nhớ tạm (lazy iterator) thay vì danh sách?"
+options = [
+  "Khi hàm nhận vào không có tham số nào.",
+  "Luôn luôn, trừ khi bạn gọi list() hoặc tương tự.",
+  "Chỉ khi đối số thứ hai là một chuỗi (string).",
+  "Chỉ khi kết quả chỉ chứa một phần tử duy nhất.",
+]
+correct_answer = "Luôn luôn, trừ khi bạn gọi list() hoặc tương tự."
+explanation = "Hàm filter luôn trả về một bộ nhớ tạm (iterator) giống như biểu thức tạo máy phát, bất kể nội dung của đối số thứ hai."
+source = "https://docs.python.org/3.13/library/functions.html#filter"
+
+[[candidates]]
+decision = "drop"
+reason = "quá vụn vặt"
+topic = "map and filter return lazy iterators"
+evidence = "itertools.compress(data, selectors) takes two iterators and returns only those elements of data for which the corresponding element of selectors is true, stopping whenever either one is exhausted"
+[candidates.question]
+key = "py-doc-8a4f9db418"
+skill = "python_iterators"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Hàm itertools.compress() trả về những phần tử nào của danh sách dữ liệu khi sử dụng với các bộ chọn lọc?"
+options = [
+  "Chỉ những phần tử có vị trí trùng khớp với chỉ số của bộ chọn lọc là False",
+  "Phần tử đầu tiên của danh sách dữ liệu và cuối cùng của bộ chọn lọc",
+  "Tất cả các phần tử trong danh sách dữ liệu bất kể bộ chọn lọc",
+  "Những phần tử tương ứng với các giá trị True trong bộ chọn lọc",
+]
+correct_answer = "Những phần tử tương ứng với các giá trị True trong bộ chọn lọc"
+explanation = "Đáp án đúng vì hàm này chỉ lọc ra các phần tử nơi giá trị tương ứng trong bộ chọn lọc là True. Việc trả về kết quả dừng lại khi một trong hai bộ lặp bị cạn."
+source = "https://docs.python.org/3.13/howto/functional.html#selecting-elements"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "inner join and left outer join"
+evidence = "First, an inner join is performed. Then, for each row in T1 that does not satisfy the join condition with any row in T2, a joined row is added with null values in columns of T2. Thus, the joined table always has at least one row for each row in T1."
+[candidates.question]
+key = "sql-doc-5c77d94492"
+skill = "sql_join"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào bảng kết quả của lệnh JOIN sẽ chắc chắn có ít nhất một hàng tương ứng với mỗi hàng trong bảng trái (T1)?"
+options = [
+  "Khi dùng ON clause thay vì USING clause.",
+  "Chỉ khi sử dụng FULL OUTER JOIN.",
+  "Khi sử dụng INNER JOIN hoặc LEFT OUTER JOIN.",
+  "Chỉ khi sử dụng RIGHT OUTER JOIN.",
+]
+correct_answer = "Khi sử dụng INNER JOIN hoặc LEFT OUTER JOIN."
+explanation = "INNER JOIN và LEFT OUTER JOIN đều đảm bảo mỗi hàng của bảng trái T1 xuất hiện trong kết quả, dù các giá trị của bảng phải T2 có thể là NULL. RIGHT OUTER JOIN thì ngược lại, ưu tiên hàng của bảng phải."
+source = "https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-JOIN"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "inner join and left outer join"
+evidence = "When outputting a left-table row for which there is no right-table match, empty (null) values are substituted for the right-table columns."
+[candidates.question]
+key = "sql-doc-b5ffe812a4"
+skill = "sql_join"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong câu lệnh LEFT OUTER JOIN, nếu hàng từ bảng trái không khớp với bất kỳ hàng nào ở bảng phải, giá trị xuất hiện cho các cột của bảng phải là gì?"
+options = [
+  "NULL",
+  "Giá trị 0 hoặc mặc định",
+  "Giá trị rỗng (empty string)",
+  "Không hiển thị hàng đó",
+]
+correct_answer = "NULL"
+explanation = "Hàng từ bảng trái sẽ luôn xuất hiện trong kết quả, nhưng các cột thuộc bảng phải sẽ nhận giá trị NULL khi không tìm thấy sự khớp. Điều này khác với việc bỏ qua cả hai bảng như trong INNER JOIN."
+source = "https://www.postgresql.org/docs/17/tutorial-join.html#TUTORIAL-JOIN"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "inner join and left outer join"
+evidence = "This is because a restriction placed in the ON clause is processed before the join, while a restriction placed in the WHERE clause is processed after the join."
+[candidates.question]
+key = "sql-doc-2991974834"
+skill = "sql_join"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Trong câu lệnh LEFT JOIN, tại sao điều kiện 't2.value = xxx' trong mệnh đề WHERE lại lọc bỏ các dòng có giá trị NULL từ bảng t2 sau khi khớp?"
+options = [
+  "Vì mệnh đề ON không bao gồm điều kiện về giá trị của t2.",
+  "Vì mệnh đề WHERE được xử lý sau khi thực hiện phép nối.",
+  "Vì LEFT JOIN luôn bỏ qua các dòng không có khớp trong bảng phải.",
+  "Vì điều kiện lọc phải nằm trong mệnh đề ON chứ không được để ở WHERE.",
+]
+correct_answer = "Vì mệnh đề WHERE được xử lý sau khi thực hiện phép nối."
+explanation = "Đúng là mệnh đề WHERE xử lý sau phép join nên nó sẽ loại bỏ các dòng mà điều kiện của nó sai (bao gồm cả NULL). Sai vì LEFT JOIN giữ lại các hàng null từ bảng bên phải, nhưng việc lọc chúng phụ thuộc vào vị trí của điều kiện."
+source = "https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-JOIN"
+
+[[candidates]]
+decision = "drop"
+reason = "có hơn một đáp án đúng"
+topic = "rows without a match in an outer join are filled with null"
+evidence = "Note that if the left-hand expression yields null, or if there are no equal right-hand values and at least one right-hand row yields null, the result of the NOT IN construct will be null, not true."
+[candidates.question]
+key = "sql-doc-bfa3624372"
+skill = "sql_join"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong câu lệnh WHERE id NOT IN (SELECT id FROM t), nếu bảng con có giá trị NULL thì kết quả trả về là gì?"
+options = [
+  "Kết quả là TRUE",
+  "Kết quả là FALSE",
+  "Không thực hiện truy vấn",
+  "Kết quả là NULL",
+]
+correct_answer = "Kết quả là NULL"
+explanation = "Khi bảng con chứa giá trị NULL, phép kiểm tra NOT IN sẽ không trả về TRUE mà trở thành NULL do quy tắc xử lý NULL trong SQL."
+source = "https://www.postgresql.org/docs/17/functions-subquery.html#FUNCTIONS-SUBQUERY-NOTIN"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "ON clause compared with WHERE in an outer join"
+evidence = "For outer joins there is no choice: they must be done in the FROM clause."
+[candidates.question]
+key = "sql-doc-98641ff574"
+skill = "sql_join"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Trong câu lệnh JOIN ngoài (outer join), điều gì sẽ xảy ra nếu bạn đặt điều kiện lọc NULL vào mệnh đề WHERE?"
+options = [
+  "Hàng không khớp sẽ bị thêm vào kết quả thay vì loại bỏ.",
+  "Kết quả sẽ loại bỏ tất cả các hàng không khớp (giống như inner join).",
+  "NULL trong WHERE vẫn hiển thị nếu không có điều kiện nào khác.",
+  "Nó giữ lại các hàng không khớp vì ON được ưu tiên hơn WHERE.",
+]
+correct_answer = "Kết quả sẽ loại bỏ tất cả các hàng không khớp (giống như inner join)."
+explanation = "Trong JOIN ngoài, mệnh đề WHERE áp dụng sau khi thực hiện JOIN nên sẽ lọc bỏ các hàng mà phần bên phải là NULL. Do đó, để giữ lại hàng không khớp, điều kiện phải được đặt trong mệnh đề ON hoặc USING."
+source = "https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-WHERE"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "cross join cartesian product"
+evidence = "For every possible combination of rows from T1 and T2 (i.e., a Cartesian product), the joined table will contain a row consisting of all columns in T1 followed by all columns in T2."
+[candidates.question]
+key = "sql-doc-2bfce5c81f"
+skill = "sql_join"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào lệnh CROSS JOIN tạo ra các hàng mới trong bảng kết quả so với INNER JOIN?"
+options = [
+  "Chỉ khi có điều kiện ON được cung cấp.",
+  "Khi một trong các bảng không có bất kỳ hàng nào.",
+  "Luôn luôn, nó tạo ra tích Descartes giữa hai bảng.",
+  "Chỉ khi cả hai bảng đều chứa giá trị NULL.",
+]
+correct_answer = "Luôn luôn, nó tạo ra tích Descartes giữa hai bảng."
+explanation = "CROSS JOIN luôn tạo ra tích Descartes (tích tập hợp) của tất cả các hàng từ hai bảng, không phụ thuộc vào điều kiện ON. INNER JOIN chỉ trả về các hàng khi điều kiện khớp."
+source = "https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-JOIN"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "cross join cartesian product"
+evidence = "Queries that access multiple tables (or multiple instances of the same table) at one time are called join queries."
+[candidates.question]
+key = "sql-doc-91af9d096a"
+skill = "sql_join"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong PostgreSQL, câu lệnh nào tạo ra tích Descartes giữa hai bảng bằng cách kết hợp từng hàng của bảng này với mọi hàng của bảng kia mà không có điều kiện nối?"
+options = [
+  "CROSS JOIN",
+  "LEFT JOIN",
+  "FULL OUTER JOIN",
+  "INNER JOIN",
+]
+correct_answer = "CROSS JOIN"
+explanation = "Phép nối CROSS JOIN kết hợp mọi hàng từ bảng trái với mọi hàng từ bảng phải, tạo ra tích Descartes. Các kiểu JOIN khác đều yêu cầu điều kiện nối hoặc xử lý giá trị NULL theo cách đặc biệt."
+source = "https://www.postgresql.org/docs/17/tutorial-join.html#TUTORIAL-JOIN"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "USING and NATURAL join"
+evidence = "NATURAL is considerably more risky since any schema changes to either relation that cause a new matching column name to be present will cause the join to combine that new column as well."
+[candidates.question]
+key = "sql-doc-b9702d0ab9"
+skill = "sql_join"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Khi nào NATURAL JOIN trở nên rủi ro hơn USING trong PostgreSQL 17?"
+options = [
+  "Khi các cột được liệt kê bị thiếu trong truy vấn.",
+  "Khi số lượng hàng kết quả quá lớn.",
+  "Khi lược đồ thay đổi tạo ra cột mới trùng tên.",
+  "Khi không có cột chung giữa hai bảng.",
+]
+correct_answer = "Khi lược đồ thay đổi tạo ra cột mới trùng tên."
+explanation = "NATURAL JOIN tự động ghép các cột trùng tên, nên nếu lược đồ thay đổi thêm cột mới trùng tên, nó sẽ vô tình bao gồm cột đó vào phép nối. Đây là rủi ro chính mà USING tránh được."
+source = "https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-JOIN"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "table alias and self join"
+evidence = "Table aliases are mainly for notational convenience, but it is necessary to use them when joining a table to itself"
+[candidates.question]
+key = "sql-doc-2bb02c171d"
+skill = "sql_join"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Tại sao bắt buộc phải dùng alias khi nối một bảng với chính nó trong PostgreSQL?"
+options = [
+  "Alias là điều kiện bắt buộc để tối ưu hóa tốc độ truy vấn",
+  "Vì lệnh JOIN tự động yêu cầu alias cho mọi bảng tham gia",
+  "Để tránh nhầm lẫn giữa các cột cùng tên của hai bản ghi khác nhau",
+  "Để hệ thống có thể thay đổi cấu trúc dữ liệu của bảng gốc",
+]
+correct_answer = "Để tránh nhầm lẫn giữa các cột cùng tên của hai bản ghi khác nhau"
+explanation = "Khi nối một bảng với chính nó, các cột sẽ trùng tên; alias giúp phân biệt rõ ràng giữa hai bản sao trong cùng một câu lệnh."
+source = "https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-TABLE-ALIASES"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi lộ đáp án"
+topic = "difference between WHERE and HAVING"
+evidence = "In the example above, the WHERE clause is selecting rows by a column that is not grouped (the expression is only true for sales during the last four weeks), while the HAVING clause restricts the output to groups with total gross sales over 5000."
+[candidates.question]
+key = "sql-doc-d7e24406dd"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Câu lệnh nào dùng để lọc các nhóm có tổng doanh thu vượt ngưỡng nhất định sau khi nhóm dữ liệu?\nSELECT id, SUM(gia) AS tong\nFROM banhang\nWHERE ... -- A\nGROUP BY id\nHAVING SUM(gia) > 100; -- B"
+options = [
+  "WHERE",
+  "HAVING",
+  "LIMIT",
+  "ORDER BY",
+]
+correct_answer = "HAVING"
+explanation = "Cụm WHERE dùng để lọc hàng trước khi nhóm, trong khi HAVING dùng để lọc các nhóm sau khi tính toán hàm tổng hợp. Do đó, điều kiện về tổng doanh thu phải đặt trong HAVING."
+source = "https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-GROUP"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "difference between WHERE and HAVING"
+evidence = "After the processing of the FROM clause is done, each row of the derived virtual table is checked against the search condition."
+[candidates.question]
+key = "sql-doc-7a2bc53a6d"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong câu lệnh SELECT PostgreSQL, điều kiện nào phải được đánh giá lên từng hàng từ bảng kết quả trước khi lọc?"
+options = [
+  "ORDER BY",
+  "HAVING",
+  "WHERE",
+  "GROUP BY",
+]
+correct_answer = "WHERE"
+explanation = "Clausu WHERE chỉ hoạt động trên các hàng được tạo ra bởi mệnh đề FROM, trong khi HAVING dùng để lọc các nhóm sau khi GROUP BY."
+source = "https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-WHERE"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "columns in the select list that are not in GROUP BY"
+evidence = "In general, if a table is grouped, columns that are not listed in GROUP BY cannot be referenced except in aggregate expressions."
+[candidates.question]
+key = "sql-doc-312192d3b9"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi sử dụng lệnh SELECT với mệnh đề GROUP BY trong PostgreSQL 17, điều gì sẽ xảy ra nếu một cột nằm trong danh sách chọn nhưng không có trong mệnh đề GROUP BY và cũng không được bao gồm trong hàm tổng hợp?"
+options = [
+  "Cột đó hiển thị giá trị đầu tiên xuất hiện trong nhóm",
+  "Cột đó sẽ hiển thị giá trị NULL",
+  "Lệnh sẽ bị lỗi",
+  "Hệ thống tự động chọn giá trị ngẫu nhiên từ nhóm",
+]
+correct_answer = "Lệnh sẽ bị lỗi"
+explanation = "Theo tài liệu, nếu bảng đã được nhóm thì các cột không nằm trong GROUP BY không thể được tham chiếu trừ khi chúng ở trong biểu thức tổng hợp. Việc để một cột không tổng hợp ngoài mệnh đề GROUP BY là sai cú pháp."
+source = "https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-GROUP"
+
+[[candidates]]
+decision = "drop"
+reason = "có hơn một đáp án đúng"
+topic = "columns in the select list that are not in GROUP BY"
+evidence = "In this example, the columns product_id, p.name, and p.price must be in the GROUP BY clause since they are referenced in the query select list (but see below)."
+[candidates.question]
+key = "sql-doc-4013b30249"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong câu lệnh SELECT có nhóm bằng GROUP BY, điều kiện bắt buộc đối với các cột xuất hiện trong danh sách chọn là gì?"
+options = [
+  "Chỉ được phép nếu dùng hàm tổng hợp",
+  "Không cần thiết phải khai báo",
+  "Phải nằm trong mệnh đề GROUP BY",
+  "Tùy thuộc vào loại bảng nguồn",
+]
+correct_answer = "Phải nằm trong mệnh đề GROUP BY"
+explanation = "Theo tài liệu, các cột được tham chiếu trong danh sách chọn của SELECT bắt buộc phải nằm trong mệnh đề GROUP BY. Việc này đảm bảo cơ sở dữ liệu biết cách nhóm và trả về giá trị rõ ràng cho mỗi nhóm."
+source = "https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-GROUP"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "columns in the select list that are not in GROUP BY"
+evidence = "If any of the ungrouped columns contains NULL, it will be indistinguishable from the NULL used when that same column is grouped."
+[candidates.question]
+key = "sql-doc-5bcd8e09c0"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào một cột không nằm trong GROUP BY gây khó khăn vì NULL không thể phân biệt được với NULL nhóm?"
+options = [
+  "Khi cột đó chưa được nhóm",
+  "Khi không có dữ liệu NULL",
+  "Khi cột đó được nhóm theo",
+  "Khi sử dụng SELECT DISTINCT",
+]
+correct_answer = "Khi cột đó chưa được nhóm"
+explanation = "NULL trong cột không được nhóm sẽ bị coi như NULL của nhóm, gây nhầm lẫn. Điều này chỉ xảy ra khi cột ấy chưa nằm trong mệnh đề GROUP BY."
+source = "https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-GROUPING-SETS"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "count(*) compared with count(expression)"
+evidence = "num_nonnulls(1, NULL, 2) → 2"
+[candidates.question]
+key = "sql-doc-0eebacd145"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Hàm num_nonnulls(1, NULL, 2) trả về kết quả là bao nhiêu nếu không có các giá trị NULL?"
+options = [
+  "1",
+  "NULL",
+  "2",
+  "0",
+]
+correct_answer = "2"
+explanation = "Hàm num_nonnulls đếm số lượng đối số không phải là NULL, nên nó bỏ qua giá trị NULL và trả về con số còn lại."
+source = "https://www.postgresql.org/docs/17/functions-comparison.html#FUNCTIONS-COMPARISON"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "aggregate functions over no rows return null"
+evidence = "It should be noted that except for count, these functions return a null value when no rows are selected."
+[candidates.question]
+key = "sql-doc-396edc26a7"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào một hàm tập hợp trong PostgreSQL trả về NULL thay vì giá trị mặc định khác khi bảng rỗng?"
+options = [
+  "Chỉ có SUM và AVG",
+  "Không có hàm nào cả",
+  "Tất cả các hàm tập hợp trừ COUNT",
+  "Chỉ có các hàm số học như SUM",
+]
+correct_answer = "Tất cả các hàm tập hợp trừ COUNT"
+explanation = "Theo tài liệu, chỉ có hàm COUNT là ngoại lệ, còn lại đều trả về NULL khi không có hàng nào được chọn."
+source = "https://www.postgresql.org/docs/17/functions-aggregate.html#FUNCTIONS-AGGREGATE"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "aggregate functions over no rows return null"
+evidence = "When an aggregate function is used as a window function, it aggregates over the rows within the current row's window frame."
+[candidates.question]
+key = "sql-doc-a39798ca0d"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi hàm agregate dùng làm hàm cửa sổ nhưng không có dữ liệu nào trong khung cửa sổ, kết quả trả về là gì?"
+options = [
+  "Hàm sẽ bị lỗi",
+  "0",
+  "NULL",
+  "1",
+]
+correct_answer = "NULL"
+explanation = "Trong PostgreSQL, hàm agregate khi được dùng làm hàm cửa sổ sẽ trả về NULL nếu không có hàng nào để tổng hợp trong khung cửa sổ hiện tại. Đây là hành vi mặc định của hàm agregate khi đối tượng đầu vào rỗng."
+source = "https://www.postgresql.org/docs/17/functions-window.html#FUNCTIONS-WINDOW"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "FILTER clause of an aggregate"
+evidence = "Here, the count aggregate counts only rows with temp_lo below 45; but the max aggregate is still applied to all rows, so it still finds the reading of 46."
+[candidates.question]
+key = "sql-doc-c4115210a8"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong câu truy vấn có FILTER, hàm COUNT chỉ tính số dòng thỏa điều kiện còn MAX thì sao?"
+options = [
+  "Cũng chỉ tính các hàng thỏa điều kiện",
+  "Tính tổng trên toàn bộ bảng dữ liệu",
+  "Bỏ qua các hàng có giá trị NULL",
+  "Là áp dụng cho tất cả các hàng không lọc",
+]
+correct_answer = "Là áp dụng cho tất cả các hàng không lọc"
+explanation = "Hàm FILTER chỉ loại bỏ dòng khỏi đầu vào của riêng hàm aggregate đó, nên MAX vẫn xử lý tất cả hàng còn lại."
+source = "https://www.postgresql.org/docs/17/tutorial-agg.html#TUTORIAL-AGG"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "FILTER clause of an aggregate"
+evidence = "If FILTER is specified, then only the input rows for which the filter_clause evaluates to true are fed to the aggregate function; other rows are discarded."
+[candidates.question]
+key = "sql-doc-5bd89d0548"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong PostgreSQL, cụm từ FILTER (WHERE ...) trong hàm tổng hợp có tác dụng gì?"
+options = [
+  "Tính toán tổng hợp cho cả tập dữ liệu gốc và bộ lọc riêng biệt",
+  "Loại bỏ hoàn toàn tất cả các dòng khỏi kết quả cuối cùng",
+  "Chỉ tính toán trên các dòng đáp ứng điều kiện WHERE",
+  "Thêm giá trị NULL vào kết quả nếu điều kiện không đúng",
+]
+correct_answer = "Chỉ tính toán trên các dòng đáp ứng điều kiện WHERE"
+explanation = "Cụm từ FILTER chỉ truyền các hàng mà điều kiện WHERE đánh giá là đúng vào hàm tổng hợp, còn các hàng khác bị bỏ qua."
+source = "https://www.postgresql.org/docs/17/sql-expressions.html#SYNTAX-AGGREGATES"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "DISTINCT inside an aggregate"
+evidence = "If DISTINCT is specified with an order_by_clause, ORDER BY expressions can only reference columns in the DISTINCT list."
+[candidates.question]
+key = "sql-doc-8b86e8d66a"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Trong hàm aggregate PostgreSQL 17, nếu sử dụng DISTINCT kèm theo mệnh đề ORDER BY thì điều kiện nào sau đây phải đúng cho các biểu thức trong ORDER BY?"
+options = [
+  "Chỉ được phép tham chiếu đến các cột có trong danh sách DISTINCT.",
+  "Có thể tham chiếu đến bất kỳ cột nào từ bảng gốc dù không nằm trong DISTINCT.",
+  "Phải sắp xếp theo thứ tự tăng dần để đảm bảo tính chính xác.",
+  "Được phép tham chiếu đến tên cột đầu ra của hàm aggregate.",
+]
+correct_answer = "Chỉ được phép tham chiếu đến các cột có trong danh sách DISTINCT."
+explanation = "Khi kết hợp DISTINCT với ORDER BY, PostgreSQL yêu cầu các biểu thức sắp xếp chỉ được nhắc đến những cột xuất hiện trong danh sách DISTINCT."
+source = "https://www.postgresql.org/docs/17/sql-expressions.html#SYNTAX-AGGREGATES"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "DISTINCT inside an aggregate"
+evidence = "The third form invokes the aggregate once for each distinct value of the expression (or distinct set of values, for multiple expressions) found in the input rows."
+[candidates.question]
+key = "sql-doc-c92b011ae6"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Khi sử dụng cú pháp aggregate(DISTINCT expr), hàm sẽ được gọi bao nhiêu lần đối với các giá trị khác nhau của biểu thức trong dữ liệu đầu vào?"
+options = [
+  "Chỉ đúng khi không có giá trị NULL",
+  "Luôn trả về kết quả tổng hợp duy nhất",
+  "Mỗi giá trị riêng biệt một lần",
+  "Cho mỗi dòng đầu vào luôn là một lần",
+]
+correct_answer = "Mỗi giá trị riêng biệt một lần"
+explanation = "Cú pháp DISTINCT khiến hàm tập hợp thực thi riêng biệt cho từng giá trị khác nhau tìm thấy trong các hàng đầu vào. Điều này khác với cú pháp mặc định hoặc ALL hoạt động trên mỗi hàng."
+source = "https://www.postgresql.org/docs/17/sql-expressions.html#SYNTAX-AGGREGATES"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "DISTINCT inside an aggregate"
+evidence = "WITH vals (v) AS ( VALUES (1),(3),(4),(3),(2) ) SELECT array_agg(DISTINCT v ORDER BY v DESC) FROM vals; array_agg ----------- {4,3,2,1}"
+[candidates.question]
+key = "sql-doc-2c8729cb02"
+skill = "sql_group_by"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong PostgreSQL, kết quả của lệnh SQL dưới đây là gì?\nWITH vals (v) AS ( VALUES (1),(3),(4),(3),(2) ) SELECT array_agg(DISTINCT v ORDER BY v DESC) FROM vals;"
+options = [
+  "{4,3,1}",
+  "{1,2,3,4}",
+  "{4,3,2,1}",
+  "{4,3,2}",
+]
+correct_answer = "{4,3,2,1}"
+explanation = "Câu trả lời đúng là {4,3,2,1} vì DISTINCT loại bỏ các giá trị trùng lặp (số 3 xuất hiện hai lần) trước khi ORDER BY sắp xếp theo thứ tự giảm dần."
+source = "https://www.postgresql.org/docs/17/sql-expressions.html#SYNTAX-AGGREGATES"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "comparison with null gives null, IS NULL"
+evidence = "It is highly recommended that these applications be modified to comply with the SQL standard."
+[candidates.question]
+key = "sql-doc-0bcb88fd2e"
+skill = "sql_null"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong PostgreSQL, kết quả của biểu thức 'column = NULL' là gì và lý do chính để tránh sử dụng nó như thế nào?"
+options = [
+  "Tự động chuyển sang IS NOT NULL",
+  "Trả về FALSE",
+  "Trả về NULL",
+  "Trả về TRUE",
+]
+correct_answer = "Trả về NULL"
+explanation = "Biểu thức 'column = NULL' luôn trả về NULL thay vì TRUE hay FALSE. Điều này vi phạm chuẩn SQL nên cần dùng 'IS NULL' để kiểm tra giá trị null."
+source = "https://www.postgresql.org/docs/17/functions-comparison.html#FUNCTIONS-COMPARISON"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "IS DISTINCT FROM"
+evidence = "For non-null inputs, IS DISTINCT FROM is the same as the <> operator. However, if both inputs are null it returns false, and if only one input is null it returns true."
+[candidates.question]
+key = "sql-doc-b25f2ba79e"
+skill = "sql_null"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Trong PostgreSQL, kết quả của biểu thức NULL IS DISTINCT FROM NULL là gì và vì sao?"
+options = [
+  "Trả về giá trị false",
+  "Trả về giá trị true",
+  "Trả về giá trị null",
+  "Không thể xác định",
+]
+correct_answer = "Trả về giá trị false"
+explanation = "Biểu thức trả về false vì cả hai bên đều là NULL, điều này khác với toán tử <> truyền thống. IS DISTINCT FROM coi NULL như một giá trị bình thường thay vì 'không rõ'."
+source = "https://www.postgresql.org/docs/17/functions-comparison.html#FUNCTIONS-COMPARISON"
+
+[[candidates]]
+decision = "drop"
+reason = "có hơn một đáp án đúng"
+topic = "COALESCE and NULLIF"
+evidence = "Like a CASE expression, COALESCE only evaluates the arguments that are needed to determine the result; that is, arguments to the right of the first non-null argument are not evaluated."
+[candidates.question]
+key = "sql-doc-4ea4f48ab8"
+skill = "sql_null"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Hàm COALESCE trong PostgreSQL sẽ làm gì với các đối số nằm bên phải đầu tiên không phải NULL?"
+options = [
+  "Chúng sẽ không được đánh giá.",
+  "Chúng bị bỏ qua hoàn toàn và trả về NULL ngay lập tức.",
+  "Chúng chỉ được đánh giá nếu tất cả các đối số bên trái đều là NULL.",
+  "Chúng luôn luôn được đánh giá để lấy giá trị cuối cùng.",
+]
+correct_answer = "Chúng sẽ không được đánh giá."
+explanation = "Theo tài liệu, COALESCE chỉ tính toán các đối số cần thiết để xác định kết quả. Do đó, sau khi tìm thấy đối số đầu tiên không phải NULL, mọi đối số còn lại sẽ được bỏ qua."
+source = "https://www.postgresql.org/docs/17/functions-conditional.html#FUNCTIONS-COALESCE-NVL-IFNULL"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "COALESCE and NULLIF"
+evidence = "Although COALESCE, GREATEST, and LEAST are syntactically similar to functions, they are not ordinary functions, and thus cannot be used with explicit VARIADIC array arguments."
+[candidates.question]
+key = "sql-doc-0ff1400dbb"
+skill = "sql_null"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Lệnh nào sau đây sẽ gây lỗi trong PostgreSQL 17 vì các toán tử này không phải là hàm thông thường?"
+options = [
+  "COALESCE(ARRAY[NULL, 1])",
+  "GREATEST(1, 2)",
+  "NULLIF(a, NULL)",
+  "CASE WHEN a THEN b END",
+]
+correct_answer = "COALESCE(ARRAY[NULL, 1])"
+explanation = "Đáp án đúng vì COALESCE không thể chấp nhận đối số mảng tường minh như các hàm bình thường. Các lựa chọn sai khác hoạt động đúng với cú pháp chuẩn của PostgreSQL."
+source = "https://www.postgresql.org/docs/17/functions-conditional.html#FUNCTIONS-CONDITIONAL"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "sort order of null values NULLS FIRST"
+evidence = "By default, null values sort as if larger than any non-null value; that is, NULLS FIRST is the default for DESC order, and NULLS LAST otherwise."
+[candidates.question]
+key = "sql-doc-9b123c8a92"
+skill = "sql_null"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong PostgreSQL 17, lệnh ORDER BY không ghi rõ NULLS FIRST/LAST sẽ đặt giá trị NULL ở vị trí nào khi sắp xếp tăng dần (ASC)?"
+options = [
+  "Không có ảnh hưởng, NULL luôn đứng giữa",
+  "Phụ thuộc vào kiểu dữ liệu của cột",
+  "Cuối danh sách (sau các giá trị khác)",
+  "Đầu danh sách (trước các giá trị khác)",
+]
+correct_answer = "Cuối danh sách (sau các giá trị khác)"
+explanation = "Theo mặc định, PostgreSQL coi NULL là lớn hơn mọi giá trị không phải null, nên chúng sẽ xuất hiện sau trong sắp xếp tăng dần. Do đó, hành vi này tương đương với việc ngầm hiểu dùng NULLS LAST."
+source = "https://www.postgresql.org/docs/17/queries-order.html#QUERIES-ORDER"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "sort order of null values NULLS FIRST"
+evidence = "NULL values in the argument list are ignored."
+[candidates.question]
+key = "sql-doc-be2664f2fd"
+skill = "sql_null"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong hàm GREATEST hoặc LEAST của PostgreSQL, giá trị NULL trong danh sách biểu thức sẽ được xử lý như thế nào?"
+options = [
+  "Bị bỏ qua",
+  "Trở thành kết quả cuối cùng",
+  "Được đặt lên đầu",
+  "Làm toàn bộ kết quả thành NULL",
+]
+correct_answer = "Bị bỏ qua"
+explanation = "Theo tài liệu, các giá trị NULL trong danh sách tham số của hàm GREATEST và LEAST sẽ bị bỏ qua."
+source = "https://www.postgresql.org/docs/17/functions-conditional.html#FUNCTIONS-GREATEST-LEAST"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "sort order of null values NULLS FIRST"
+evidence = "Note that an output column name has to stand alone, that is, it cannot be used in an expression — for example, this is not correct: SELECT a + b AS sum, c FROM table1 ORDER BY sum + c;"
+[candidates.question]
+key = "sql-doc-1672b8b4a3"
+skill = "sql_null"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào bạn không thể sử dụng tên cột trong mệnh đề ORDER BY?"
+options = [
+  "Luôn luôn được phép nếu đặt ở cuối câu lệnh",
+  "Chỉ khi dữ liệu là loại số nguyên",
+  "Khi bạn muốn sắp xếp theo thứ tự ngược lại",
+  "Khi tên đó là kết quả của một biểu thức tính toán",
+]
+correct_answer = "Khi tên đó là kết quả của một biểu thức tính toán"
+explanation = "PostgreSQL yêu cầu tên cột trong ORDER BY phải đứng một mình chứ không nằm trong biểu thức để tránh sự mơ hồ."
+source = "https://www.postgresql.org/docs/17/queries-order.html#QUERIES-ORDER"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "aggregates ignore null values"
+evidence = "Most aggregate functions ignore null inputs, so that rows in which one or more of the expression(s) yield null are discarded."
+[candidates.question]
+key = "sql-doc-47fd3d1d99"
+skill = "sql_null"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi sử dụng hàm aggregate trong PostgreSQL 17, điều gì sẽ xảy ra nếu một biểu thức trả về giá trị NULL cho một số hàng? Các hàng đó sẽ bị bỏ qua hay vẫn được tính vào kết quả?"
+options = [
+  "Các hàng chứa giá trị NULL sẽ bị bỏ qua.",
+  "Giá trị NULL sẽ được chuyển thành 0 để tính toán.",
+  "Hàng có giá trị NULL vẫn được đếm như các hàng bình thường.",
+  "Hệ thống sẽ trả về lỗi khi gặp giá trị NULL trong biểu thức.",
+]
+correct_answer = "Các hàng chứa giá trị NULL sẽ bị bỏ qua."
+explanation = "Theo tài liệu, phần lớn các hàm aggregate đều bỏ qua đầu vào là null. Do đó, những hàng mà biểu thức của chúng sinh ra giá trị null sẽ bị loại khỏi quá trình tính toán tổng hợp."
+source = "https://www.postgresql.org/docs/17/sql-expressions.html#SYNTAX-AGGREGATES"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "aggregates ignore null values"
+evidence = "It should be noted that except for count, these functions return a null value when no rows are selected."
+[candidates.question]
+key = "sql-doc-debe0f5a50"
+skill = "sql_null"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào hàm sum() trong PostgreSQL trả về giá trị NULL thay vì 0?"
+options = [
+  "Hàng chứa giá trị không hợp lệ",
+  "Có ít nhất một giá trị NULL trong dữ liệu",
+  "Tổng các giá trị lớn hơn số nguyên dương",
+  "Không có hàng dữ liệu nào",
+]
+correct_answer = "Không có hàng dữ liệu nào"
+explanation = "Hàm sum() trả về NULL khi không có hàng nào được chọn, khác với mong đợi của người dùng muốn thấy kết quả là 0."
+source = "https://www.postgresql.org/docs/17/functions-aggregate.html#FUNCTIONS-AGGREGATE"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "aggregates ignore null values"
+evidence = "count ( \"any\" ) → bigint"
+[candidates.question]
+key = "sql-doc-8ff4109459"
+skill = "sql_null"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong PostgreSQL, hàm COUNT(*) và COUNT(\"any\") đều trả về giá trị BIGINT nhưng khác nhau như thế nào?"
+options = [
+  "Cả hai hàm đều bỏ qua các giá trị NULL giống nhau.",
+  "Hàm COUNT(*) bỏ qua NULL trong khi COUNT(\"any\") tính cả NULL.",
+  "COUNT(*) chỉ hoạt động trên cột số nguyên, còn COUNT(\"any\") cho mọi kiểu.",
+  "COUNT(*) đếm tất cả hàng, còn COUNT(\"any\") chỉ đếm hàng có giá trị không NULL.",
+]
+correct_answer = "COUNT(*) đếm tất cả hàng, còn COUNT(\"any\") chỉ đếm hàng có giá trị không NULL."
+explanation = "Hàm COUNT(*) luôn tính số lượng các hàng đầu vào, bất kể giá trị của cột có NULL hay không. Ngược lại, COUNT(\"any\") chỉ đếm số lượng hàng mà giá trị đầu vào khác NULL."
+source = "https://www.postgresql.org/docs/17/functions-aggregate.html#FUNCTIONS-AGGREGATE"
+
+[[candidates]]
+decision = "drop"
+reason = "trùng ý câu khác"
+topic = "window function compared with an aggregate with GROUP BY"
+evidence = "However, window functions do not cause rows to become grouped into a single output row like non-window aggregate calls would."
+[candidates.question]
+key = "sql-doc-f64e324f50"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong PostgreSQL, chức năng window khác với hàm agregate có GROUP BY ở chỗ điều gì về số lượng dòng đầu ra?"
+options = [
+  "Tất cả các dòng cùng nhóm sẽ được hợp nhất vào một dòng duy nhất.",
+  "Mỗi dòng trong bảng gốc sẽ tạo thành một dòng riêng biệt trong kết quả.",
+  "Hàm window loại bỏ hoàn toàn các dòng có giá trị NULL.",
+  "Chỉ dòng hiện tại và các dòng liền kề mới xuất hiện trong kết quả.",
+]
+correct_answer = "Mỗi dòng trong bảng gốc sẽ tạo thành một dòng riêng biệt trong kết quả."
+explanation = "Chức năng window giữ nguyên danh tính riêng biệt của từng dòng thay vì gộp chúng thành một hàng như hàm aggregate thông thường."
+source = "https://www.postgresql.org/docs/17/tutorial-window.html#TUTORIAL-WINDOW"
+
+[[candidates]]
+decision = "drop"
+reason = "trùng ý câu khác"
+topic = "window function compared with an aggregate with GROUP BY"
+evidence = "Unlike non-window aggregate calls, this is not tied to grouping of the selected rows into a single output row — each row remains separate in the query output."
+[candidates.question]
+key = "sql-doc-c95fb39256"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Trong PostgreSQL 17, điểm khác biệt chính giữa hàm tổng hợp có nhóm (GROUP BY) và hàm cửa sổ là gì?"
+options = [
+  "Hàm cửa sổ loại bỏ các hàng trùng lặp dựa trên các giá trị trong danh sách PARTITION BY.",
+  "Hàm cửa sổ giữ nguyên tất cả các hàng trong kết quả thay vì gộp chúng thành một hàng duy nhất.",
+  "Hàm cửa sổ buộc bạn phải sử dụng mệnh đề ORDER BY để sắp xếp dữ liệu đầu ra.",
+  "Hàm cửa sổ chỉ tính toán giá trị cho từng cột riêng lẻ mà bỏ qua các hàng khác.",
+]
+correct_answer = "Hàm cửa sổ giữ nguyên tất cả các hàng trong kết quả thay vì gộp chúng thành một hàng duy nhất."
+explanation = "Hàm cửa sổ áp dụng tính toán mà không gộp các hàng lại thành một dòng kết quả duy nhất, khác với hàm tổng hợp có nhóm. Điều này cho phép bạn giữ nguyên cấu trúc bảng khi thực hiện tính toán phức tạp."
+source = "https://www.postgresql.org/docs/17/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "window function compared with an aggregate with GROUP BY"
+evidence = "Aggregate functions act as window functions only when an OVER clause follows the call; otherwise they act as plain aggregates and return a single row for the entire set."
+[candidates.question]
+key = "sql-doc-6705679aaa"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Hàm aggregate như SUM hoạt động khác với GROUP BY ở điểm nào?"
+options = [
+  "Hàm aggregate không thể dùng làm hàm cửa sổ trong PostgreSQL",
+  "OVER clause chỉ dùng cho các hàm ORDER BY mà không ảnh hưởng đến hàm aggregate",
+  "Không cần cú pháp OVER để hàm đó trở thành hàm cửa sổ",
+  "Khi có OVER clause thì tính trên từng nhóm con thay vì tổng hợp toàn bộ dữ liệu",
+]
+correct_answer = "Khi có OVER clause thì tính trên từng nhóm con thay vì tổng hợp toàn bộ dữ liệu"
+explanation = "Theo tài liệu, một hàm aggregate sẽ hoạt động như hàm cửa sổ chỉ khi có theo sau nó; nếu không nó sẽ hoạt động như một tập hợp thông thường và trả về một hàng duy nhất cho toàn bộ tập hợp."
+source = "https://www.postgresql.org/docs/17/functions-window.html#FUNCTIONS-WINDOW"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "PARTITION BY and ORDER BY in OVER"
+evidence = "The PARTITION BY clause within OVER divides the rows into groups, or partitions, that share the same values of the PARTITION BY expression(s)."
+[candidates.question]
+key = "sql-doc-3110c923fc"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong câu lệnh WINDOW FUNCTION với cú pháp OVER, ý nghĩa của mệnh đề PARTITION BY là gì?"
+options = [
+  "Chia các dòng thành các nhóm dựa trên giá trị giống nhau.",
+  "Sắp xếp các dòng theo thứ tự tăng dần hoặc giảm dần.",
+  "Bỏ qua các dòng có giá trị NULL trong biểu thức.",
+  "Tính toán hàm cho tất cả các dòng trong toàn bộ bảng.",
+]
+correct_answer = "Chia các dòng thành các nhóm dựa trên giá trị giống nhau."
+explanation = "Mệnh đề PARTITION BY chia dữ liệu thành các phân vùng riêng biệt dựa trên giá trị của biểu thức được chỉ định. Điều này giúp hàm window hoạt động độc lập trên từng nhóm thay vì toàn bộ kết quả."
+source = "https://www.postgresql.org/docs/17/tutorial-window.html#TUTORIAL-WINDOW"
+
+[[candidates]]
+decision = "drop"
+reason = "lời hỏi hoặc câu chữ khó hiểu"
+topic = "PARTITION BY and ORDER BY in OVER"
+evidence = "By default, if ORDER BY is supplied then the frame consists of all rows from the start of the partition up through the current row, plus any following rows that are equal to the current row according to the ORDER BY clause."
+[candidates.question]
+key = "sql-doc-5a2a7ba47a"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Trong PostgreSQL, khi sử dụng hàm cửa sổ với cả PARTITION BY và ORDER BY, khung cửa sổ mặc định bao gồm những hàng nào so với phần tử hiện tại?"
+options = [
+  "Tất cả các hàng từ đầu phần tử đến hàng hiện tại cùng các hàng bằng nhau theo thứ tự sắp xếp",
+  "Chỉ bao gồm các hàng nằm sau hàng hiện tại",
+  "Chỉ bao gồm hàng hiện tại và các hàng có giá trị nhỏ hơn",
+  "Bao gồm toàn bộ các hàng trong bảng mà không quan tâm đến ORDER BY",
+]
+correct_answer = "Tất cả các hàng từ đầu phần tử đến hàng hiện tại cùng các hàng bằng nhau theo thứ tự sắp xếp"
+explanation = "Đáp án đúng là vì khi có ORDER BY, khung cửa sổ mặc định luôn tính từ đầu phần tử cho đến hàng hiện tại và cả những hàng bằng nhau. Các đáp án sai đều không phản ánh chính xác hành vi mặc định của PostgreSQL."
+source = "https://www.postgresql.org/docs/17/tutorial-window.html#TUTORIAL-WINDOW"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "window frame default range"
+evidence = "The default framing option is RANGE UNBOUNDED PRECEDING, which is the same as RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW."
+[candidates.question]
+key = "sql-doc-5af93a22d4"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi nào PostgreSQL tự động thiết lập khung window mặc định là 'RANGE UNBOUNDED PRECEDING' trong hàm window function?"
+options = [
+  "Chỉ khi có ORDER BY với loại dữ liệu thời gian",
+  "Khi phần tử hiện tại là giá trị NULL duy nhất",
+  "Luôn luôn khi không chỉ rõ cú pháp",
+  "Khi khung được định nghĩa theo đơn vị ROWS",
+]
+correct_answer = "Luôn luôn khi không chỉ rõ cú pháp"
+explanation = "Theo tài liệu, tùy chọn cấu hình khung mặc định luôn là RANGE UNBOUNDED PRECEDING nếu không ghi rõ cú pháp khác. Điều này bao gồm cả trường hợp có hoặc không có ORDER BY."
+source = "https://www.postgresql.org/docs/17/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+
+[[candidates]]
+decision = "drop"
+reason = "sai kiến thức"
+topic = "window frame default range"
+evidence = "In RANGE mode, these options require that the ORDER BY clause specify exactly one column."
+[candidates.question]
+key = "sql-doc-e1385fe82a"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Trong chế độ RANGE của PostgreSQL, điều kiện bắt buộc về mệnh đề ORDER BY là gì?"
+options = [
+  "Cột được chọn tùy ý miễn không chứa hàm aggregate",
+  "Có thể chỉ định nhiều cột để nhóm dữ liệu",
+  "Không cần thiết phải có mệnh đề ORDER BY",
+  "Phải chỉ định chính xác một cột",
+]
+correct_answer = "Phải chỉ định chính xác một cột"
+explanation = "Chế độ RANGE yêu cầu mệnh đề ORDER BY phải liệt kê chính xác một cột duy nhất. Nếu có nhiều cột, PostgreSQL sẽ chuyển sang chế độ ROWS."
+source = "https://www.postgresql.org/docs/17/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "window frame default range"
+evidence = "Note that first_value, last_value, and nth_value consider only the rows within the “window frame”, which by default contains the rows from the start of the partition through the last peer of the current row."
+[candidates.question]
+key = "sql-doc-767b4131b8"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Trong PostgreSQL 17, nếu không chỉ định phạm vi cửa sổ (frame specification), hàm FIRST_VALUE và LAST_VALUE xét đến những hàng nào trong nhóm phân vùng?"
+options = [
+  "Các hàng có giá trị giống nhau trong cột ORDER BY",
+  "Chỉ từ hàng hiện tại đến hết phân vùng",
+  "Tất cả các hàng từ đầu đến cuối phân vùng",
+  "Từ đầu phân vùng đến hàng đồng đẳng cuối cùng hiện tại",
+]
+correct_answer = "Từ đầu phân vùng đến hàng đồng đẳng cuối cùng hiện tại"
+explanation = "Theo tài liệu, mặc định cửa sổ chứa các hàng từ điểm bắt đầu phân vùng đến hàng đồng đẳng cuối cùng của dòng hiện tại. Điều này khác với toàn bộ phân vùng và có thể gây kết quả không mong muốn cho LAST_VALUE."
+source = "https://www.postgresql.org/docs/17/functions-window.html#FUNCTIONS-WINDOW"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "rank dense_rank row_number"
+evidence = "Computes the rank of the hypothetical row, without gaps; this function effectively counts peer groups."
+[candidates.question]
+key = "sql-doc-a876ce2112"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Trong PostgreSQL, hàm nào tính thứ hạng mà không để khoảng trống giữa các hàng có giá trị bằng nhau trong nhóm?"
+options = [
+  "dense_rank",
+  "row_number",
+  "percent_rank",
+  "rank",
+]
+correct_answer = "dense_rank"
+explanation = "Hàm dense_rank trả về thứ hạng không ngắt quãng, khác với rank có tạo khoảng trống và row_number chỉ đếm thứ tự tuyệt đối."
+source = "https://www.postgresql.org/docs/17/functions-aggregate.html#FUNCTIONS-AGGREGATE"
+
+[[candidates]]
+decision = "keep"
+reason = ""
+topic = "lag and lead"
+evidence = "The SQL standard defines a RESPECT NULLS or IGNORE NULLS option for lead, lag, first_value, last_value, and nth_value. This is not implemented in PostgreSQL: the behavior is always the same as the standard's default, namely RESPECT NULLS."
+[candidates.question]
+key = "sql-doc-3b6ea6b5cb"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "MEDIUM"
+prompt = "Hàm LAG trong PostgreSQL xử lý giá trị NULL của cột nguồn như thế nào nếu không có tham số tùy chỉnh?"
+options = [
+  "Tự động chuyển đổi NULL thành chuỗi rỗng.",
+  "Bỏ qua giá trị NULL và trả về giá trị tiếp theo.",
+  "Gây lỗi runtime nếu gặp giá trị NULL.",
+  "Trả về NULL khi giá trị trước đó là NULL.",
+]
+correct_answer = "Trả về NULL khi giá trị trước đó là NULL."
+explanation = "PostgreSQL không hỗ trợ tùy chọn IGNORE NULLS nên luôn hành xử giống chuẩn SQL mặc định là RESPECT NULLS."
+source = "https://www.postgresql.org/docs/17/functions-window.html#FUNCTIONS-WINDOW"
+
+[[candidates]]
+decision = "drop"
+reason = "có hơn một đáp án đúng"
+topic = "lag and lead"
+evidence = "It is often particularly handy to LEFT JOIN to a LATERAL subquery, so that source rows will appear in the result even if the LATERAL subquery produces no rows for them."
+[candidates.question]
+key = "sql-doc-523f238578"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Khi dùng LEFT JOIN với một câu phụ LATERAL, điều gì sẽ xảy ra nếu câu phụ đó không tạo ra hàng nào cho một nguồn dữ liệu?"
+options = [
+  "Hàng của nguồn dữ liệu bị loại khỏi kết quả",
+  "Hàng của nguồn dữ liệu vẫn xuất hiện trong kết quả",
+  "Hệ thống sẽ báo lỗi vì thiếu dữ liệu",
+  "Cột từ câu phụ trả về giá trị mặc định là NULL",
+]
+correct_answer = "Hàng của nguồn dữ liệu vẫn xuất hiện trong kết quả"
+explanation = "Đáp án đúng vì LEFT JOIN đảm bảo hàng nguồn vẫn hiển thị ngay cả khi câu LATERAL không trả về kết quả. Ngược lại, nếu dùng INNER JOIN thì hàng đó sẽ bị bỏ qua."
+source = "https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-LATERAL"
+
+[[candidates]]
+decision = "drop"
+reason = "có hơn một đáp án đúng"
+topic = "window functions are not allowed in WHERE"
+evidence = "Window function calls are permitted only in the SELECT list and the ORDER BY clause of the query."
+[candidates.question]
+key = "sql-doc-fac8186b92"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Tại sao câu lệnh COUNT(*) OVER() không được phép xuất hiện trong mệnh đề WHERE của PostgreSQL?"
+options = [
+  "Vì mệnh đề WHERE không hỗ trợ cú pháp cú pháp OVER()",
+  "Do PostgreSQL 17 cấm sử dụng hàm tập hợp thống kê",
+  "Hàm cửa sổ chỉ được dùng trong danh sách SELECT và mệnh đề ORDER BY",
+  "Vì hàm cửa sổ luôn trả về giá trị NULL",
+]
+correct_answer = "Hàm cửa sổ chỉ được dùng trong danh sách SELECT và mệnh đề ORDER BY"
+explanation = "Chức năng cửa sổ chỉ được cho phép trong danh sách SELECT và mệnh đề ORDER BY của truy vấn, không phải trong WHERE. Do đó, việc đặt hàm cửa sổ trong WHERE là sai cú pháp."
+source = "https://www.postgresql.org/docs/17/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+
+[[candidates]]
+decision = "drop"
+reason = "có hơn một đáp án đúng"
+topic = "window functions are not allowed in WHERE"
+evidence = "Window functions are permitted only in the SELECT list and the ORDER BY clause of the query."
+[candidates.question]
+key = "sql-doc-d365f94c41"
+skill = "sql_window"
+kind = "knowledge"
+difficulty = "EASY"
+prompt = "Tại sao không thể sử dụng hàm window như rank() trong mệnh đề WHERE của PostgreSQL?"
+options = [
+  "Vì cú pháp SQL không hỗ trợ hàm window trong WHERE.",
+  "Vì nó chỉ được phép dùng trong SELECT và ORDER BY.",
+  "Vì nó chỉ hoạt động đúng khi đặt sau mệnh đề HAVING.",
+  "Vì nó làm chậm tốc độ xử lý dữ liệu lớn.",
+]
+correct_answer = "Vì nó chỉ được phép dùng trong SELECT và ORDER BY."
+explanation = "Hàm window được thực thi logic sau các mệnh đề WHERE và GROUP BY nên không được phép dùng ở đó. Bạn cần dùng câu lệnh con (sub-select) nếu muốn lọc dữ liệu dựa trên kết quả tính toán của hàm window."
+source = "https://www.postgresql.org/docs/17/tutorial-window.html#TUTORIAL-WINDOW"
