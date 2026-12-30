@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Building, Kingdom } from "../../api/client";
 import { goldAt } from "./gold";
+import { UpgradeButton } from "./UpgradeButton";
 import { useUpgrade } from "./useKingdom";
 
 const BUILDING_NAMES: Record<Building["name"], string> = {
@@ -9,7 +10,9 @@ const BUILDING_NAMES: Record<Building["name"], string> = {
   treasury: "Kho Báu",
 };
 
-export function KingdomPanel({ kingdom, loadedAt }: { kingdom: Kingdom; loadedAt: number }) {
+type Props = { kingdom: Kingdom; loadedAt: number; onChallenge: () => void };
+
+export function KingdomPanel({ kingdom, loadedAt, onChallenge }: Props) {
   const [now, setNow] = useState(Date.now);
   const upgrade = useUpgrade();
 
@@ -46,15 +49,14 @@ export function KingdomPanel({ kingdom, loadedAt }: { kingdom: Kingdom; loadedAt
               <strong>{BUILDING_NAMES[building.name]}</strong>
               <span>Cấp {building.level}</span>
             </div>
-            <button
-              type="button"
-              disabled={upgrade.isPending || building.level_capped || gold < building.upgrade_cost}
-              onClick={() => upgrade.mutate(building)}
-            >
-              {building.level_capped
-                ? "Cần nâng Tòa Thị Chính"
-                : `Nâng cấp: ${building.upgrade_cost} vàng`}
-            </button>
+            <UpgradeButton
+              building={building}
+              gold={gold}
+              hasOpenChallenge={kingdom.has_open_challenge}
+              isPending={upgrade.isPending}
+              onUpgrade={() => upgrade.mutate(building)}
+              onChallenge={onChallenge}
+            />
           </li>
         ))}
       </ul>

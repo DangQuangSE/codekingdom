@@ -9,6 +9,8 @@ export type Building = Schemas["BuildingOut"];
 export type SkillMap = Schemas["SkillMapOut"];
 export type Skill = Schemas["SkillOut"];
 export type Question = Schemas["QuestionOut"];
+export type Challenge = Schemas["ChallengeOut"];
+export type ChallengeTurn = Schemas["ChallengeTurnOut"];
 export type AnswerResult = Schemas["AnswerOut"];
 
 export const api = createClient<paths>();

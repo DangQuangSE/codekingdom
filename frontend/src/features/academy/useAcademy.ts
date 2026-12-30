@@ -1,10 +1,20 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { type AnswerResult, api, type Question, unwrap } from "../../api/client";
+import { type AnswerResult, api, type ChallengeTurn, type Question, unwrap } from "../../api/client";
 import { queryKeys } from "../../api/queryKeys";
 
 export function useNextQuestion() {
   return useMutation({
     mutationFn: () => unwrap<Question>(api.POST("/api/questions/next")),
+  });
+}
+
+/** Mở thử thách mới, hoặc lấy câu tiếp theo của thử thách đang dở. */
+export function useChallengeTurn() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (townHallLevel: number) =>
+      unwrap<ChallengeTurn>(api.POST("/api/challenges", { body: { from_level: townHallLevel } })),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.kingdom }),
   });
 }
 
