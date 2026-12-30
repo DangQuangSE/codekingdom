@@ -77,7 +77,7 @@ cd backend && uv run python -m generator.variants.command
 Xem kỹ năng nào sắp hết câu vừa sức, để biết nên soạn thêm ở đâu:
 
 ```bash
-cd backend && uv run python -m codekingdom.services.content.supply
+cd backend && uv run python -m codekingdom.services.content.supply_command
 ```
 
 Xem các câu bị người chơi báo lỗi:

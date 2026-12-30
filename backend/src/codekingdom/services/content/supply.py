@@ -1,4 +1,3 @@
-import sys
 from collections import Counter, defaultdict
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass
@@ -11,7 +10,6 @@ from sqlalchemy.orm import Session
 from codekingdom.core.quiz.enums import Difficulty
 from codekingdom.core.skills.enums import Skill
 from codekingdom.db.models import Attempt, Question, UserSkill
-from codekingdom.db.session import get_engine
 from codekingdom.oracle.constants import REPEAT_GAP
 from codekingdom.oracle.elo import guess_chance
 from codekingdom.oracle.supply import count_suitable
@@ -20,9 +18,6 @@ from codekingdom.services.content.constants import (
     LOW_SUPPLY,
     MAX_REPORTED_PLAYERS,
     MAX_REPORTED_QUESTIONS,
-    SUPPLY_HEADER,
-    SUPPLY_NOTE,
-    SUPPLY_ROW,
 )
 
 
@@ -105,28 +100,3 @@ def _count_suitable(rating: float, questions: Sequence[Question]) -> int:
 def _per_difficulty(questions: Sequence[Question]) -> dict[Difficulty, int]:
     counts = Counter(question.difficulty for question in questions)
     return {difficulty: counts[difficulty] for difficulty in Difficulty}
-
-
-def main() -> int:
-    with Session(get_engine()) as db:
-        supplies = measure_supply(db, db.execute(select(func.now())).scalar_one())
-    sys.stdout.write(SUPPLY_HEADER)
-    for supply in supplies:
-        sys.stdout.write(
-            SUPPLY_ROW.format(
-                skill=supply.skill,
-                easy=supply.questions[Difficulty.EASY],
-                medium=supply.questions[Difficulty.MEDIUM],
-                hard=supply.questions[Difficulty.HARD],
-                players=supply.players,
-                running_out=supply.running_out,
-            )
-        )
-    sys.stdout.write(
-        SUPPLY_NOTE.format(low=LOW_SUPPLY, days=REPEAT_GAP.days, players=MAX_REPORTED_PLAYERS)
-    )
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

@@ -7,6 +7,7 @@ from codekingdom.api.app import app
 from codekingdom.core.quiz.enums import Difficulty
 from codekingdom.core.skills.enums import Skill
 from codekingdom.services.content import supply as supply_module
+from codekingdom.services.content import supply_command
 from codekingdom.services.content.constants import LOW_SUPPLY
 from codekingdom.services.content.supply import measure_supply
 
@@ -63,3 +64,11 @@ def test_only_the_latest_players_are_measured(db, player, add_questions, clock, 
     monkeypatch.setattr(supply_module, "MAX_REPORTED_PLAYERS", 1)
     latest = python_types(db, clock.now)
     assert (latest.players, latest.running_out) == (1, 1)
+
+
+def test_the_command_prints_every_skill(db, add_questions, capsys):
+    add_questions(2, difficulty="HARD")
+    assert supply_command.main() == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[1].split() == ["python_types", "0", "0", "2", "0", "0"]
+    assert {line.split()[0] for line in lines[1:9]} == set(Skill)
