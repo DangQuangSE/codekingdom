@@ -11,6 +11,9 @@ export type Skill = Schemas["SkillOut"];
 export type Question = Schemas["QuestionOut"];
 export type Challenge = Schemas["ChallengeOut"];
 export type ChallengeTurn = Schemas["ChallengeTurnOut"];
+export type Notebook = Schemas["NotebookOut"];
+export type Review = Schemas["ReviewOut"];
+export type ReviewResult = Schemas["ReviewResultOut"];
 export type AnswerResult = Schemas["AnswerOut"];
 
 export const api = createClient<paths>();

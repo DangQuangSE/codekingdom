@@ -2,6 +2,7 @@ import { http, HttpResponse } from "msw";
 import type { AnswerResult, Challenge, Question } from "../api/client";
 import { findBuilding, kingdom, payAndLevelUp, upgradeRefusal } from "./kingdom";
 import { refuse } from "./refuse";
+import { openReview } from "./reviews";
 
 type MockQuestion = { question: Question; answer: string; explanation: string };
 
@@ -9,6 +10,7 @@ const questions: MockQuestion[] = [
   {
     question: {
       attempt_id: "00000000-0000-4000-8000-000000000001",
+      context: "learn",
       skill: "python_types",
       kind: "output",
       difficulty: "EASY",
@@ -22,6 +24,7 @@ const questions: MockQuestion[] = [
   {
     question: {
       attempt_id: "00000000-0000-4000-8000-000000000002",
+      context: "learn",
       skill: "python_functions",
       kind: "output",
       difficulty: "MEDIUM",
@@ -45,7 +48,7 @@ function ask(isChallenge: boolean): Question {
   if (!source) throw new Error("API giả chưa có câu hỏi nào");
   const attemptId = crypto.randomUUID();
   attempts.set(attemptId, { source, isChallenge });
-  return { ...source.question, attempt_id: attemptId };
+  return { ...source.question, attempt_id: attemptId, context: isChallenge ? "challenge" : "learn" };
 }
 
 /** Trả về bản mới thay vì sửa tại chỗ, để kết quả đã gửi cho giao diện không bị đổi theo. */
@@ -81,6 +84,7 @@ function answerAttempt(attemptId: string, answer: string): AnswerResult | null {
     ...(isChallenge ? NO_REWARD : rewardLearning(isCorrect)),
     combo: kingdom.combo,
     challenge: isChallenge ? challenge : null,
+    review: isCorrect ? null : openReview(source.question),
   };
 }
 

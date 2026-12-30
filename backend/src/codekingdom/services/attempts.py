@@ -12,9 +12,9 @@ from sqlalchemy.orm import Session
 from codekingdom.core.questions import AttemptContext, QuestionKind
 from codekingdom.core.rewards import Difficulty
 from codekingdom.core.skills import Skill
-from codekingdom.db.models import Attempt, Question
+from codekingdom.db.models import Attempt, Question, Review
 from codekingdom.oracle.elo import MODEL_VERSION, guess_chance
-from codekingdom.oracle.selection import Candidate, choose_question
+from codekingdom.oracle.selection import Candidate, Choice, choose_question, choose_review
 from codekingdom.services.errors import GameError
 from codekingdom.services.ratings import load_skills
 from codekingdom.services.skills import unlocked_skills
@@ -25,6 +25,7 @@ MAX_CANDIDATES = 2000
 @dataclass(frozen=True)
 class QuestionView:
     attempt_id: UUID
+    context: AttemptContext
     skill: Skill
     kind: QuestionKind
     difficulty: Difficulty
@@ -78,9 +79,28 @@ def load_candidates(db: Session, user_id: UUID, excluded: Collection[UUID] = ())
 def ask(
     db: Session, attempt: Attempt, candidates: list[Candidate], rng: random.Random
 ) -> QuestionView:
-    """Chọn câu cho `attempt` rồi ghi lại. `attempt` đã có người chơi, giờ hỏi và lý do hỏi."""
+    """Chọn câu vừa sức cho `attempt`, vốn đã có người chơi, giờ hỏi và lý do hỏi."""
     skills = load_skills(db, attempt.user_id)
-    choice = choose_question(candidates, skills, attempt.asked_at, rng)
+    return _save(db, attempt, choose_question(candidates, skills, attempt.asked_at, rng))
+
+
+def ask_review(db: Session, attempt: Attempt, review: Review) -> QuestionView:
+    """Hỏi một câu tương tự câu đã sai."""
+    question = db.get_one(Question, review.question_id)
+    skill = load_skills(db, attempt.user_id)[Skill(question.skill)]
+    original = Candidate(
+        question.id,
+        Skill(question.skill),
+        question.difficulty_rating,
+        guess_chance(question.options is not None),
+        question.template_key,
+    )
+    candidates = load_candidates(db, attempt.user_id)
+    attempt.review_id = review.id
+    return _save(db, attempt, choose_review(candidates, original, skill, attempt.asked_at))
+
+
+def _save(db: Session, attempt: Attempt, choice: Choice) -> QuestionView:
     question = db.get_one(Question, choice.question_id)
     attempt.question_id = question.id
     attempt.is_random = choice.is_random
@@ -98,6 +118,7 @@ def new_attempt(user_id: UUID, context: AttemptContext, now: datetime) -> Attemp
 def _to_view(attempt: Attempt, question: Question) -> QuestionView:
     return QuestionView(
         attempt_id=attempt.id,
+        context=AttemptContext(attempt.context),
         skill=Skill(question.skill),
         kind=QuestionKind(question.kind),
         difficulty=Difficulty(question.difficulty),

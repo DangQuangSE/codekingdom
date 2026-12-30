@@ -11,11 +11,18 @@ from sqlalchemy.orm import Session
 from codekingdom.core.buildings import gold_capacity
 from codekingdom.core.gold import deposit
 from codekingdom.core.questions import AttemptContext, is_answer_correct
-from codekingdom.core.rewards import KNOWLEDGE_POINTS, Difficulty, gold_reward
+from codekingdom.core.rewards import (
+    KNOWLEDGE_POINTS,
+    PATCH_GOLD,
+    PATCH_KNOWLEDGE,
+    Difficulty,
+    gold_reward,
+)
 from codekingdom.db.models import Attempt, Kingdom, Question
 from codekingdom.services.attempts import (
     QuestionView,
     ask,
+    ask_review,
     find_pending,
     load_candidates,
     new_attempt,
@@ -24,6 +31,12 @@ from codekingdom.services.challenges import ChallengeView, record_answer
 from codekingdom.services.errors import GameError
 from codekingdom.services.kingdoms import lock_kingdom, save_gold, settled_gold
 from codekingdom.services.ratings import learn_from_answer
+from codekingdom.services.reviews import (
+    ReviewResult,
+    ReviewStatus,
+    find_due_review,
+    record_review,
+)
 
 ACADEMY_CONTEXTS = (AttemptContext.LEARN, AttemptContext.REVIEW)
 
@@ -45,6 +58,7 @@ class AnswerView:
     knowledge_earned: int
     combo: int
     challenge: ChallengeView | None
+    review: ReviewResult | None
 
 
 def next_question(db: Session, user_id: UUID, now: datetime, rng: random.Random) -> QuestionView:
@@ -53,8 +67,12 @@ def next_question(db: Session, user_id: UUID, now: datetime, rng: random.Random)
     lock_kingdom(db, user_id)
     view = find_pending(db, Attempt.user_id == user_id, Attempt.context.in_(ACADEMY_CONTEXTS))
     if view is None:
-        attempt = new_attempt(user_id, AttemptContext.LEARN, now)
-        view = ask(db, attempt, load_candidates(db, user_id), rng)
+        view = _ask_due_review(db, user_id, now) or ask(
+            db,
+            new_attempt(user_id, AttemptContext.LEARN, now),
+            load_candidates(db, user_id),
+            rng,
+        )
     db.commit()
     return view
 
@@ -74,7 +92,13 @@ def answer_question(
 
     # Trong thử thách, phần thưởng là việc nâng cấp, nên không cộng vàng hay đổi combo.
     challenge = record_answer(db, attempt, kingdom, now)
-    reward = Reward() if challenge else _settle_reward(kingdom, question, is_correct, now)
+    review = record_review(db, attempt, is_correct, now)
+    is_patched = review is not None and review.status is ReviewStatus.PATCHED
+    reward = Reward()
+    if challenge is None and is_correct:
+        reward = _settle_reward(kingdom, Difficulty(question.difficulty), is_patched, now)
+    elif challenge is None:
+        kingdom.combo = 0
     view = AnswerView(
         is_correct=is_correct,
         correct_answer=question.correct_answer,
@@ -84,9 +108,17 @@ def answer_question(
         knowledge_earned=reward.knowledge_earned,
         combo=kingdom.combo,
         challenge=challenge,
+        review=review,
     )
     db.commit()
     return view
+
+
+def _ask_due_review(db: Session, user_id: UUID, now: datetime) -> QuestionView | None:
+    review = find_due_review(db, user_id, now)
+    if review is None:
+        return None
+    return ask_review(db, new_attempt(user_id, AttemptContext.REVIEW, now), review)
 
 
 def _lock_attempt(db: Session, user_id: UUID, attempt_id: UUID) -> Attempt:
@@ -102,18 +134,16 @@ def _lock_attempt(db: Session, user_id: UUID, attempt_id: UUID) -> Attempt:
     return attempt
 
 
-def _settle_reward(kingdom: Kingdom, question: Question, is_correct: bool, now: datetime) -> Reward:
-    if not is_correct:
-        kingdom.combo = 0
-        return Reward()
-
-    difficulty = Difficulty(question.difficulty)
+def _settle_reward(
+    kingdom: Kingdom, difficulty: Difficulty, is_patched: bool, now: datetime
+) -> Reward:
     kingdom.combo += 1
-    kingdom.knowledge_points += KNOWLEDGE_POINTS[difficulty]
+    knowledge = KNOWLEDGE_POINTS[difficulty] + (PATCH_KNOWLEDGE if is_patched else 0)
+    kingdom.knowledge_points += knowledge
 
-    gold = gold_reward(difficulty, kingdom.combo)
+    gold = gold_reward(difficulty, kingdom.combo) + (PATCH_GOLD if is_patched else 0)
     before = settled_gold(kingdom, now)
     after = deposit(before, gold, gold_capacity(kingdom.treasury_level))
     save_gold(kingdom, after)
     earned = after.gold - before.gold
-    return Reward(earned, gold - earned, KNOWLEDGE_POINTS[difficulty])
+    return Reward(earned, gold - earned, knowledge)

@@ -2,6 +2,7 @@
 import { setupWorker } from "msw/browser";
 import { kingdom, kingdomHandlers } from "./kingdom";
 import { quizHandlers } from "./quiz";
+import { reviewHandlers } from "./reviews";
 import { sessionHandlers } from "./session";
 import { skillHandlers } from "./skills";
 
@@ -9,6 +10,7 @@ const worker = setupWorker(
   ...sessionHandlers,
   ...kingdomHandlers,
   ...quizHandlers,
+  ...reviewHandlers,
   ...skillHandlers(kingdom),
 );
 

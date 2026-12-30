@@ -237,6 +237,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Reviews
+         * @description Sổ Sửa Bug: các câu chưa vá, câu đến hạn đứng trước.
+         */
+        get: operations["get_reviews_api_reviews_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -284,7 +304,15 @@ export interface components {
             combo: number;
             /** @description null nếu câu này không thuộc thử thách */
             challenge: components["schemas"]["ChallengeOut"] | null;
+            /** @description null nếu Sổ Sửa Bug không đổi */
+            review: components["schemas"]["ReviewResultOut"] | null;
         };
+        /**
+         * AttemptContext
+         * @description Vì sao người chơi gặp câu này.
+         * @enum {string}
+         */
+        AttemptContext: "learn" | "review" | "challenge" | "boss";
         /**
          * Building
          * @enum {string}
@@ -366,6 +394,17 @@ export interface components {
             /** Buildings */
             buildings: components["schemas"]["BuildingOut"][];
         };
+        /** NotebookOut */
+        NotebookOut: {
+            /** Due Count */
+            due_count: number;
+            /** Open Count */
+            open_count: number;
+            /** Reviews To Patch */
+            reviews_to_patch: number;
+            /** Reviews */
+            reviews: components["schemas"]["ReviewOut"][];
+        };
         /**
          * QuestionKind
          * @enum {string}
@@ -381,6 +420,7 @@ export interface components {
              * Format: uuid
              */
             attempt_id: string;
+            context: components["schemas"]["AttemptContext"];
             skill: components["schemas"]["Skill"];
             kind: components["schemas"]["QuestionKind"];
             difficulty: components["schemas"]["Difficulty"];
@@ -399,6 +439,46 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** ReviewOut */
+        ReviewOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            skill: components["schemas"]["Skill"];
+            difficulty: components["schemas"]["Difficulty"];
+            /** Prompt */
+            prompt: string;
+            /** Code */
+            code: string | null;
+            /**
+             * Passed
+             * @description Số lần ôn đúng liên tiếp
+             */
+            passed: number;
+            /**
+             * Due At
+             * Format: date-time
+             */
+            due_at: string;
+            /** Is Due */
+            is_due: boolean;
+        };
+        /** ReviewResultOut */
+        ReviewResultOut: {
+            status: components["schemas"]["ReviewStatus"];
+            /**
+             * Due At
+             * @description null nếu bug đã vá
+             */
+            due_at: string | null;
+        };
+        /**
+         * ReviewStatus
+         * @enum {string}
+         */
+        ReviewStatus: "opened" | "advanced" | "restarted" | "patched";
         /** SessionOut */
         SessionOut: {
             /**
@@ -1044,6 +1124,44 @@ export interface operations {
             };
             /** @description Conflict */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_reviews_api_reviews_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotebookOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

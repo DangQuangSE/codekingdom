@@ -32,6 +32,7 @@ def test_question_is_shown_without_its_answer(player, add_questions):
     question = ask(player)
     assert question.pop("attempt_id")
     assert question == {
+        "context": "learn",
         "skill": "python_types",
         "kind": "knowledge",
         "difficulty": "HARD",
@@ -89,6 +90,7 @@ def test_right_answer_earns_gold_and_knowledge(player, add_questions):
         "knowledge_earned": 3,
         "combo": 1,
         "challenge": None,
+        "review": None,
     }
     kingdom = player.get("/api/kingdom").json()
     assert (kingdom["gold"], kingdom["knowledge_points"], kingdom["combo"]) == (35, 3, 1)
