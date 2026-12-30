@@ -1,0 +1,89 @@
+# Chủ đề để tìm đoạn tài liệu rồi viết câu hỏi kiến thức. Tài liệu bằng tiếng Anh nên chủ đề cũng vậy.
+
+[[skills]]
+skill = "python_types"
+topics = [
+  "truth value testing, which values are false",
+  "mutable and immutable types, lists and strings",
+  "list methods append extend insert and their return value",
+  "dictionary keys must be hashable",
+  "== compares values and is compares identity",
+  "tuples with one element and tuple unpacking",
+]
+
+[[skills]]
+skill = "python_functions"
+topics = [
+  "default argument values evaluated once",
+  "keyword arguments and positional-only parameters",
+  "*args and **kwargs arbitrary argument lists",
+  "local and global variables scope rules",
+  "lambda expressions",
+  "functions are objects, decorators",
+]
+
+[[skills]]
+skill = "python_classes"
+topics = [
+  "class variables and instance variables",
+  "the self argument and method objects",
+  "inheritance and method resolution order",
+  "__init__ and __new__ object creation",
+  "private name mangling with two underscores",
+  "__eq__ and __hash__ relationship",
+]
+
+[[skills]]
+skill = "python_iterators"
+topics = [
+  "iterator protocol __iter__ and __next__ StopIteration",
+  "generator functions and yield",
+  "generator expressions compared with list comprehensions",
+  "difference between an iterable and an iterator",
+  "zip and enumerate behaviour",
+  "map and filter return lazy iterators",
+]
+
+[[skills]]
+skill = "sql_join"
+topics = [
+  "inner join and left outer join",
+  "rows without a match in an outer join are filled with null",
+  "ON clause compared with WHERE in an outer join",
+  "cross join cartesian product",
+  "USING and NATURAL join",
+  "table alias and self join",
+]
+
+[[skills]]
+skill = "sql_group_by"
+topics = [
+  "difference between WHERE and HAVING",
+  "columns in the select list that are not in GROUP BY",
+  "count(*) compared with count(expression)",
+  "aggregate functions over no rows return null",
+  "FILTER clause of an aggregate",
+  "DISTINCT inside an aggregate",
+]
+
+[[skills]]
+skill = "sql_null"
+topics = [
+  "comparison with null gives null, IS NULL",
+  "IS DISTINCT FROM",
+  "COALESCE and NULLIF",
+  "NOT IN with null values in the list",
+  "sort order of null values NULLS FIRST",
+  "aggregates ignore null values",
+]
+
+[[skills]]
+skill = "sql_window"
+topics = [
+  "window function compared with an aggregate with GROUP BY",
+  "PARTITION BY and ORDER BY in OVER",
+  "window frame default range",
+  "rank dense_rank row_number",
+  "lag and lead",
+  "window functions are not allowed in WHERE",
+]
