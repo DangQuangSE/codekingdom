@@ -29,6 +29,7 @@ from codekingdom.services.quiz.attempts import (
     load_candidates,
     new_attempt,
 )
+from codekingdom.services.quiz.constants import MAX_CANDIDATES
 
 
 @dataclass(frozen=True)
@@ -79,7 +80,12 @@ def next_question(
     if question is None:
         attempt = new_attempt(user_id, AttemptContext.BOSS, now)
         attempt.battle_id = battle_id
-        asked = db.scalars(select(Attempt.question_id).where(Attempt.battle_id == battle_id)).all()
+        asked = db.scalars(
+            select(Attempt.question_id)
+            .where(Attempt.battle_id == battle_id)
+            .order_by(Attempt.asked_at.desc())
+            .limit(MAX_CANDIDATES)
+        ).all()
         question = ask_boss(db, attempt, load_candidates(db, user_id, excluded=asked), rng)
     db.commit()
     return question
