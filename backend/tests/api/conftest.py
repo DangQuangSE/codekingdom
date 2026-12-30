@@ -1,6 +1,8 @@
+import itertools
 import os
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from uuid import UUID
 
 import pytest
 from alembic import command
@@ -74,6 +76,8 @@ def player(client):
 def add_questions(db):
     """Thêm câu trắc nghiệm có đáp án đúng là `RIGHT`."""
 
+    ids = itertools.count(1)
+
     def add(count=1, **fields):
         defaults = {
             "skill": "python_types",
@@ -85,7 +89,8 @@ def add_questions(db):
             "correct_answer": RIGHT,
             "explanation": "Giải thích",
         }
-        questions = [Question(**defaults | fields) for _ in range(count)]
+        # ID tăng dần để cùng một hạt giống ngẫu nhiên luôn chọn cùng một câu.
+        questions = [Question(id=UUID(int=next(ids)), **defaults | fields) for _ in range(count)]
         db.add_all(questions)
         db.commit()
         return questions

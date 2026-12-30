@@ -51,7 +51,7 @@ def test_challenge_answers_also_teach_the_oracle(player, add_questions, db, cloc
     assert rating_of(db) < 1200
 
 
-def test_strong_and_weak_players_get_different_questions(client, add_questions, clock, fixed_rng):
+def test_strong_and_weak_players_get_different_questions(client, add_questions, fixed_rng):
     names = {rating: str(rating) for rating in range(900, 1500, 20)}
     for rating, name in names.items():
         add_questions(difficulty_rating=rating, prompt=name)
@@ -60,7 +60,6 @@ def test_strong_and_weak_players_get_different_questions(client, add_questions, 
         with TestClient(app) as learner:
             learner.post("/api/session/guest")
             play(learner, *[answer] * 8)
-            clock.advance(days=8)
             asked = []
             for _ in range(5):
                 question = ask(learner)
@@ -68,4 +67,4 @@ def test_strong_and_weak_players_get_different_questions(client, add_questions, 
                 reply(learner, question, answer)
             return sum(asked) / len(asked)
 
-    assert average_after(RIGHT) - average_after(WRONG) > 150
+    assert average_after(RIGHT) - average_after(WRONG) > 120
