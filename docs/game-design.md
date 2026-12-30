@@ -45,7 +45,7 @@ Người chơi hóa thân thành một **Thành Chủ (Lord of Code)**, một tr
 
 ### 3.1. Quản Lý Thành Trì (Base Management)
 
-* **Tòa Thị Chính (Main Core / CPU):** Cấp của Tòa Thị Chính giới hạn cấp tối đa của các công trình khác. Muốn nâng cấp phải trả vàng và trả lời đúng ít nhất **4 trên 5** câu hỏi tổng hợp.
+* **Tòa Thị Chính (Main Core / CPU):** Cấp của Tòa Thị Chính giới hạn cấp tối đa của các công trình khác. Muốn nâng cấp phải trả vàng và trả lời đúng ít nhất **4 trên 5** câu hỏi tổng hợp. Vàng chỉ bị trừ khi vượt qua; trượt thì thử lại ngay với câu khác. Trong lúc thử thách còn dở, người chơi chưa nâng được công trình khác.
 * **Học Viện Hoàng Gia (The Academy):** Nơi trả lời câu hỏi, nguồn thu vàng và Điểm Tri Thức chính. Cấp càng cao, vàng sinh ra theo giây càng nhiều.
 * **Kho Báu (Memory / RAM):** Giới hạn lượng vàng tối đa. Khi đầy, phần dư bị mất (Memory Leak), nên người chơi có lý do quay lại và nâng cấp.
 
@@ -72,6 +72,8 @@ Bản đầu chỉ dùng hai loại tài nguyên: **Vàng** để nâng cấp v�
 | MEDIUM | 20 | x2 | x3 |
 | HARD | 35 | x2 | x3 |
 
+* **Điểm Tri Thức:** EASY 1, MEDIUM 2, HARD 3 điểm, không nhân combo. Ban đầu mở sẵn Kiểu dữ liệu và JOIN; mỗi kỹ năng sau tốn 10 điểm.
+* **Bỏ dở câu hỏi:** lần sau vẫn nhận đúng câu đó, để không né được câu khó.
 * **Trả lời sai:** không mất tài nguyên và không phải chờ. Combo về 0, game hiện lời giải thích, rồi đưa câu đó vào **Sổ Sửa Bug**.
 * **Sổ Sửa Bug:** một câu cùng kỹ năng và gần độ khó sẽ xuất hiện lại sau 1 ngày, 3 ngày, rồi 7 ngày. Trả lời đúng cả ba lần thì bug được "vá" và nhận thưởng.
 
@@ -268,7 +270,8 @@ codekingdom/
 | `kingdoms` | Vàng, Điểm Tri Thức, cấp công trình, combo, thời điểm cập nhật cuối |
 | `questions` | Nội dung, dạng câu, lựa chọn, đáp án, giải thích, kỹ năng, điểm độ khó, mẫu câu gốc, còn dùng hay đã gỡ, nguồn |
 | `attempts` | Ai trả lời câu nào, đúng/sai, mất bao lâu, và các cột phục vụ đánh giá bên dưới |
-| `skills` | Trình độ của từng người theo từng kỹ năng |
+| `challenges` | Mỗi lần thử nâng Tòa Thị Chính và kết quả |
+| `skills` | Kỹ năng đã mở, trình độ của từng người theo từng kỹ năng |
 | `reviews` | Sổ Sửa Bug: câu cần ôn và ngày đến hạn |
 | `battles` | Trận Boss: thời điểm bắt đầu, máu và kết quả |
 
@@ -296,9 +299,11 @@ Mọi đường dẫn có tiền tố `/api`, nhận và trả JSON.
 | POST | `/session/logout` | Đăng xuất |
 | GET | `/kingdom` | Xem thành trì, tính vàng đã sinh ra |
 | POST | `/buildings/{name}/upgrade` | Nâng cấp công trình |
+| POST | `/challenges` | Mở thử thách nâng Tòa Thị Chính, hoặc lấy câu tiếp theo |
 | POST | `/questions/next` | The Oracle chọn câu tiếp theo |
 | POST | `/attempts/{id}/answer` | Trả lời, nhận thưởng |
 | GET | `/skills` | Bản đồ kỹ năng của người chơi |
+| POST | `/skills/{name}/unlock` | Mở kỹ năng bằng Điểm Tri Thức |
 | POST | `/battles` | Bắt đầu trận Boss |
 | GET | `/battles/{id}` | Trạng thái trận Boss, tính lại số đòn đã ra |
 
