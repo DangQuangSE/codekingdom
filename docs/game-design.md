@@ -214,10 +214,12 @@ Chạy ngoại tuyến theo lô trên máy cá nhân hoặc Google Colab. Server
 | Elo | AUC / log loss | *điền sau* |
 | Logistic regression | AUC / log loss | *điền sau* |
 | Deep Knowledge Tracing | AUC / log loss | *điền sau* |
-| Câu đoán output | % LLM tự đoán đúng output, so với kết quả chạy thật | *điền sau* |
+| Câu đoán output | % LLM tự đoán đúng output, so với kết quả chạy thật | 53,8% (Python 69,6%, SQL 36,6%) |
 | Sinh câu hỏi từ tài liệu | % dùng được, duyệt tay 100 câu | *điền sau* |
 
 Bốn dòng đầu đo trên cùng một tập test của dữ liệu công khai.
+
+Dòng câu đoán output đo `qwen3.5:9b` trên 207 biến thể của 40 mẫu câu, mỗi câu đoán 10 lần và chỉ nháp ngắn. Khác nhau ở dấu cách, dấu nháy hay dấu phẩy vẫn tính là đúng. Số này cho thấy vì sao đáp án phải lấy từ kết quả chạy thật.
 
 ---
 
