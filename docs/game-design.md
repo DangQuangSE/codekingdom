@@ -139,7 +139,7 @@ do_kho   = do_kho   - K * (ket_qua - P)
 | Độ khó câu hỏi | EASY 1000, MEDIUM 1200, HARD 1400 |
 | `K` | 32 cho người chơi, 16 cho câu hỏi |
 
-**Dữ liệu:** ASSISTments hoặc EdNet.
+**Dữ liệu:** ASSISTments 2009-2010. Cách tải và chạy nằm ở [evaluation.md](evaluation.md).
 
 * Kiểm tra giấy phép sử dụng trước khi dùng.
 * Kiểm tra và bỏ bản ghi trùng. Một lượt trả lời gắn nhiều kỹ năng có thể bị lặp thành nhiều dòng, làm AUC cao giả.
