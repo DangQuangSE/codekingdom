@@ -74,6 +74,9 @@ class UserSkill(Base):
     )
     skill: Mapped[str] = mapped_column(String(50), primary_key=True)
     unlocked_at: Mapped[datetime]
+    # NULL nghĩa là chưa trả lời câu nào
+    rating: Mapped[float | None]
+    answered_count: Mapped[int] = mapped_column(default=0, server_default="0")
 
 
 class Question(Base):
