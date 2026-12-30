@@ -1,10 +1,12 @@
 /** Các lệnh kiểm tra của từng vùng code. */
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { connect } from "node:net";
 import path from "node:path";
 import { ROOT } from "./shared.mjs";
 
+// VS Code có thể mở repo bằng `d:\` thay vì `D:\`. Vitest coi đó là hai nơi khác nhau và không tìm thấy test.
+const REAL_ROOT = realpathSync.native(ROOT);
 const COMMAND_TIMEOUT_MS = 120_000;
 const MAX_OUTPUT = 2_500;
 const LOCAL_TEST_DATABASE = {
@@ -18,7 +20,7 @@ export async function runChecks(area) {
 }
 
 async function checkBackend() {
-  const cwd = path.join(ROOT, "backend");
+  const cwd = path.join(REAL_ROOT, "backend");
   const bin = path.join(cwd, ".venv", process.platform === "win32" ? "Scripts" : "bin");
   if (!existsSync(bin)) return missing("backend", "uv sync");
 
@@ -42,7 +44,7 @@ async function checkBackend() {
 }
 
 async function checkFrontend() {
-  const cwd = path.join(ROOT, "frontend");
+  const cwd = path.join(REAL_ROOT, "frontend");
   const modules = path.join(cwd, "node_modules");
   if (!existsSync(modules)) return missing("frontend", "pnpm install");
 
