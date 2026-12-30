@@ -64,6 +64,18 @@ class Kingdom(Base):
     treasury_level: Mapped[int] = mapped_column(default=1)
 
 
+class UserSkill(Base):
+    """Kỹ năng người chơi đã mở. Câu hỏi chỉ lấy từ các kỹ năng này."""
+
+    __tablename__ = "skills"
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    skill: Mapped[str] = mapped_column(String(50), primary_key=True)
+    unlocked_at: Mapped[datetime]
+
+
 class Question(Base):
     __tablename__ = "questions"
 
