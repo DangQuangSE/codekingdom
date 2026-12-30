@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, MetaData, String, Text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, MetaData, String, Text, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -95,6 +95,27 @@ class Question(Base):
     is_active: Mapped[bool] = mapped_column(default=True)
 
 
+class Challenge(Base):
+    """Một lần thử nâng Tòa Thị Chính. Mỗi người chỉ có một lần đang dở."""
+
+    __tablename__ = "challenges"
+    __table_args__ = (
+        Index(
+            "uq_challenges_open_per_user",
+            "user_id",
+            unique=True,
+            postgresql_where=text("finished_at IS NULL"),
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    from_level: Mapped[int]
+    started_at: Mapped[datetime]
+    finished_at: Mapped[datetime | None]
+    is_passed: Mapped[bool | None]
+
+
 class Attempt(Base):
     """Một lượt hỏi. Tạo khi đưa câu hỏi, điền kết quả khi người chơi trả lời."""
 
@@ -104,6 +125,9 @@ class Attempt(Base):
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     question_id: Mapped[UUID] = mapped_column(ForeignKey("questions.id"), index=True)
+    challenge_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("challenges.id", ondelete="CASCADE"), index=True
+    )
     asked_at: Mapped[datetime]
     answered_at: Mapped[datetime | None]
     answer: Mapped[str | None] = mapped_column(Text)
