@@ -138,3 +138,18 @@ class Attempt(Base):
     is_random: Mapped[bool]
     predicted_p: Mapped[float | None]
     model_version: Mapped[str | None] = mapped_column(String(40))
+
+
+class QuestionReport(Base):
+    """Người chơi báo câu hỏi có vấn đề. Mỗi người một báo cáo cho mỗi câu, gửi lại thì ghi đè."""
+
+    __tablename__ = "question_reports"
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    question_id: Mapped[UUID] = mapped_column(
+        ForeignKey("questions.id"), primary_key=True, index=True
+    )
+    reason: Mapped[str] = mapped_column(Text)
+    reported_at: Mapped[datetime]
