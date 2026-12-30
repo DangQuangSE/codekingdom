@@ -36,9 +36,11 @@ Rules:
 - {topic_rules}
 - Keep it short: at most 12 lines, output of at most 5 short lines, readable on a phone.
 - No comments, and nothing in the code that gives the answer away.
-- Put 1 to 3 placeholders such as {{{{size}}}} in the code. Every variant sets each one.
-- Give {variants} variants. Their values must change the output, and at least one must show the \
-idea clearly.
+- Put 1 to 3 placeholders such as {{{{size}}}} in the code. Every variant sets each one. A value \
+is pasted into the code as it is, so it can also be a piece of code such as "items.append(3)".
+- Give {variants} variants. They must be different situations, not one with other numbers. \
+In some the idea changes the result, in others a small change means it does not.
+- Every variant gives a different output, which cannot be read directly from the code.
 - Use English names in the code.
 - "explanation" is 1 or 2 plain sentences in Vietnamese with full diacritics. It says why the \
 output is so, holds for every variant, and may use the placeholders.
