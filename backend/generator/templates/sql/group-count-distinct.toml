@@ -4,9 +4,11 @@ difficulty = "MEDIUM"
 prompt = "Câu truy vấn này trả về gì?"
 code = '''
 WITH visits(player) AS (
-  VALUES {{players}}
+  VALUES
+    {{players}}
 )
-SELECT count(*), count(player), count(DISTINCT player)
+SELECT count(*), count(player),
+  count(DISTINCT player)
 FROM visits;
 '''
 explanation = "count(*) đếm mọi dòng. count(player) bỏ qua NULL. count(DISTINCT player) bỏ qua NULL và chỉ đếm mỗi giá trị một lần."
@@ -26,4 +28,4 @@ values = { players = "(NULL::text), (NULL)" }
 distractors = ["2 | 2 | 1", "2 | 1 | 1", "2 | 0 | 1"]
 
 [[variants]]
-values = { players = "('an'), ('An'), ('an'), ('bo'), (NULL)" }
+values = { players = "('an'), ('An'), ('an'),\n    ('bo'), (NULL)" }

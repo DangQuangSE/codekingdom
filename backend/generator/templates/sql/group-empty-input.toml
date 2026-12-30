@@ -17,13 +17,13 @@ source = "https://www.postgresql.org/docs/current/functions-aggregate.html"
 values = { columns = "count(*), sum(total)" }
 
 [[variants]]
-values = { columns = "count(total), coalesce(sum(total), 0)" }
+values = { columns = "count(total),\n  coalesce(sum(total), 0)" }
 
 [[variants]]
 values = { columns = "max(total)" }
 
 [[variants]]
-values = { columns = "sum(total) + 1, count(*) + 1" }
+values = { columns = "sum(total) + 1,\n  count(*) + 1" }
 
 [[variants]]
 values = { columns = "coalesce(max(total), -1)" }

@@ -4,9 +4,12 @@ difficulty = "HARD"
 prompt = "Câu truy vấn này trả về gì?"
 code = '''
 WITH scores(player, points) AS (
-  VALUES {{scores}}
+  VALUES
+    {{scores}}
 )
-SELECT player, {{function}}() OVER (ORDER BY points DESC)
+SELECT player,
+  {{function}}()
+  OVER (ORDER BY points DESC)
 FROM scores
 ORDER BY player;
 '''
@@ -14,21 +17,21 @@ explanation = "Hai người bằng điểm có cùng hạng. Sau đó rank bỏ 
 source = "https://www.postgresql.org/docs/current/functions-window.html"
 
 [[variants]]
-values = { scores = "('An', 9), ('Bo', 9), ('Chi', 7)", function = "rank" }
+values = { scores = "('An', 9),\n    ('Bo', 9),\n    ('Chi', 7)", function = "rank" }
 distractors = ["An | 1\nBo | 1\nChi | 2", "An | 1\nBo | 2\nChi | 3", "Bo | 1\nAn | 1\nChi | 2"]
 
 [[variants]]
-values = { scores = "('An', 9), ('Bo', 9), ('Chi', 7)", function = "dense_rank" }
+values = { scores = "('An', 9),\n    ('Bo', 9),\n    ('Chi', 7)", function = "dense_rank" }
 distractors = ["An | 1\nBo | 2\nChi | 3", "An | 2\nBo | 1\nChi | 3", "An | 1\nBo | 1\nChi | 3"]
 
 [[variants]]
-values = { scores = "('An', 5), ('Bo', 8), ('Chi', 8), ('Dan', 3)", function = "rank" }
+values = { scores = "('An', 5),\n    ('Bo', 8),\n    ('Chi', 8),\n    ('Dan', 3)", function = "rank" }
 distractors = ["An | 4\nBo | 2\nChi | 1\nDan | 3", "An | 4\nBo | 1\nChi | 2\nDan | 3", "Dan | 3\nAn | 2\nBo | 1\nChi | 1"]
 
 [[variants]]
-values = { scores = "('An', 5), ('Bo', 8), ('Chi', 8), ('Dan', 3)", function = "dense_rank" }
+values = { scores = "('An', 5),\n    ('Bo', 8),\n    ('Chi', 8),\n    ('Dan', 3)", function = "dense_rank" }
 distractors = ["An | 4\nBo | 1\nChi | 1\nDan | 2", "An | 3\nBo | 1\nChi | 1\nDan | 4", "An | 5\nBo | 1\nChi | 1\nDan | 3"]
 
 [[variants]]
-values = { scores = "('An', 4), ('Bo', 4), ('Chi', 4), ('Dan', 1)", function = "rank" }
+values = { scores = "('An', 4),\n    ('Bo', 4),\n    ('Chi', 4),\n    ('Dan', 1)", function = "rank" }
 distractors = ["An | 1\nBo | 1\nChi | 1\nDan | 2", "An | 3\nBo | 2\nChi | 1\nDan | 4", "An | 1\nBo | 1\nChi | 3"]

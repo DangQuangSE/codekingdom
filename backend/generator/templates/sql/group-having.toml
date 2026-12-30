@@ -4,7 +4,12 @@ difficulty = "MEDIUM"
 prompt = "Câu truy vấn này trả về gì?"
 code = '''
 WITH orders(city, total) AS (
-  VALUES ('Huế', 10), ('Huế', 30), ('Sa Pa', 25), ('Vinh', 5), ('Vinh', 6)
+  VALUES
+    ('Huế', 10),
+    ('Huế', 30),
+    ('Sa Pa', 25),
+    ('Vinh', 5),
+    ('Vinh', 6)
 )
 SELECT city, sum(total)
 FROM orders

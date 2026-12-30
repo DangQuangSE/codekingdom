@@ -6,11 +6,16 @@ code = '''
 WITH heroes(id, name) AS (
   VALUES (1, 'An'), (2, 'Bo')
 ), pets(owner, kind) AS (
-  VALUES (1, 'cat'), (1, 'dog'), (2, 'cat')
+  VALUES
+    (1, 'cat'),
+    (1, 'dog'),
+    (2, 'cat')
 )
 SELECT name, kind
 FROM heroes
-LEFT JOIN pets ON owner = id AND {{condition}}
+LEFT JOIN pets
+  ON owner = id
+  AND {{condition}}
 ORDER BY name, kind;
 '''
 explanation = "Điều kiện trong ON chỉ quyết định dòng nào của pets được ghép. LEFT JOIN vẫn giữ mọi dòng của heroes, dòng không ghép được thì kind là NULL."

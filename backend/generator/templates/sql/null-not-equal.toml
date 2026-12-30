@@ -4,7 +4,10 @@ difficulty = "HARD"
 prompt = "Câu truy vấn này trả về gì?"
 code = '''
 WITH heroes(name, guild) AS (
-  VALUES ('An', 'red'), ('Bo', NULL), ('Chi', 'blue')
+  VALUES
+    ('An', 'red'),
+    ('Bo', NULL),
+    ('Chi', 'blue')
 )
 SELECT name
 FROM heroes
@@ -28,5 +31,5 @@ values = { condition = "NOT (guild = 'blue')" }
 values = { condition = "guild IS NULL" }
 
 [[variants]]
-values = { condition = "guild = 'red' OR guild <> 'red'" }
+values = { condition = "guild = 'red'\n  OR guild <> 'red'" }
 distractors = ["An\nBo\nChi", "Chi", "Bo\nChi"]

@@ -4,9 +4,14 @@ difficulty = "HARD"
 prompt = "Câu truy vấn này trả về gì?"
 code = '''
 WITH sales(id, day, amount) AS (
-  VALUES (1, 1, 10), (2, 2, 20), (3, 2, 30), (4, 3, 40)
+  VALUES
+    (1, 1, 10),
+    (2, 2, 20),
+    (3, 2, 30),
+    (4, 3, 40)
 )
-SELECT sum(amount) OVER ({{window}})
+SELECT sum(amount)
+  OVER ({{window}})
 FROM sales
 ORDER BY id;
 '''

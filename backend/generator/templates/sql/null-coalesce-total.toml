@@ -4,9 +4,11 @@ difficulty = "MEDIUM"
 prompt = "Câu truy vấn này trả về gì?"
 code = '''
 WITH results(score) AS (
-  VALUES {{scores}}
+  VALUES
+    {{scores}}
 )
-SELECT count(score), sum(coalesce(score, {{fallback}}))
+SELECT count(score),
+  sum(coalesce(score, {{fallback}}))
 FROM results;
 '''
 explanation = "count(score) bỏ qua NULL. coalesce thay mỗi NULL bằng {{fallback}} trước khi cộng, nên sum tính cả các dòng đó."

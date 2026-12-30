@@ -4,9 +4,15 @@ difficulty = "HARD"
 prompt = "Câu truy vấn này trả về gì?"
 code = '''
 WITH heroes(name, guild) AS (
-  VALUES ('An', 'red'), ('Bo', NULL), ('Chi', 'red'), ('Dũng', NULL), ('Em', NULL)
+  VALUES
+    ('An', 'red'),
+    ('Bo', NULL),
+    ('Chi', 'red'),
+    ('Dũng', NULL),
+    ('Em', NULL)
 )
-SELECT guild, {{expression}}
+SELECT guild,
+  {{expression}}
 FROM heroes
 GROUP BY guild
 ORDER BY guild;

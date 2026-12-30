@@ -4,9 +4,11 @@ difficulty = "HARD"
 prompt = "Câu truy vấn này trả về gì?"
 code = '''
 WITH results(score) AS (
-  VALUES {{scores}}
+  VALUES
+    {{scores}}
 )
-SELECT round(avg(score)), sum(score) / count(*)
+SELECT round(avg(score)),
+  sum(score) / count(*)
 FROM results;
 '''
 explanation = "avg chỉ chia cho số dòng có điểm, còn count(*) đếm cả dòng NULL. Hai cách tính chỉ giống nhau khi không có NULL."

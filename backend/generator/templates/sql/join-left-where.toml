@@ -4,7 +4,10 @@ difficulty = "HARD"
 prompt = "Câu truy vấn này trả về gì?"
 code = '''
 WITH heroes(id, name) AS (
-  VALUES (1, 'An'), (2, 'Bo'), (3, 'Chi')
+  VALUES
+    (1, 'An'),
+    (2, 'Bo'),
+    (3, 'Chi')
 ), pets(owner, kind) AS (
   VALUES (1, 'cat'), (2, 'dog')
 )

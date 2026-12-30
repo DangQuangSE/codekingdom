@@ -4,7 +4,10 @@ difficulty = "HARD"
 prompt = "Câu truy vấn này trả về gì?"
 code = '''
 WITH heroes(name, level) AS (
-  VALUES ('An', 3), ('Bo', NULL), ('Chi', 7)
+  VALUES
+    ('An', 3),
+    ('Bo', NULL),
+    ('Chi', 7)
 )
 SELECT name
 FROM heroes
