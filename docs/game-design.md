@@ -174,10 +174,18 @@ LLM chỉ viết đoạn code hoặc câu truy vấn. **Đáp án lấy từ k�
 
 1. LLM mã nguồn mở viết một **mẫu câu có tham số**. Mỗi mẫu tạo ra nhiều biến thể bằng cách đổi giá trị đầu vào.
 2. Chạy từng biến thể trong sandbox để lấy đáp án.
-3. Cho LLM đoán output nhiều lần. Các lần đoán sai trở thành lựa chọn nhiễu.
+3. Cho LLM đoán output mười lần, mỗi lần nháp một hai câu ngắn. Các lần đoán sai trở thành lựa chọn nhiễu.
 4. Nếu không đủ 3 lựa chọn nhiễu khác nhau thì chuyển thành câu tự gõ.
 5. Tỷ lệ LLM đoán sai dùng để gợi ý độ khó ban đầu. Elo sẽ chỉnh lại theo người chơi thật.
 6. Người duyệt xem từng mẫu câu qua pull request trước khi đưa vào game.
+
+**Công cụ:** `qwen3.5:9b` (giấy phép Apache 2.0) chạy bằng Ollama ngay trên máy người soạn, vừa card đồ họa 12 GB.
+
+**Kinh nghiệm khi thử:**
+
+* Cả 18 bản nháp LLM viết đều chạy được, nhưng không bản nào dùng nguyên được. Biến thể thường chỉ đổi con số, và 4 bản không hề chạm tới chỗ dễ nhầm cần kiểm tra. Người soạn giữ ý tưởng rồi viết lại; 14 mẫu SQL cuối viết tay từ đầu.
+* Bắt LLM trả lời ngay thì nó đoán bừa: đúng 5/24 lần, so với 15/24 khi được nháp ngắn. Có nháp thì các lần sai cũng giống lỗi của người học hơn.
+* Người soạn đọc hết lựa chọn nhiễu và bỏ cái vô lý. Câu có đáp án dài hoặc nhiều dòng mà thiếu lựa chọn thì lấy thêm đáp án của biến thể cùng mẫu, vì gõ tay đáp án dài trên điện thoại rất khó.
 
 **Sandbox:**
 
