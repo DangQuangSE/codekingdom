@@ -75,7 +75,7 @@ Bản đầu chỉ dùng hai loại tài nguyên: **Vàng** để nâng cấp v�
 * **Điểm Tri Thức:** EASY 1, MEDIUM 2, HARD 3 điểm, không nhân combo. Ban đầu mở sẵn Kiểu dữ liệu và JOIN; mỗi kỹ năng sau tốn 10 điểm.
 * **Bỏ dở câu hỏi:** lần sau vẫn nhận đúng câu đó, để không né được câu khó.
 * **Trả lời sai:** không mất tài nguyên và không phải chờ. Combo về 0, game hiện lời giải thích, rồi đưa câu đó vào **Sổ Sửa Bug**.
-* **Sổ Sửa Bug:** một câu cùng kỹ năng và gần độ khó sẽ xuất hiện lại sau 1 ngày, 3 ngày, rồi 7 ngày. Trả lời đúng cả ba lần thì bug được "vá" và nhận thưởng.
+* **Sổ Sửa Bug:** một câu cùng kỹ năng và gần độ khó sẽ xuất hiện lại sau 1 ngày, 3 ngày, rồi 7 ngày. Trả lời đúng cả ba lần thì bug được "vá" và nhận thêm phần thưởng bằng một câu HARD, không nhân combo. Sai lần nào thì hẹn lại từ đầu.
 
 Phần thưởng tính theo độ khó và trả lời sai làm mất combo, nên cố tình trả lời sai để nhận câu dễ không có lợi về lâu dài.
 
@@ -306,6 +306,7 @@ Mọi đường dẫn có tiền tố `/api`, nhận và trả JSON.
 | POST | `/attempts/{id}/report` | Báo lỗi câu hỏi |
 | GET | `/skills` | Bản đồ kỹ năng của người chơi |
 | POST | `/skills/{name}/unlock` | Mở kỹ năng bằng Điểm Tri Thức |
+| GET | `/reviews` | Sổ Sửa Bug: câu chưa vá và ngày đến hạn |
 | POST | `/battles` | Bắt đầu trận Boss |
 | GET | `/battles/{id}` | Trạng thái trận Boss, tính lại số đòn đã ra |
 
