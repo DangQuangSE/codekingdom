@@ -289,7 +289,11 @@ Mọi đường dẫn có tiền tố `/api`, nhận và trả JSON.
 
 | Phương thức | Đường dẫn | Việc |
 |---|---|---|
+| GET | `/session` | Tên người chơi, rỗng nếu đang chơi thử |
 | POST | `/session/guest` | Bắt đầu chơi thử |
+| POST | `/session/register` | Tạo tài khoản, giữ nguyên tiến độ chơi thử |
+| POST | `/session/login` | Đăng nhập. Sai 5 lần thì khóa 15 phút |
+| POST | `/session/logout` | Đăng xuất |
 | GET | `/kingdom` | Xem thành trì, tính vàng đã sinh ra |
 | POST | `/buildings/{name}/upgrade` | Nâng cấp công trình |
 | POST | `/questions/next` | The Oracle chọn câu tiếp theo |
