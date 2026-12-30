@@ -235,9 +235,9 @@ codekingdom/
 ├── backend/                 # một project Python
 │   ├── src/codekingdom/     # phần được deploy
 │   │   ├── api/             # route, khuôn dạng JSON
-│   │   ├── services/        # thao tác của người chơi, giữ transaction
-│   │   ├── core/            # luật game thuần Python
-│   │   ├── oracle/          # Elo, chọn câu hỏi (tuần 3)
+│   │   ├── services/        # thao tác của người chơi, giữ transaction; chia theo module
+│   │   ├── core/            # luật game thuần Python; chia theo module
+│   │   ├── oracle/          # Elo, chọn câu hỏi
 │   │   └── db/              # bảng dữ liệu, kết nối
 │   ├── migrations/
 │   ├── content/questions/   # câu đã duyệt, dạng JSONL (tuần 2)

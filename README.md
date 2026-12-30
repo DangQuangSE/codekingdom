@@ -84,14 +84,40 @@ Khi dùng Claude Code, mở nó tại thư mục gốc của repo để hook ch�
 
 ## Cấu trúc
 
-| Thư mục | Nội dung |
-|---|---|
-| `backend/src/codekingdom/core` | Luật game, Python thuần. Hàm nhận `now` thay vì tự lấy giờ |
-| `backend/src/codekingdom/db` | Bảng dữ liệu và kết nối |
-| `backend/src/codekingdom/services` | Mỗi thao tác của người chơi: khóa dòng, áp luật, commit |
-| `backend/src/codekingdom/api` | Route và khuôn dạng JSON, không chứa luật game |
-| `frontend/src/app` | Trang Next.js, ghép các màn hình lại. Build ra file tĩnh, không có server Node |
-| `frontend/src/features` | Mỗi màn hình một thư mục |
-| `frontend/src/mocks` | API giả |
+Backend chia theo lớp, trong mỗi lớp chia theo module: `accounts`, `kingdom`, `quiz`, `skills`.
+
+```text
+backend/src/codekingdom/
+├── api/            # route, schema JSON; không chứa luật game
+│   ├── constants.py
+│   ├── routes/     # accounts, kingdom, quiz, skills, reviews
+│   └── schemas/
+├── services/       # mỗi thao tác của người chơi: khóa dòng, áp luật, commit
+│   ├── accounts/   ├── kingdom/   ├── quiz/   ├── skills/
+│   └── content/    # nạp câu hỏi từ file JSONL
+├── oracle/         # Elo, chọn câu hỏi
+├── db/             # bảng dữ liệu (models/<module>.py), kết nối
+└── core/           # luật game, Python thuần; hàm nhận `now` thay vì tự lấy giờ
+    ├── accounts/   ├── kingdom/   ├── quiz/   └── skills/
+```
 
 `import-linter` chặn việc gọi ngược từ lớp dưới lên lớp trên.
+
+```text
+frontend/src/
+├── app/            # trang Next.js, ghép các màn hình. Build ra file tĩnh, không có server Node
+├── features/       # academy, kingdom, reviews, session, skills: mỗi màn hình một thư mục
+├── api/            # client, type sinh tự động, khóa cache, tên hiển thị
+└── mocks/          # API giả
+```
+
+Mỗi module có file hằng số riêng. Không viết thẳng con số, giới hạn hay câu chữ vào code:
+
+| Nội dung | Đặt ở |
+|---|---|
+| Con số của luật game | `core/<module>/constants.py`, `oracle/constants.py` |
+| Các loại (độ khó, trạng thái...) | `core/<module>/enums.py` |
+| Mã lỗi và câu báo lỗi | `services/<module>/constants.py` |
+| Giới hạn đầu vào, mã HTTP | `api/constants.py` |
+| Độ dài cột | `db/constants.py` |
+| Chữ và giới hạn trên giao diện | `features/<tên>/constants.ts` |
