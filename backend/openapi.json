@@ -315,6 +315,68 @@
         }
       }
     },
+    "/api/challenges": {
+      "post": {
+        "tags": [
+          "kingdom"
+        ],
+        "summary": "Take Challenge Turn",
+        "description": "Mở thử thách nâng Tòa Thị Chính, hoặc lấy câu tiếp theo của thử thách đang dở.",
+        "operationId": "take_challenge_turn_api_challenges_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpgradeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChallengeTurnOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/questions/next": {
       "post": {
         "tags": [
@@ -624,6 +686,17 @@
           "combo": {
             "type": "integer",
             "title": "Combo"
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChallengeOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null nếu câu này không thuộc thử thách"
           }
         },
         "type": "object",
@@ -634,7 +707,8 @@
           "gold_earned",
           "gold_lost",
           "knowledge_earned",
-          "combo"
+          "combo",
+          "challenge"
         ],
         "title": "AnswerOut"
       },
@@ -673,6 +747,63 @@
           "level_capped"
         ],
         "title": "BuildingOut"
+      },
+      "ChallengeOut": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ChallengeStatus"
+          },
+          "answered": {
+            "type": "integer",
+            "title": "Answered"
+          },
+          "correct": {
+            "type": "integer",
+            "title": "Correct"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "pass_mark": {
+            "type": "integer",
+            "title": "Pass Mark"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "answered",
+          "correct",
+          "total",
+          "pass_mark"
+        ],
+        "title": "ChallengeOut"
+      },
+      "ChallengeStatus": {
+        "type": "string",
+        "enum": [
+          "open",
+          "passed",
+          "failed"
+        ],
+        "title": "ChallengeStatus"
+      },
+      "ChallengeTurnOut": {
+        "properties": {
+          "progress": {
+            "$ref": "#/components/schemas/ChallengeOut"
+          },
+          "question": {
+            "$ref": "#/components/schemas/QuestionOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "progress",
+          "question"
+        ],
+        "title": "ChallengeTurnOut"
       },
       "CredentialsIn": {
         "properties": {
@@ -757,6 +888,10 @@
             "type": "integer",
             "title": "Combo"
           },
+          "has_open_challenge": {
+            "type": "boolean",
+            "title": "Has Open Challenge"
+          },
           "buildings": {
             "items": {
               "$ref": "#/components/schemas/BuildingOut"
@@ -772,6 +907,7 @@
           "gold_capacity",
           "knowledge_points",
           "combo",
+          "has_open_challenge",
           "buildings"
         ],
         "title": "KingdomOut"

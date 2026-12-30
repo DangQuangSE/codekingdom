@@ -1,9 +1,9 @@
 from fastapi import APIRouter
 
-from codekingdom.api.deps import CurrentUserId, DbSession, Now
-from codekingdom.api.schemas import ErrorOut, KingdomOut, UpgradeIn
+from codekingdom.api.deps import CurrentUserId, DbSession, Now, Rng
+from codekingdom.api.schemas import ChallengeTurnOut, ErrorOut, KingdomOut, UpgradeIn
 from codekingdom.core.buildings import Building
-from codekingdom.services import kingdoms
+from codekingdom.services import challenges, kingdoms
 
 router = APIRouter(tags=["kingdom"], responses={401: {"model": ErrorOut}})
 
@@ -20,3 +20,11 @@ def upgrade_building(
     name: Building, body: UpgradeIn, db: DbSession, now: Now, user_id: CurrentUserId
 ) -> kingdoms.KingdomView:
     return kingdoms.upgrade_building(db, user_id, name, body.from_level, now)
+
+
+@router.post("/challenges", response_model=ChallengeTurnOut, responses={409: {"model": ErrorOut}})
+def take_challenge_turn(
+    body: UpgradeIn, db: DbSession, now: Now, rng: Rng, user_id: CurrentUserId
+) -> challenges.ChallengeTurn:
+    """Mở thử thách nâng Tòa Thị Chính, hoặc lấy câu tiếp theo của thử thách đang dở."""
+    return challenges.take_turn(db, user_id, body.from_level, now, rng)

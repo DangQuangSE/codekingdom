@@ -6,6 +6,7 @@ from codekingdom.core.buildings import Building
 from codekingdom.core.questions import QuestionKind
 from codekingdom.core.rewards import Difficulty
 from codekingdom.core.skills import Skill, Topic
+from codekingdom.services.challenges import ChallengeStatus
 
 
 class ErrorOut(BaseModel):
@@ -41,6 +42,7 @@ class KingdomOut(BaseModel):
     gold_capacity: int
     knowledge_points: int
     combo: int
+    has_open_challenge: bool
     buildings: list[BuildingOut]
 
 
@@ -77,6 +79,23 @@ class QuestionOut(BaseModel):
     options: list[str] | None = Field(description="null nghĩa là người chơi tự gõ đáp án")
 
 
+class ChallengeOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    status: ChallengeStatus
+    answered: int
+    correct: int
+    total: int
+    pass_mark: int
+
+
+class ChallengeTurnOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    progress: ChallengeOut
+    question: QuestionOut
+
+
 class AnswerIn(BaseModel):
     answer: str = Field(max_length=2000)
 
@@ -91,3 +110,4 @@ class AnswerOut(BaseModel):
     gold_lost: int = Field(description="Phần thưởng bị mất vì Kho Báu đầy")
     knowledge_earned: int
     combo: int
+    challenge: ChallengeOut | None = Field(description="null nếu câu này không thuộc thử thách")

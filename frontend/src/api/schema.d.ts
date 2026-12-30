@@ -126,6 +126,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/challenges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take Challenge Turn
+         * @description Mở thử thách nâng Tòa Thị Chính, hoặc lấy câu tiếp theo của thử thách đang dở.
+         */
+        post: operations["take_challenge_turn_api_challenges_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/questions/next": {
         parameters: {
             query?: never;
@@ -242,6 +262,8 @@ export interface components {
             knowledge_earned: number;
             /** Combo */
             combo: number;
+            /** @description null nếu câu này không thuộc thử thách */
+            challenge: components["schemas"]["ChallengeOut"] | null;
         };
         /**
          * Building
@@ -257,6 +279,28 @@ export interface components {
             upgrade_cost: number;
             /** Level Capped */
             level_capped: boolean;
+        };
+        /** ChallengeOut */
+        ChallengeOut: {
+            status: components["schemas"]["ChallengeStatus"];
+            /** Answered */
+            answered: number;
+            /** Correct */
+            correct: number;
+            /** Total */
+            total: number;
+            /** Pass Mark */
+            pass_mark: number;
+        };
+        /**
+         * ChallengeStatus
+         * @enum {string}
+         */
+        ChallengeStatus: "open" | "passed" | "failed";
+        /** ChallengeTurnOut */
+        ChallengeTurnOut: {
+            progress: components["schemas"]["ChallengeOut"];
+            question: components["schemas"]["QuestionOut"];
         };
         /**
          * CredentialsIn
@@ -297,6 +341,8 @@ export interface components {
             knowledge_points: number;
             /** Combo */
             combo: number;
+            /** Has Open Challenge */
+            has_open_challenge: boolean;
             /** Buildings */
             buildings: components["schemas"]["BuildingOut"][];
         };
@@ -640,6 +686,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["KingdomOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    take_challenge_turn_api_challenges_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpgradeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChallengeTurnOut"];
                 };
             };
             /** @description Unauthorized */
