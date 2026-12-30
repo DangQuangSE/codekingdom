@@ -118,6 +118,27 @@ docker compose exec postgres psql -U codekingdom -c "SELECT q.prompt, q.code, r.
   FROM question_reports r JOIN questions q ON q.id = r.question_id ORDER BY r.reported_at DESC LIMIT 50"
 ```
 
+### Viết câu hỏi kiến thức từ tài liệu
+
+Cần thêm model `qwen3-embedding:0.6b` (giấy phép Apache 2.0, tải về 639 MB): `ollama pull qwen3-embedding:0.6b`.
+
+```bash
+cd backend
+uv run python -m generator.retrieval.command           # xem đoạn tài liệu tìm được cho 20 chủ đề
+uv run python -m generator.knowledge.command           # viết câu hỏi, ghi vào data/knowledge_candidates.toml
+uv run python -m generator.knowledge.publish_command   # đưa câu đã duyệt vào content/questions/
+```
+
+Chủ đề nằm trong `generator/retrieval/topics.toml`. Trang tài liệu được tải một lần về `backend/data/documents/`.
+
+Trước khi chạy lệnh cuối, chép các câu mới vào **cuối** file `backend/generator/reviews/knowledge.toml`. Không chép đè, vì câu
+cũ mất khỏi file này cũng bị gỡ khỏi game. Sau đó duyệt từng câu: ghi
+`decision = "keep"` hoặc `"drop"`, bỏ thì ghi `reason`. Trường `evidence` là câu gốc trong tài liệu chứng minh đáp án.
+Lệnh cuối từ chối chạy khi còn câu chưa duyệt, và in ra tỷ lệ dùng được.
+
+Câu hỏi viết lại nội dung từ tài liệu Python (© Python Software Foundation, giấy phép PSF) và PostgreSQL (© PostgreSQL
+Global Development Group, giấy phép PostgreSQL). Mỗi câu giữ link tới đúng mục nguồn.
+
 ## Quy tắc code
 
 Đọc [rules/backend.md](rules/backend.md) hoặc [rules/frontend.md](rules/frontend.md) trước khi sửa phần tương ứng.
@@ -157,6 +178,10 @@ backend/generator/  # chạy trên máy người soạn câu hỏi, không có t
 ├── llm/            # gọi LLM chạy trên máy
 ├── guessing/       # cho LLM đoán output, lấy lựa chọn nhiễu và độ khó
 ├── drafting/       # ý tưởng và phần nhờ LLM viết mẫu câu
+├── documents/      # tải tài liệu chính thức, cắt thành đoạn
+├── retrieval/      # tìm đoạn tài liệu theo chủ đề
+├── knowledge/      # viết, lọc, duyệt câu hỏi kiến thức
+├── reviews/        # câu hỏi đã duyệt, kèm lý do bỏ
 └── templates/      # mẫu câu: python/, sql/
 ```
 

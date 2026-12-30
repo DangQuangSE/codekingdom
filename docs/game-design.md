@@ -199,12 +199,14 @@ LLM chỉ viết đoạn code hoặc câu truy vấn. **Đáp án lấy từ k�
 
 Chạy ngoại tuyến theo lô trên máy cá nhân hoặc Google Colab. Server game chỉ đọc câu hỏi đã duyệt, nên không cần GPU.
 
-1. Cắt tài liệu chính thức (Python, PostgreSQL) thành đoạn và tạo embedding.
+1. Cắt tài liệu chính thức (Python, PostgreSQL) thành đoạn theo từng mục và tạo embedding bằng `qwen3-embedding:0.6b`.
 2. Tìm các đoạn liên quan đến kỹ năng cần thêm câu hỏi.
 3. LLM mã nguồn mở viết câu hỏi dạng JSON, kiểm tra khuôn dạng bằng Pydantic.
-4. Lọc tự động: đủ 4 lựa chọn khác nhau, không trùng câu cũ (so embedding).
-5. Cho LLM trả lời lại câu hỏi mà không thấy đáp án. Nếu kết quả khác đáp án đã ghi thì loại.
-6. Xuất ra file JSONL, kèm đoạn tài liệu gốc. Người duyệt xem qua pull request và xác nhận chỉ có một đáp án đúng. Chỉ câu đã merge mới được nạp vào game.
+4. Lọc tự động: đủ 4 lựa chọn khác nhau, câu trích dẫn có thật trong tài liệu, không trùng câu cũ (so embedding).
+5. Cho LLM đọc lại đoạn tài liệu và trả lời ba lần mà không thấy đáp án. Có lần nào khác đáp án đã ghi thì loại.
+6. Xuất ra file TOML, kèm câu trích dẫn và link tới mục nguồn. Người duyệt xem qua pull request và xác nhận chỉ có một đáp án đúng. Chỉ câu đã merge mới được nạp vào game.
+
+**Kết quả lần đầu:** từ 48 chủ đề, LLM viết 129 câu, 99 câu qua bộ lọc, duyệt sơ bộ giữ 43 câu. Lý do bỏ nhiều nhất là sai kiến thức và câu chữ khó hiểu (mỗi loại 15 câu), rồi tới có hơn một đáp án đúng (10 câu). Bước cho LLM tự trả lời lại gần như không bắt được lỗi nào trong số này, nên không thể thay người duyệt.
 
 ### 4.5. Chỉ Số Đo Lường
 
@@ -215,7 +217,7 @@ Chạy ngoại tuyến theo lô trên máy cá nhân hoặc Google Colab. Server
 | Logistic regression | AUC / log loss | *điền sau* |
 | Deep Knowledge Tracing | AUC / log loss | *điền sau* |
 | Câu đoán output | % LLM tự đoán đúng output, so với kết quả chạy thật | 53,8% (Python 69,6%, SQL 36,6%) |
-| Sinh câu hỏi từ tài liệu | % dùng được, duyệt tay 100 câu | *điền sau* |
+| Sinh câu hỏi từ tài liệu | % dùng được, duyệt tay 100 câu | 43% (43/99, Claude duyệt sơ bộ, chờ người duyệt xác nhận) |
 
 Bốn dòng đầu đo trên cùng một tập test của dữ liệu công khai.
 
