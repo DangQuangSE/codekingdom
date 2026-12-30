@@ -4,6 +4,7 @@ from pydantic import BaseModel
 
 from codekingdom.core.quiz.enums import Difficulty
 from codekingdom.core.skills.constants import TOPIC_OF
+from codekingdom.services.content.constants import MAX_CODE_LINE_LENGTH
 from generator.drafting.checked import check_variants
 from generator.drafting.constants import (
     ASKED_VARIANTS,
@@ -61,6 +62,7 @@ def _request(idea: Idea, example: QuestionTemplate, problems: Sequence[str]) -> 
         trap=idea.trap,
         topic_rules=TOPIC_RULES[TOPIC_OF[idea.skill]],
         variants=ASKED_VARIANTS,
+        line_length=MAX_CODE_LINE_LENGTH,
         example=shown.model_dump_json(indent=1),
     )
     if not problems:

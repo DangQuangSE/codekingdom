@@ -21,7 +21,8 @@ TOPIC_RULES = {
         "use no input, files, time or randomness, and never print a set or a memory address."
     ),
     Topic.SQL: (
-        "Write a single PostgreSQL 17 query. Put its data in a WITH ... AS (VALUES ...) clause. "
+        "Write a single PostgreSQL 17 query. Put its data in a WITH ... AS (VALUES ...) clause, "
+        "one row per line. "
         "If it can return several rows, end with an ORDER BY that leaves no ties. "
         "Cast a column that holds only NULL."
     ),
@@ -34,7 +35,8 @@ The idea to test: {trap}
 
 Rules:
 - {topic_rules}
-- Keep it short: at most 12 lines, output of at most 5 short lines, readable on a phone.
+- Keep it short: at most 12 lines, output of at most 5 short lines, readable on a phone. \
+Every line of code has at most {line_length} characters, so break long lines.
 - No comments, and nothing in the code that gives the answer away.
 - Put 1 to 3 placeholders such as {{{{size}}}} in the code. Every variant sets each one. A value \
 is pasted into the code as it is, so it can also be a piece of code such as "items.append(3)".
