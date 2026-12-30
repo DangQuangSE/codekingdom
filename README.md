@@ -74,6 +74,37 @@ các bộ giá trị. Lệnh sau chạy từng biến thể trong container cô 
 cd backend && uv run python -m generator.variants.command
 ```
 
+### Nhờ LLM viết mẫu câu
+
+LLM chạy ngay trên máy người soạn bằng [Ollama](https://github.com/ollama/ollama), không gửi gì ra ngoài. Model là
+`qwen3.5:9b` (giấy phép Apache 2.0, tải về 7,6 GB, vừa card đồ họa 12 GB). Cài đặt một lần:
+
+1. Tải `ollama-windows-amd64.zip`, giải nén ra ngoài repo.
+2. Chạy `ollama serve` với biến môi trường `OLLAMA_NUM_PARALLEL=4` để trả lời bốn câu cùng lúc.
+3. Chạy `ollama pull qwen3.5:9b`.
+
+Thêm ý tưởng vào `backend/generator/drafting/ideas.toml`, mỗi ý là một chỗ dễ nhầm, rồi chạy:
+
+```bash
+cd backend && uv run python -m generator.drafting.command
+```
+
+Với mỗi ý tưởng chưa có mẫu, LLM viết mẫu câu và sandbox chạy thử từng biến thể. Bản nháp nằm trong
+`backend/generator/drafts/` và không được commit. Đọc và sửa từng bản, nhất là lời giải thích vì không có gì kiểm tra nó.
+Sau đó cho LLM đoán output mười lần mỗi biến thể, để lấy lựa chọn nhiễu và gợi ý độ khó:
+
+```bash
+cd backend && uv run python -m generator.drafting.guess_command
+```
+
+Cuối cùng chuyển các mẫu dùng được sang `backend/generator/templates/` rồi chạy lệnh sinh biến thể ở trên.
+
+Đo tỷ lệ LLM tự đoán đúng output trên mọi biến thể đã có:
+
+```bash
+cd backend && uv run python -m generator.guessing.command
+```
+
 Xem kỹ năng nào sắp hết câu vừa sức, để biết nên soạn thêm ở đâu:
 
 ```bash
@@ -123,6 +154,9 @@ backend/src/codekingdom/
 backend/generator/  # chạy trên máy người soạn câu hỏi, không có trên server
 ├── sandbox/        # chạy Python và SQL trong container cô lập
 ├── variants/       # sinh biến thể từ mẫu câu
+├── llm/            # gọi LLM chạy trên máy
+├── guessing/       # cho LLM đoán output, lấy lựa chọn nhiễu và độ khó
+├── drafting/       # ý tưởng và phần nhờ LLM viết mẫu câu
 └── templates/      # mẫu câu: python/, sql/
 ```
 
