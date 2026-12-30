@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from codekingdom.core.buildings import Building
 from codekingdom.core.questions import QuestionKind
 from codekingdom.core.rewards import Difficulty
-from codekingdom.core.skills import Skill
+from codekingdom.core.skills import Skill, Topic
 
 
 class ErrorOut(BaseModel):
@@ -46,6 +46,21 @@ class KingdomOut(BaseModel):
 
 class UpgradeIn(BaseModel):
     from_level: int = Field(ge=1)
+
+
+class SkillOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    name: Skill
+    topic: Topic
+    is_unlocked: bool
+
+
+class SkillMapOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    unlock_cost: int = Field(description="Điểm Tri Thức để mở thêm một kỹ năng")
+    skills: list[SkillOut]
 
 
 class QuestionOut(BaseModel):

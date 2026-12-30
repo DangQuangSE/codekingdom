@@ -17,6 +17,7 @@ from codekingdom.db.models import Attempt, Kingdom, Question
 from codekingdom.oracle.selection import Candidate, pick_random
 from codekingdom.services.errors import GameError
 from codekingdom.services.kingdoms import lock_kingdom, save_gold, settled_gold
+from codekingdom.services.skills import unlocked_skills
 
 MAX_CANDIDATES = 2000
 ACADEMY_CONTEXTS = (AttemptContext.LEARN, AttemptContext.REVIEW)
@@ -118,7 +119,7 @@ def _candidates(db: Session, user_id: UUID) -> list[Candidate]:
     rows = db.execute(
         select(Question.id, last_asked.c.asked_at)
         .outerjoin(last_asked, last_asked.c.question_id == Question.id)
-        .where(Question.is_active)
+        .where(Question.is_active, Question.skill.in_(unlocked_skills(user_id)))
         # Có thứ tự cố định thì cùng một hạt giống ngẫu nhiên luôn chọn cùng một câu.
         .order_by(Question.id)
         .limit(MAX_CANDIDATES)

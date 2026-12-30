@@ -450,6 +450,108 @@
         }
       }
     },
+    "/api/skills": {
+      "get": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "Get Skills",
+        "operationId": "get_skills_api_skills_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillMapOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/skills/{name}/unlock": {
+      "post": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "Unlock Skill",
+        "operationId": "unlock_skill_api_skills__name__unlock_post",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Skill"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillMapOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/health": {
       "get": {
         "tags": [
@@ -776,6 +878,57 @@
           "sql_window"
         ],
         "title": "Skill"
+      },
+      "SkillMapOut": {
+        "properties": {
+          "unlock_cost": {
+            "type": "integer",
+            "title": "Unlock Cost",
+            "description": "Điểm Tri Thức để mở thêm một kỹ năng"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillOut"
+            },
+            "type": "array",
+            "title": "Skills"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unlock_cost",
+          "skills"
+        ],
+        "title": "SkillMapOut"
+      },
+      "SkillOut": {
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Skill"
+          },
+          "topic": {
+            "$ref": "#/components/schemas/Topic"
+          },
+          "is_unlocked": {
+            "type": "boolean",
+            "title": "Is Unlocked"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "topic",
+          "is_unlocked"
+        ],
+        "title": "SkillOut"
+      },
+      "Topic": {
+        "type": "string",
+        "enum": [
+          "python",
+          "sql"
+        ],
+        "title": "Topic"
       },
       "UpgradeIn": {
         "properties": {

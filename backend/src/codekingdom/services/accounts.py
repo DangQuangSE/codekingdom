@@ -16,7 +16,8 @@ from codekingdom.core.credentials import (
     is_valid_username,
     normalize_username,
 )
-from codekingdom.db.models import Kingdom, LoginSession, User
+from codekingdom.core.skills import STARTER_SKILLS
+from codekingdom.db.models import Kingdom, LoginSession, User, UserSkill
 from codekingdom.services.errors import GameError
 from codekingdom.services.passwords import hash_password, is_password_correct
 
@@ -104,6 +105,7 @@ def _add_user(db: Session, now: datetime) -> User:
     db.add(user)
     db.flush()
     db.add(Kingdom(user_id=user.id, gold_settled_at=now))
+    db.add_all(UserSkill(user_id=user.id, skill=skill, unlocked_at=now) for skill in STARTER_SKILLS)
     return user
 
 

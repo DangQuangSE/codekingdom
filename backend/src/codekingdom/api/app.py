@@ -1,13 +1,13 @@
 from fastapi import FastAPI
 
 from codekingdom.api.errors import register_error_handlers
-from codekingdom.api.routes import kingdom, quiz, session
+from codekingdom.api.routes import kingdom, quiz, session, skills
 
 
 def create_app() -> FastAPI:
     app = FastAPI(title="CodeKingdom", docs_url="/api/docs", openapi_url="/api/openapi.json")
     register_error_handlers(app)
-    for module in (session, kingdom, quiz):
+    for module in (session, kingdom, quiz, skills):
         app.include_router(module.router, prefix="/api")
 
     @app.get("/api/health", tags=["health"])
