@@ -693,8 +693,7 @@
             "title": "Attempt Id"
           },
           "skill": {
-            "type": "string",
-            "title": "Skill"
+            "$ref": "#/components/schemas/Skill"
           },
           "kind": {
             "$ref": "#/components/schemas/QuestionKind"
@@ -766,6 +765,20 @@
           "username"
         ],
         "title": "SessionOut"
+      },
+      "Skill": {
+        "type": "string",
+        "enum": [
+          "python_types",
+          "python_functions",
+          "python_classes",
+          "python_iterators",
+          "sql_join",
+          "sql_group_by",
+          "sql_null",
+          "sql_window"
+        ],
+        "title": "Skill"
       },
       "UpgradeIn": {
         "properties": {

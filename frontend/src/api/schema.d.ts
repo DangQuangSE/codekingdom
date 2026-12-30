@@ -273,8 +273,7 @@ export interface components {
              * Format: uuid
              */
             attempt_id: string;
-            /** Skill */
-            skill: string;
+            skill: components["schemas"]["Skill"];
             kind: components["schemas"]["QuestionKind"];
             difficulty: components["schemas"]["Difficulty"];
             /** Prompt */
@@ -295,6 +294,11 @@ export interface components {
              */
             username: string | null;
         };
+        /**
+         * Skill
+         * @enum {string}
+         */
+        Skill: "python_types" | "python_functions" | "python_classes" | "python_iterators" | "sql_join" | "sql_group_by" | "sql_null" | "sql_window";
         /** UpgradeIn */
         UpgradeIn: {
             /** From Level */

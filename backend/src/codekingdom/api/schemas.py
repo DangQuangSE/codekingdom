@@ -1,10 +1,11 @@
-from enum import StrEnum
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from codekingdom.core.buildings import Building
+from codekingdom.core.questions import QuestionKind
 from codekingdom.core.rewards import Difficulty
+from codekingdom.core.skills import Skill
 
 
 class ErrorOut(BaseModel):
@@ -47,16 +48,11 @@ class UpgradeIn(BaseModel):
     from_level: int = Field(ge=1)
 
 
-class QuestionKind(StrEnum):
-    KNOWLEDGE = "knowledge"
-    OUTPUT = "output"
-
-
 class QuestionOut(BaseModel):
     """Không thêm đáp án hay lời giải thích vào đây: người chơi đọc được toàn bộ JSON này."""
 
     attempt_id: UUID
-    skill: str
+    skill: Skill
     kind: QuestionKind
     difficulty: Difficulty
     prompt: str

@@ -24,7 +24,7 @@ const questions: MockQuestion[] = [
   {
     question: {
       attempt_id: "00000000-0000-4000-8000-000000000001",
-      skill: "Kiểu dữ liệu",
+      skill: "python_types",
       kind: "output",
       difficulty: "EASY",
       prompt: "Đoạn code này in ra gì?",
@@ -37,7 +37,7 @@ const questions: MockQuestion[] = [
   {
     question: {
       attempt_id: "00000000-0000-4000-8000-000000000002",
-      skill: "Hàm và phạm vi biến",
+      skill: "python_functions",
       kind: "output",
       difficulty: "MEDIUM",
       prompt: "Đoạn code này in ra gì?",
