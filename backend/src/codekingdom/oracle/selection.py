@@ -6,6 +6,7 @@ from uuid import UUID
 
 from codekingdom.core.skills.enums import Skill
 from codekingdom.oracle.constants import (
+    BOSS_WEAKEST_SKILL_SHARE,
     PROBABILITY_DECIMALS,
     RANDOM_SHARE,
     REPEAT_GAP,
@@ -45,10 +46,19 @@ def choose_question(
         chosen = rng.choice(_not_recent(allowed, now))
         return Choice(chosen.question_id, _probability(chosen, skills), is_random=True)
 
-    skill = _pick_skill(sorted({candidate.skill for candidate in allowed}), skills, rng)
-    in_skill = [candidate for candidate in allowed if candidate.skill == skill]
-    chosen = _closest_to_target(_not_recent(in_skill, now), skills, rng)
-    return Choice(chosen.question_id, _probability(chosen, skills), is_random=False)
+    skill = _pick_skill(allowed, skills, WEAKEST_SKILL_SHARE, rng)
+    return _choose_in_skill(allowed, skill, skills, now, rng)
+
+
+def choose_boss_question(
+    candidates: Sequence[Candidate],
+    skills: Mapping[Skill, float],
+    now: datetime,
+    rng: random.Random,
+) -> Choice:
+    allowed = _without_repeated_templates(candidates, now)
+    skill = _pick_skill(allowed, skills, BOSS_WEAKEST_SKILL_SHARE, rng)
+    return _choose_in_skill(allowed, skill, skills, now, rng)
 
 
 def choose_review(
@@ -64,12 +74,28 @@ def choose_review(
     )
 
 
+def _choose_in_skill(
+    allowed: Sequence[Candidate],
+    skill: Skill,
+    skills: Mapping[Skill, float],
+    now: datetime,
+    rng: random.Random,
+) -> Choice:
+    in_skill = [candidate for candidate in allowed if candidate.skill == skill]
+    chosen = _closest_to_target(_not_recent(in_skill, now), skills, rng)
+    return Choice(chosen.question_id, _probability(chosen, skills), is_random=False)
+
+
 def _pick_skill(
-    available: Sequence[Skill], skills: Mapping[Skill, float], rng: random.Random
+    allowed: Sequence[Candidate],
+    skills: Mapping[Skill, float],
+    weakest_share: float,
+    rng: random.Random,
 ) -> Skill:
+    available = sorted({candidate.skill for candidate in allowed})
     weakest = min(available, key=lambda skill: skills[skill])
     others = [skill for skill in available if skill != weakest]
-    if not others or rng.random() < WEAKEST_SKILL_SHARE:
+    if not others or rng.random() < weakest_share:
         return weakest
     return rng.choice(others)
 

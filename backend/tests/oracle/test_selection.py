@@ -7,7 +7,12 @@ import pytest
 
 from codekingdom.core.skills.enums import Skill
 from codekingdom.oracle.elo import Ratings, probability, update
-from codekingdom.oracle.selection import Candidate, choose_question, choose_review
+from codekingdom.oracle.selection import (
+    Candidate,
+    choose_boss_question,
+    choose_question,
+    choose_review,
+)
 
 NOW = datetime(2026, 1, 31, tzinfo=UTC)
 TYPES, JOIN, NULL = Skill.PYTHON_TYPES, Skill.SQL_JOIN, Skill.SQL_NULL
@@ -48,6 +53,17 @@ def test_half_of_the_questions_train_the_weakest_skill():
     assert counts[2] / total == pytest.approx(0.5, abs=0.05)
     assert counts[1] / total == pytest.approx(0.25, abs=0.05)
     assert counts[3] / total == pytest.approx(0.25, abs=0.05)
+
+
+def test_the_boss_aims_at_the_weakest_skill():
+    candidates = [candidate(1), candidate(2, skill=JOIN), candidate(3, skill=NULL)]
+    skills = EVEN | {JOIN: 1000.0}
+    rng = random.Random(1)
+    results = [choose_boss_question(candidates, skills, NOW, rng) for _ in range(2000)]
+    counts = Counter(choice.question_id.int for choice in results)
+    assert counts[2] / 2000 == pytest.approx(0.6, abs=0.04)
+    assert counts[1] / 2000 == pytest.approx(0.2, abs=0.04)
+    assert not any(choice.is_random for choice in results)
 
 
 def test_one_in_ten_is_random_and_marked():
