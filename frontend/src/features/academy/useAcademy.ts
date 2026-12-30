@@ -31,3 +31,15 @@ export function useAnswer() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.kingdom }),
   });
 }
+
+export function useReportQuestion() {
+  return useMutation({
+    mutationFn: ({ attemptId, reason }: { attemptId: string; reason: string }) =>
+      unwrap(
+        api.POST("/api/attempts/{attempt_id}/report", {
+          params: { path: { attempt_id: attemptId } },
+          body: { reason },
+        }),
+      ),
+  });
+}

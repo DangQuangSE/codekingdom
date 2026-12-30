@@ -96,6 +96,7 @@ export const quizHandlers = [
     }
     return HttpResponse.json({ progress: challenge, question: ask(true) });
   }),
+  http.post("/api/attempts/:id/report", () => new HttpResponse(null, { status: 204 })),
   http.post("/api/attempts/:id/answer", async ({ params, request }) => {
     const { answer } = (await request.json()) as { answer: string };
     const result = answerAttempt(String(params.id), answer);
