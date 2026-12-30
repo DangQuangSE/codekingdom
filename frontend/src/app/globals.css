@@ -49,3 +49,8 @@ textarea { font-family: ui-monospace, monospace; }
 .card-list details { flex-basis: 100%; min-width: 0; }
 .card-list meter { flex-basis: 100%; width: 100%; }
 [role="alert"] { color: var(--bad); }
+.battle { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.battle meter { display: block; width: 100%; }
+.battle p { margin: 0; }
+.boss-art { width: 80px; justify-self: center; fill: var(--muted); }
+.boss-art circle { fill: var(--bg); }

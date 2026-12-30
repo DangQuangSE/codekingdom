@@ -1,5 +1,6 @@
 /** API giả cho `pnpm dev:mock`, để làm giao diện mà không cần chạy backend. */
 import { setupWorker } from "msw/browser";
+import { battleHandlers } from "./battle";
 import { kingdomHandlers } from "./kingdom";
 import { quizHandlers } from "./quiz";
 import { reviewHandlers } from "./reviews";
@@ -10,6 +11,7 @@ const worker = setupWorker(
   ...sessionHandlers,
   ...kingdomHandlers,
   ...quizHandlers,
+  ...battleHandlers,
   ...reviewHandlers,
   ...skillHandlers,
 );

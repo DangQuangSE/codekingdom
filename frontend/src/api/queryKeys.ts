@@ -4,7 +4,13 @@ export const queryKeys = {
   kingdom: ["kingdom"],
   skills: ["skills"],
   reviews: ["reviews"],
+  battle: ["battle"],
 } as const;
 
 /** Mọi thứ thay đổi sau khi người chơi trả lời một câu. */
-export const progressKeys = [queryKeys.kingdom, queryKeys.skills, queryKeys.reviews] as const;
+export const progressKeys = [
+  queryKeys.kingdom,
+  queryKeys.skills,
+  queryKeys.reviews,
+  queryKeys.battle,
+] as const;
