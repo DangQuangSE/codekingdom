@@ -7,6 +7,7 @@ import { ChallengePanel } from "../features/academy/ChallengePanel";
 import { KingdomPanel } from "../features/kingdom/KingdomPanel";
 import { useKingdom } from "../features/kingdom/useKingdom";
 import { SkillPanel } from "../features/skills/SkillPanel";
+import { ReviewPanel } from "../features/reviews/ReviewPanel";
 import { AccountBar } from "../features/session/AccountBar";
 import { StartPanel } from "../features/session/StartPanel";
 
@@ -37,6 +38,7 @@ function Game({ kingdom, loadedAt }: { kingdom: Kingdom; loadedAt: number }) {
         ) : (
           <AcademyPanel />
         )}
+        <ReviewPanel />
         <SkillPanel knowledgePoints={kingdom.knowledge_points} />
       </div>
     </>

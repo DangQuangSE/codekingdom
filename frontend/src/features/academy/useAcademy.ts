@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { type AnswerResult, api, type ChallengeTurn, type Question, unwrap } from "../../api/client";
-import { queryKeys } from "../../api/queryKeys";
+import { progressKeys, queryKeys } from "../../api/queryKeys";
 
 export function useNextQuestion() {
   return useMutation({
@@ -29,10 +29,7 @@ export function useAnswer() {
         }),
       ),
     onSuccess: () =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: queryKeys.kingdom }),
-        queryClient.invalidateQueries({ queryKey: queryKeys.skills }),
-      ]),
+      Promise.all(progressKeys.map((queryKey) => queryClient.invalidateQueries({ queryKey }))),
   });
 }
 

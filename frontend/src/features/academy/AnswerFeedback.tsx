@@ -1,4 +1,5 @@
 import type { AnswerResult } from "../../api/client";
+import { REVIEW_MESSAGES } from "./constants";
 import { describeReward } from "./reward";
 
 export function AnswerFeedback({ result }: { result: AnswerResult }) {
@@ -8,6 +9,7 @@ export function AnswerFeedback({ result }: { result: AnswerResult }) {
       {!result.is_correct && <pre>{result.correct_answer}</pre>}
       {result.is_correct && !result.challenge && <p>{describeReward(result)}</p>}
       <p>{result.explanation}</p>
+      {result.review && <p>{REVIEW_MESSAGES[result.review.status]}</p>}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { FormEvent } from "react";
 import type { Question } from "../../api/client";
 import { DIFFICULTY_NAMES, SKILL_NAMES } from "../../api/labels";
+import { QUESTION_LABELS } from "./constants";
 
 type Props = {
   question: Question;
@@ -12,6 +13,7 @@ export function QuestionCard({ question, locked, onAnswer }: Props) {
   return (
     <article>
       <p className="meta">
+        {QUESTION_LABELS[question.context]}
         {SKILL_NAMES[question.skill]} · {DIFFICULTY_NAMES[question.difficulty]}
       </p>
       <p>{question.prompt}</p>
