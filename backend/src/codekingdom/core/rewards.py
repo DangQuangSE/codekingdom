@@ -8,6 +8,7 @@ class Difficulty(StrEnum):
 
 
 BASE_GOLD = {Difficulty.EASY: 10, Difficulty.MEDIUM: 20, Difficulty.HARD: 35}
+KNOWLEDGE_POINTS = {Difficulty.EASY: 1, Difficulty.MEDIUM: 2, Difficulty.HARD: 3}
 
 
 def combo_multiplier(streak: int) -> int:

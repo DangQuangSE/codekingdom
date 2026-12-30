@@ -1,6 +1,6 @@
 from datetime import UTC, datetime, timedelta
 
-from codekingdom.core.gold import GoldState, settle
+from codekingdom.core.gold import GoldState, deposit, settle
 
 START = datetime(2026, 1, 1, tzinfo=UTC)
 
@@ -25,3 +25,8 @@ def test_settling_often_loses_nothing():
 def test_clock_going_backwards_changes_nothing():
     state = GoldState(10, START)
     assert settle(state, 60, 200, START - timedelta(hours=1)) == state
+
+
+def test_deposit_loses_what_does_not_fit():
+    assert deposit(GoldState(10, START), 20, 200) == GoldState(30, START)
+    assert deposit(GoldState(190, START), 20, 200) == GoldState(200, START)

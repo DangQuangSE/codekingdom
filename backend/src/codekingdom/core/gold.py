@@ -25,3 +25,8 @@ def settle(state: GoldState, rate_per_hour: int, capacity: int, now: datetime) -
     if earned == 0:
         return state
     return GoldState(state.gold + earned, state.settled_at + HOUR * earned / rate_per_hour)
+
+
+def deposit(state: GoldState, amount: int, capacity: int) -> GoldState:
+    """Cộng thưởng. Phần vượt sức chứa bị mất."""
+    return GoldState(min(state.gold + amount, max(state.gold, capacity)), state.settled_at)
