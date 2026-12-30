@@ -27,3 +27,7 @@ TOPIC_OF = {
     Skill.SQL_NULL: Topic.SQL,
     Skill.SQL_WINDOW: Topic.SQL,
 }
+
+STARTER_SKILLS = (Skill.PYTHON_TYPES, Skill.SQL_JOIN)
+# Giá trị khởi điểm: khoảng 5 câu đúng mức vừa cho mỗi kỹ năng mới.
+UNLOCK_COST = 10
