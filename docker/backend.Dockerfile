@@ -18,4 +18,6 @@ COPY backend/content content
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1
 USER game
 EXPOSE 8000
-CMD ["uvicorn", "codekingdom.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+# Caddy giữ kết nối rảnh 120 giây. API đóng trước thì Caddy có lúc gửi vào kết nối vừa đóng và trả lỗi.
+CMD ["uvicorn", "codekingdom.api.app:app", "--host", "0.0.0.0", "--port", "8000", \
+     "--timeout-keep-alive", "130"]

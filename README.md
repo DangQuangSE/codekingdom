@@ -16,7 +16,7 @@ cd backend
 uv sync
 uv run alembic upgrade head
 uv run python -m codekingdom.services.content.question_bank   # nạp câu hỏi
-uv run uvicorn codekingdom.api.app:app --reload
+uv run uvicorn codekingdom.api.app:app --reload --timeout-keep-alive 130
 ```
 
 Mở terminal thứ hai:
@@ -29,6 +29,7 @@ pnpm dev:mock     # dùng API giả, không cần backend hay Docker
 ```
 
 Game ở http://localhost:3000, tài liệu API ở http://localhost:8000/api/docs.
+Windows báo `EACCES` ở cổng 3000 thì chạy `pnpm dev --port 4321`.
 
 Cách đưa game lên máy chủ nằm ở [docs/deploy.md](docs/deploy.md).
 Cách so sánh các model dự đoán nằm ở [docs/evaluation.md](docs/evaluation.md).
