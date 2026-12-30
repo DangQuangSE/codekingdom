@@ -1,4 +1,5 @@
 import type { Building } from "../../api/client";
+import { TEXT } from "./constants";
 
 export type UpgradeState =
   | { status: "ready"; label: string }
@@ -10,11 +11,11 @@ export function upgradeState({ building, gold, hasOpenChallenge }: Input): Upgra
   const isTownHall = building.name === "town_hall";
   if (hasOpenChallenge) {
     return isTownHall
-      ? { status: "ready", label: "Tiếp tục thử thách" }
-      : { status: "blocked", label: "Đang làm thử thách" };
+      ? { status: "ready", label: TEXT.resumeChallenge }
+      : { status: "blocked", label: TEXT.inChallenge };
   }
-  if (building.level_capped) return { status: "blocked", label: "Cần nâng Tòa Thị Chính" };
+  if (building.level_capped) return { status: "blocked", label: TEXT.needTownHall };
 
-  const label = `${isTownHall ? "Thử thách" : "Nâng cấp"}: ${building.upgrade_cost} vàng`;
+  const label = `${isTownHall ? TEXT.challenge : TEXT.upgrade}: ${building.upgrade_cost} ${TEXT.goldUnit}`;
   return { status: gold < building.upgrade_cost ? "blocked" : "ready", label };
 }

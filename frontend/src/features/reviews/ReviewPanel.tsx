@@ -39,10 +39,10 @@ function ReviewItem({ review, total }: { review: Review; total: number }) {
         {SKILL_NAMES[review.skill]} · {DIFFICULTY_NAMES[review.difficulty]}
       </strong>
       <span>
-        {describeDue(review)} · đã ôn đúng {review.passed}/{total}
+        {describeDue(review)} · {TEXT.passed} {review.passed}/{total}
       </span>
       <details>
-        <summary>Xem lại đề</summary>
+        <summary>{TEXT.showPrompt}</summary>
         <p>{review.prompt}</p>
         {review.code && (
           <pre>

@@ -1,16 +1,15 @@
-import type { Skill, SkillMap } from "../../api/client";
+import type { SkillMap } from "../../api/client";
 import { SKILL_NAMES } from "../../api/labels";
+import { TEXT, TOPIC_NAMES, TOPICS, unlockHint } from "./constants";
 import { SkillStrength } from "./SkillStrength";
 import { useSkills, useUnlockSkill } from "./useSkills";
-
-const TOPIC_NAMES: Record<Skill["topic"], string> = { python: "Python", sql: "SQL" };
 
 export function SkillPanel({ knowledgePoints }: { knowledgePoints: number }) {
   const skills = useSkills();
   return (
     <section className="panel">
-      <h2>Kỹ năng</h2>
-      {skills.isPending && <p>Đang tải kỹ năng…</p>}
+      <h2>{TEXT.title}</h2>
+      {skills.isPending && <p>{TEXT.loading}</p>}
       {skills.error && <p role="alert">{skills.error.message}</p>}
       {skills.data && <SkillMapView skillMap={skills.data} knowledgePoints={knowledgePoints} />}
     </section>
@@ -25,11 +24,8 @@ function SkillMapView({ skillMap, knowledgePoints }: Props) {
 
   return (
     <>
-      <p className="meta">
-        Câu hỏi chỉ lấy từ kỹ năng đã mở. Mở thêm một kỹ năng tốn {skillMap.unlock_cost} Điểm Tri
-        Thức, bạn đang có {knowledgePoints}.
-      </p>
-      {(["python", "sql"] as const).map((topic) => (
+      <p className="meta">{unlockHint(skillMap.unlock_cost, knowledgePoints)}</p>
+      {TOPICS.map((topic) => (
         <div key={topic}>
           <h3>{TOPIC_NAMES[topic]}</h3>
           <ul className="card-list">
@@ -43,11 +39,11 @@ function SkillMapView({ skillMap, knowledgePoints }: Props) {
                   ) : (
                     <button
                       type="button"
-                      aria-label={`Mở kỹ năng ${SKILL_NAMES[skill.name]}`}
+                      aria-label={`${TEXT.unlock} ${SKILL_NAMES[skill.name]}`}
                       disabled={!canUnlock}
                       onClick={() => unlock.mutate(skill.name)}
                     >
-                      Mở kỹ năng
+                      {TEXT.unlock}
                     </button>
                   )}
                 </li>

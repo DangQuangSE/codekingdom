@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { LogInForm, RegisterForm } from "./AccountForms";
+import { TEXT } from "./constants";
 import { useLogOut, useSession } from "./useSession";
 
 export function AccountBar() {
   const session = useSession();
 
   if (session.error) return <p role="alert">{session.error.message}</p>;
-  if (!session.data) return <p className="meta">Đang tải tài khoản…</p>;
+  if (!session.data) return <p className="meta">{TEXT.loading}</p>;
   if (session.data.username === null) return <GuestBar />;
   return <PlayerBar username={session.data.username} />;
 }
@@ -16,10 +17,10 @@ function PlayerBar({ username }: { username: string }) {
   return (
     <div className="account">
       <span>
-        Thành Chủ <strong>{username}</strong>
+        {TEXT.player} <strong>{username}</strong>
       </span>
       <button type="button" disabled={logOut.isPending} onClick={() => logOut.mutate()}>
-        Đăng xuất
+        {TEXT.logOut}
       </button>
       {logOut.error && <p role="alert">{logOut.error.message}</p>}
     </div>
@@ -35,14 +36,14 @@ function GuestBar() {
 
   return (
     <div className="account">
-      <span className="meta">Đang chơi thử. Tạo tài khoản để không mất tiến độ.</span>
+      <span className="meta">{TEXT.guest}</span>
       <div className="actions">
         <button
           type="button"
           aria-expanded={openForm === "register"}
           onClick={() => toggle("register")}
         >
-          Lưu tiến độ
+          {TEXT.saveProgress}
         </button>
         <button
           type="button"
@@ -50,12 +51,12 @@ function GuestBar() {
           aria-expanded={openForm === "login"}
           onClick={() => toggle("login")}
         >
-          Đăng nhập
+          {TEXT.logIn}
         </button>
       </div>
       {openForm === "register" && <RegisterForm />}
       {openForm === "login" && (
-        <LogInForm warning="Đăng nhập vào tài khoản khác thì tiến độ chơi thử này sẽ bị bỏ lại." />
+        <LogInForm warning={TEXT.logInWarning} />
       )}
     </div>
   );

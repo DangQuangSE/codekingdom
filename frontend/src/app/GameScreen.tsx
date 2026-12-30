@@ -10,6 +10,7 @@ import { SkillPanel } from "../features/skills/SkillPanel";
 import { ReviewPanel } from "../features/reviews/ReviewPanel";
 import { AccountBar } from "../features/session/AccountBar";
 import { StartPanel } from "../features/session/StartPanel";
+import { TEXT } from "./constants";
 
 export function GameScreen() {
   const kingdom = useKingdom();
@@ -17,7 +18,7 @@ export function GameScreen() {
   if (isSignedOut(kingdom.error)) return <StartPanel />;
   if (kingdom.data) return <Game kingdom={kingdom.data} loadedAt={kingdom.dataUpdatedAt} />;
   if (kingdom.error) return <p role="alert">{kingdom.error.message}</p>;
-  return <p>Đang tải thành trì…</p>;
+  return <p>{TEXT.loading}</p>;
 }
 
 function Game({ kingdom, loadedAt }: { kingdom: Kingdom; loadedAt: number }) {

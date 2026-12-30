@@ -6,7 +6,6 @@ import type { useAnswer } from "./useAcademy";
 
 type Props = { question: Question; answer: ReturnType<typeof useAnswer> };
 
-/** Một câu hỏi cùng phần chấm của nó. */
 export function QuestionRound({ question, answer }: Props) {
   return (
     <>

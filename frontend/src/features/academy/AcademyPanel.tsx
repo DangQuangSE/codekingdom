@@ -1,3 +1,4 @@
+import { TEXT } from "./constants";
 import { QuestionRound } from "./QuestionRound";
 import { useAnswer, useNextQuestion } from "./useAcademy";
 
@@ -13,12 +14,12 @@ export function AcademyPanel() {
 
   return (
     <section className="panel">
-      <h2>Học Viện</h2>
+      <h2>{TEXT.title}</h2>
       {question && <QuestionRound question={question} answer={answer} />}
       {next.error && <p role="alert">{next.error.message}</p>}
       {(!question || answer.data) && (
         <button type="button" className="primary" disabled={next.isPending} onClick={loadNext}>
-          {question ? "Câu tiếp theo" : "Bắt đầu học"}
+          {question ? TEXT.next : TEXT.start}
         </button>
       )}
     </section>

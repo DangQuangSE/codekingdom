@@ -1,5 +1,6 @@
 import type { FormEvent, ReactNode } from "react";
 import type { Credentials } from "../../api/client";
+import { LIMITS, TEXT } from "./constants";
 
 type Props = {
   submitLabel: string;
@@ -22,25 +23,25 @@ export function CredentialsForm({ submitLabel, passwordAutoComplete, request, ch
     <form className="credentials" onSubmit={submit}>
       {children}
       <label>
-        Tên đăng nhập
+        {TEXT.username}
         <input
           name="username"
           required
-          minLength={3}
-          maxLength={20}
+          minLength={LIMITS.minUsername}
+          maxLength={LIMITS.maxUsername}
           autoComplete="username"
           autoCapitalize="none"
           spellCheck={false}
         />
       </label>
       <label>
-        Mật khẩu
+        {TEXT.password}
         <input
           name="password"
           type="password"
           required
-          minLength={8}
-          maxLength={128}
+          minLength={LIMITS.minPassword}
+          maxLength={LIMITS.maxPassword}
           autoComplete={passwordAutoComplete}
         />
       </label>

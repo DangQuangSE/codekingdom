@@ -8,7 +8,6 @@ export function useNextQuestion() {
   });
 }
 
-/** Mở thử thách mới, hoặc lấy câu tiếp theo của thử thách đang dở. */
 export function useChallengeTurn() {
   const queryClient = useQueryClient();
   return useMutation({

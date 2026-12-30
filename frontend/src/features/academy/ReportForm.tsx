@@ -1,4 +1,5 @@
 import { type FormEvent, useState } from "react";
+import { REPORT_LENGTH, TEXT } from "./constants";
 import { useReportQuestion } from "./useAcademy";
 
 export function ReportForm({ attemptId }: { attemptId: string }) {
@@ -11,7 +12,7 @@ export function ReportForm({ attemptId }: { attemptId: string }) {
     report.mutate({ attemptId, reason });
   }
 
-  if (report.isSuccess) return <p role="status">Đã gửi báo lỗi. Cảm ơn bạn!</p>;
+  if (report.isSuccess) return <p role="status">{TEXT.reportSent}</p>;
   return (
     <>
       <button
@@ -20,17 +21,17 @@ export function ReportForm({ attemptId }: { attemptId: string }) {
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
       >
-        Báo lỗi câu hỏi
+        {TEXT.report}
       </button>
       {isOpen && (
         <form onSubmit={submit}>
           <label>
-            Câu này sai ở đâu?
-            <textarea name="reason" rows={2} required minLength={5} maxLength={1000} />
+            {TEXT.reportReason}
+            <textarea name="reason" rows={2} required minLength={REPORT_LENGTH.min} maxLength={REPORT_LENGTH.max} />
           </label>
           {report.error && <p role="alert">{report.error.message}</p>}
           <button type="submit" disabled={report.isPending}>
-            Gửi
+            {TEXT.sendReport}
           </button>
         </form>
       )}

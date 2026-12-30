@@ -1,5 +1,6 @@
 import type { Skill } from "../../api/client";
-import { describeStrength, METER_MAX, METER_MIN } from "./strength";
+import { METER_MAX, METER_MIN, meterLabel } from "./constants";
+import { describeStrength } from "./strength";
 
 export function SkillStrength({ skill }: { skill: Skill }) {
   return (
@@ -10,7 +11,7 @@ export function SkillStrength({ skill }: { skill: Skill }) {
           min={METER_MIN}
           max={METER_MAX}
           value={skill.rating}
-          aria-label={`Trình độ ${skill.rating} điểm`}
+          aria-label={meterLabel(skill.rating)}
         />
       )}
     </>

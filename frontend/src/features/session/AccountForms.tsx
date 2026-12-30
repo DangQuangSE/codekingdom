@@ -1,3 +1,4 @@
+import { TEXT } from "./constants";
 import { CredentialsForm } from "./CredentialsForm";
 import { useLogIn, useRegister } from "./useSession";
 
@@ -5,14 +6,11 @@ export function RegisterForm() {
   const register = useRegister();
   return (
     <CredentialsForm
-      submitLabel="Tạo tài khoản"
+      submitLabel={TEXT.register}
       passwordAutoComplete="new-password"
       request={register}
     >
-      <p className="meta">
-        Tên gồm 3 đến 20 chữ không dấu, số hoặc dấu gạch dưới. Mật khẩu từ 8 ký tự. Hiện chưa có
-        cách lấy lại mật khẩu, nên hãy nhớ kỹ.
-      </p>
+      <p className="meta">{TEXT.registerHint}</p>
     </CredentialsForm>
   );
 }
@@ -21,7 +19,7 @@ export function LogInForm({ warning }: { warning?: string }) {
   const logIn = useLogIn();
   return (
     <CredentialsForm
-      submitLabel="Đăng nhập"
+      submitLabel={TEXT.logIn}
       passwordAutoComplete="current-password"
       request={logIn}
     >

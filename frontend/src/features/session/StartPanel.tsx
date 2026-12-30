@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { LogInForm } from "./AccountForms";
+import { TEXT } from "./constants";
 import { useStartGuest } from "./useSession";
 
 export function StartPanel() {
@@ -8,14 +9,14 @@ export function StartPanel() {
 
   return (
     <section className="panel">
-      <p>Dựng lại vương quốc bằng cách trả lời câu hỏi Python và SQL.</p>
+      <p>{TEXT.intro}</p>
       <button
         type="button"
         className="primary"
         disabled={startGuest.isPending}
         onClick={() => startGuest.mutate()}
       >
-        Chơi thử ngay
+        {TEXT.startGuest}
       </button>
       {startGuest.error && <p role="alert">{startGuest.error.message}</p>}
       <button
@@ -24,7 +25,7 @@ export function StartPanel() {
         aria-expanded={isLoggingIn}
         onClick={() => setIsLoggingIn(!isLoggingIn)}
       >
-        Đã có tài khoản? Đăng nhập
+        {TEXT.haveAccount}
       </button>
       {isLoggingIn && <LogInForm />}
     </section>
