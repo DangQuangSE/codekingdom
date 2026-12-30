@@ -1,0 +1,34 @@
+key = "sql-window-moving-total"
+skill = "sql_window"
+difficulty = "HARD"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH sales(day, amount) AS (
+  VALUES {{sales}}
+)
+SELECT sum(amount) OVER (ORDER BY day ROWS {{before}} PRECEDING)
+FROM sales
+ORDER BY day;
+'''
+explanation = "ROWS {{before}} PRECEDING tính từ mốc đó đến dòng hiện tại, theo thứ tự ngày. Các dòng đầu chỉ cộng những dòng đã có."
+source = "https://www.postgresql.org/docs/current/sql-expressions.html"
+
+[[variants]]
+values = { sales = "(1, 10), (2, 20), (3, 30), (4, 40)", before = 1 }
+distractors = ["10\n30\n60\n100", "10\n20\n30\n40", "30\n50\n70\n40"]
+
+[[variants]]
+values = { sales = "(1, 10), (2, 20), (3, 30), (4, 40)", before = 2 }
+distractors = ["10\n30\n50\n70", "10\n30\n60\n100", "60\n90\n70\n40"]
+
+[[variants]]
+values = { sales = "(1, 10), (2, 20), (3, 30), (4, 40)", before = "UNBOUNDED" }
+distractors = ["10\n30\n50\n70", "100\n100\n100\n100", "10\n20\n30\n40"]
+
+[[variants]]
+values = { sales = "(1, 5), (2, 1), (3, 4), (4, 2)", before = 1 }
+distractors = ["5\n6\n10\n12", "5\n1\n4\n2", "6\n5\n6\n2"]
+
+[[variants]]
+values = { sales = "(1, 5), (2, 1), (3, 4), (4, 2)", before = 2 }
+distractors = ["5\n6\n5\n6", "5\n6\n10\n12", "10\n7\n6\n2"]

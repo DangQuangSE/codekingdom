@@ -1,0 +1,40 @@
+key = "py-classes-overridden-attribute"
+skill = "python_classes"
+difficulty = "EASY"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+class Soldier:
+    power = {{base}}
+
+    def attack(self):
+        return self.power + {{bonus}}
+
+
+class Knight(Soldier):
+    power = {{own}}
+
+
+print(Soldier().attack(), Knight().attack())
+'''
+explanation = "Knight dùng lại attack của Soldier, nhưng self.power được tìm từ class của đối tượng trước, nên Knight lấy power = {{own}}."
+source = "https://docs.python.org/3/tutorial/classes.html"
+
+[[variants]]
+values = { base = 10, bonus = 5, own = 20 }
+distractors = ["15 15", "15 20", "25 25"]
+
+[[variants]]
+values = { base = 3, bonus = 4, own = 8 }
+distractors = ["7 7", "7 8", "12 12"]
+
+[[variants]]
+values = { base = 10, bonus = 1, own = 30 }
+distractors = ["11 11", "11 30", "31 31"]
+
+[[variants]]
+values = { base = 6, bonus = 6, own = 2 }
+distractors = ["12 12", "12 2", "8 8"]
+
+[[variants]]
+values = { base = 50, bonus = 10, own = 0 }
+distractors = ["60 60", "60 0", "10 10"]

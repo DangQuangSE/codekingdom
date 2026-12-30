@@ -1,0 +1,36 @@
+key = "sql-group-where-first"
+skill = "sql_group_by"
+difficulty = "MEDIUM"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH orders(city, total) AS (
+  VALUES ('Huế', 10), ('Huế', 30), ('Hà Nội', 25), ('Hà Nội', 5), ('Đà Nẵng', 8)
+)
+SELECT city, sum(total)
+FROM orders
+WHERE total > {{minimum}}
+GROUP BY city
+ORDER BY sum(total) DESC;
+'''
+explanation = "WHERE bỏ từng đơn không lớn hơn {{minimum}} trước khi gom nhóm, nên các đơn đó không được cộng. Thành phố không còn đơn nào thì không có trong kết quả."
+source = "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+
+[[variants]]
+values = { minimum = 4 }
+distractors = ["Huế | 40\nHà Nội | 25\nĐà Nẵng | 8", "Huế | 40\nHà Nội | 30", "Huế | 30\nHà Nội | 25\nĐà Nẵng | 8"]
+
+[[variants]]
+values = { minimum = 5 }
+distractors = ["Huế | 40\nHà Nội | 30\nĐà Nẵng | 8", "Huế | 40\nHà Nội | 25", "Huế | 30\nHà Nội | 25"]
+
+[[variants]]
+values = { minimum = 8 }
+distractors = ["Huế | 40\nHà Nội | 30", "Huế | 40\nHà Nội | 25\nĐà Nẵng | 8", "Huế | 30\nHà Nội | 25"]
+
+[[variants]]
+values = { minimum = 10 }
+distractors = ["Huế | 40\nHà Nội | 25", "Huế | 40\nHà Nội | 30", "Huế | 30"]
+
+[[variants]]
+values = { minimum = 25 }
+distractors = ["Huế | 40", "Huế | 40\nHà Nội | 30", "Huế | 30\nHà Nội | 25"]

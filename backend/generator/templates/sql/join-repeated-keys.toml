@@ -1,0 +1,36 @@
+key = "sql-join-repeated-keys"
+skill = "sql_join"
+difficulty = "MEDIUM"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH a(k) AS (
+  VALUES {{left}}
+), b(k) AS (
+  VALUES {{right}}
+)
+SELECT count(*)
+FROM a
+JOIN b ON b.k = a.k;
+'''
+explanation = "JOIN tạo một dòng cho mỗi cặp khớp. Với mỗi giá trị, số dòng bằng số lần nó có trong a nhân số lần nó có trong b."
+source = "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+
+[[variants]]
+values = { left = "(1), (1), (2)", right = "(1), (1), (3)" }
+distractors = ["2", "3", "9"]
+
+[[variants]]
+values = { left = "(1), (2), (2)", right = "(2), (2), (2)" }
+distractors = ["3", "2", "9"]
+
+[[variants]]
+values = { left = "(1), (1), (1)", right = "(1), (2), (3)" }
+distractors = ["1", "2", "9"]
+
+[[variants]]
+values = { left = "(1), (2), (3)", right = "(1), (1), (2)" }
+distractors = ["2", "4", "9"]
+
+[[variants]]
+values = { left = "(1), (1), (2), (2)", right = "(1), (2), (2)" }
+distractors = ["3", "4", "12"]
