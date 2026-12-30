@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
 import type { Challenge } from "../../api/client";
+import { FocusedHeading } from "../../components/FocusedHeading";
 import { NEXT_LABELS, TEXT, VERDICTS } from "./constants";
 import { describeProgress } from "./progress";
 import { QuestionRound } from "./QuestionRound";
@@ -55,16 +55,6 @@ function NextButton({ label, isPending, onClick }: NextButtonProps) {
     <button type="button" className="primary" disabled={isPending} onClick={onClick}>
       {label}
     </button>
-  );
-}
-
-function FocusedHeading({ children }: { children: string }) {
-  const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus(), []);
-  return (
-    <h2 ref={heading} tabIndex={-1}>
-      {children}
-    </h2>
   );
 }
 
