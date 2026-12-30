@@ -1,12 +1,12 @@
 from pydantic import BaseModel, Field
 
+from codekingdom.api.constants import MAX_CREDENTIAL_INPUT
+
 
 class CredentialsIn(BaseModel):
-    """Chỉ chặn chuỗi quá dài. Quy định về tên và mật khẩu nằm ở `core/credentials.py`."""
-
-    username: str = Field(max_length=200)
-    password: str = Field(max_length=200)
+    username: str = Field(max_length=MAX_CREDENTIAL_INPUT)
+    password: str = Field(max_length=MAX_CREDENTIAL_INPUT)
 
 
 class SessionOut(BaseModel):
-    username: str | None = Field(description="null nghĩa là đang chơi thử")
+    username: str | None

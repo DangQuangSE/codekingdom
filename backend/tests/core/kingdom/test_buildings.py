@@ -1,12 +1,12 @@
 import pytest
 
 from codekingdom.core.kingdom.buildings import (
-    Building,
     gold_capacity,
     is_level_capped,
     passes_challenge,
     upgrade_cost,
 )
+from codekingdom.core.kingdom.enums import Building
 
 
 @pytest.mark.parametrize("level", range(1, 21))

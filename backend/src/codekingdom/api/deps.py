@@ -6,11 +6,10 @@ from uuid import UUID
 from fastapi import Cookie, Depends
 from sqlalchemy.orm import Session
 
+from codekingdom.api.constants import NOT_SIGNED_IN, SESSION_COOKIE
 from codekingdom.api.errors import ApiError
 from codekingdom.db.session import get_session
 from codekingdom.services.accounts import accounts
-
-SESSION_COOKIE = "ck_session"
 
 
 def get_now() -> datetime:
@@ -36,7 +35,7 @@ OptionalUserId = Annotated[UUID | None, Depends(find_current_user_id)]
 
 def require_user_id(user_id: OptionalUserId) -> UUID:
     if user_id is None:
-        raise ApiError(401, "NOT_SIGNED_IN", "Hãy bắt đầu chơi hoặc đăng nhập.")
+        raise ApiError(401, *NOT_SIGNED_IN)
     return user_id
 
 

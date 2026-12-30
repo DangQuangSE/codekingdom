@@ -14,7 +14,6 @@ router = APIRouter(tags=["quiz"], responses={401: {"model": ErrorOut}, 409: {"mo
 
 @router.post("/questions/next", response_model=QuestionOut)
 def next_question(db: DbSession, now: Now, rng: Rng, user_id: CurrentUserId) -> QuestionView:
-    """Còn câu chưa trả lời thì trả lại đúng câu đó."""
     return quiz.next_question(db, user_id, now, rng)
 
 
@@ -33,5 +32,4 @@ def answer_question(
 def report_question(
     attempt_id: UUID, body: ReportIn, db: DbSession, now: Now, user_id: CurrentUserId
 ) -> None:
-    """Báo lỗi câu hỏi của lượt này, trước hay sau khi trả lời đều được."""
     reports.report_question(db, user_id, attempt_id, body.reason, now)

@@ -11,6 +11,13 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
+from codekingdom.db.constants import (
+    CODE_LENGTH,
+    DIFFICULTY_LENGTH,
+    MODEL_VERSION_LENGTH,
+    SKILL_LENGTH,
+    TEMPLATE_KEY_LENGTH,
+)
 from codekingdom.db.models.base import Base
 
 
@@ -18,9 +25,9 @@ class Question(Base):
     __tablename__ = "questions"
 
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
-    skill: Mapped[str] = mapped_column(String(50), index=True)
-    kind: Mapped[str] = mapped_column(String(20))
-    difficulty: Mapped[str] = mapped_column(String(10))
+    skill: Mapped[str] = mapped_column(String(SKILL_LENGTH), index=True)
+    kind: Mapped[str] = mapped_column(String(CODE_LENGTH))
+    difficulty: Mapped[str] = mapped_column(String(DIFFICULTY_LENGTH))
     difficulty_rating: Mapped[float]
     prompt: Mapped[str] = mapped_column(Text)
     code: Mapped[str | None] = mapped_column(Text)
@@ -28,14 +35,12 @@ class Question(Base):
     options: Mapped[list[str] | None] = mapped_column(JSONB(none_as_null=True))
     correct_answer: Mapped[str] = mapped_column(Text)
     explanation: Mapped[str] = mapped_column(Text)
-    template_key: Mapped[str | None] = mapped_column(String(80))
+    template_key: Mapped[str | None] = mapped_column(String(TEMPLATE_KEY_LENGTH))
     source: Mapped[str | None] = mapped_column(Text)
     is_active: Mapped[bool] = mapped_column(default=True)
 
 
 class Review(Base):
-    """Một bug trong Sổ Sửa Bug: câu đã trả lời sai và ngày phải ôn lại."""
-
     __tablename__ = "reviews"
     __table_args__ = (
         UniqueConstraint("user_id", "question_id", name="uq_reviews_user_question"),
@@ -52,8 +57,6 @@ class Review(Base):
 
 
 class Attempt(Base):
-    """Một lượt hỏi. Tạo khi đưa câu hỏi, điền kết quả khi người chơi trả lời."""
-
     __tablename__ = "attempts"
     __table_args__ = (Index("ix_attempts_user_id_asked_at", "user_id", "asked_at"),)
 
@@ -72,15 +75,13 @@ class Attempt(Base):
     is_correct: Mapped[bool | None]
 
     # Phục vụ đánh giá model. Phải ghi từ lượt đầu tiên vì về sau không khôi phục được.
-    context: Mapped[str] = mapped_column(String(20))
+    context: Mapped[str] = mapped_column(String(CODE_LENGTH))
     is_random: Mapped[bool]
     predicted_p: Mapped[float | None]
-    model_version: Mapped[str | None] = mapped_column(String(40))
+    model_version: Mapped[str | None] = mapped_column(String(MODEL_VERSION_LENGTH))
 
 
 class QuestionReport(Base):
-    """Người chơi báo câu hỏi có vấn đề. Mỗi người một báo cáo cho mỗi câu, gửi lại thì ghi đè."""
-
     __tablename__ = "question_reports"
 
     user_id: Mapped[UUID] = mapped_column(

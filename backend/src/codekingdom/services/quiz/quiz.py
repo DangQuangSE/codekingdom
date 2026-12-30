@@ -1,5 +1,3 @@
-"""Vòng chơi ở Học Viện: nhận câu hỏi, trả lời, nhận thưởng."""
-
 import random
 from dataclasses import dataclass
 from datetime import datetime
@@ -10,14 +8,15 @@ from sqlalchemy.orm import Session
 
 from codekingdom.core.kingdom.buildings import gold_capacity
 from codekingdom.core.kingdom.gold import deposit
-from codekingdom.core.quiz.questions import AttemptContext, is_answer_correct
-from codekingdom.core.quiz.rewards import (
+from codekingdom.core.quiz.constants import (
+    ACADEMY_CONTEXTS,
     KNOWLEDGE_POINTS,
     PATCH_GOLD,
     PATCH_KNOWLEDGE,
-    Difficulty,
-    gold_reward,
 )
+from codekingdom.core.quiz.enums import AttemptContext, Difficulty, ReviewStatus
+from codekingdom.core.quiz.questions import is_answer_correct
+from codekingdom.core.quiz.rewards import gold_reward
 from codekingdom.db.models import Attempt, Kingdom, Question
 from codekingdom.services.errors import GameError
 from codekingdom.services.kingdom.challenges import ChallengeView, record_answer
@@ -30,15 +29,9 @@ from codekingdom.services.quiz.attempts import (
     load_candidates,
     new_attempt,
 )
-from codekingdom.services.quiz.reviews import (
-    ReviewResult,
-    ReviewStatus,
-    find_due_review,
-    record_review,
-)
+from codekingdom.services.quiz.constants import ALREADY_ANSWERED, ATTEMPT_NOT_FOUND
+from codekingdom.services.quiz.reviews import ReviewResult, find_due_review, record_review
 from codekingdom.services.skills.ratings import learn_from_answer
-
-ACADEMY_CONTEXTS = (AttemptContext.LEARN, AttemptContext.REVIEW)
 
 
 @dataclass(frozen=True)
@@ -62,9 +55,9 @@ class AnswerView:
 
 
 def next_question(db: Session, user_id: UUID, now: datetime, rng: random.Random) -> QuestionView:
-    """Trả lại câu đang dở, để không đổi câu liên tục nhằm né câu khó mà vẫn giữ combo."""
     # Khóa thành trì để bấm đúp không tạo hai lượt hỏi.
     lock_kingdom(db, user_id)
+    # Trả lại câu đang dở, để không đổi câu nhằm né câu khó mà vẫn giữ combo.
     view = find_pending(db, Attempt.user_id == user_id, Attempt.context.in_(ACADEMY_CONTEXTS))
     if view is None:
         view = _ask_due_review(db, user_id, now) or ask(
@@ -128,9 +121,9 @@ def _lock_attempt(db: Session, user_id: UUID, attempt_id: UUID) -> Attempt:
         .with_for_update()
     )
     if attempt is None:
-        raise GameError("ATTEMPT_NOT_FOUND", "Không tìm thấy câu hỏi này.")
+        raise GameError(*ATTEMPT_NOT_FOUND)
     if attempt.answered_at is not None:
-        raise GameError("ALREADY_ANSWERED", "Bạn đã trả lời câu này rồi.")
+        raise GameError(*ALREADY_ANSWERED)
     return attempt
 
 

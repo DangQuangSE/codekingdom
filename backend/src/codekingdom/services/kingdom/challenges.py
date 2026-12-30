@@ -1,22 +1,15 @@
-"""Chuỗi câu hỏi phải vượt qua để nâng Tòa Thị Chính."""
-
 import random
 from dataclasses import dataclass
 from datetime import datetime
-from enum import StrEnum
 from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from codekingdom.core.kingdom.buildings import (
-    CHALLENGE_PASS,
-    CHALLENGE_QUESTIONS,
-    Building,
-    passes_challenge,
-    upgrade_cost,
-)
-from codekingdom.core.quiz.questions import AttemptContext
+from codekingdom.core.kingdom.buildings import passes_challenge, upgrade_cost
+from codekingdom.core.kingdom.constants import CHALLENGE_PASS, CHALLENGE_QUESTIONS
+from codekingdom.core.kingdom.enums import Building, ChallengeStatus
+from codekingdom.core.quiz.enums import AttemptContext
 from codekingdom.db.models import Attempt, Challenge, Kingdom
 from codekingdom.services.kingdom.kingdoms import (
     find_open_challenge,
@@ -32,12 +25,6 @@ from codekingdom.services.quiz.attempts import (
     load_candidates,
     new_attempt,
 )
-
-
-class ChallengeStatus(StrEnum):
-    OPEN = "open"
-    PASSED = "passed"
-    FAILED = "failed"
 
 
 @dataclass(frozen=True)
@@ -58,7 +45,6 @@ class ChallengeTurn:
 def take_turn(
     db: Session, user_id: UUID, from_level: int, now: datetime, rng: random.Random
 ) -> ChallengeTurn:
-    """Mở thử thách mới, hoặc đưa câu tiếp theo của thử thách đang dở."""
     kingdom = lock_kingdom(db, user_id)
     challenge = find_open_challenge(db, user_id) or _open(db, kingdom, from_level, now)
     question = find_pending(db, Attempt.challenge_id == challenge.id)
@@ -77,7 +63,6 @@ def take_turn(
 def record_answer(
     db: Session, attempt: Attempt, kingdom: Kingdom, now: datetime
 ) -> ChallengeView | None:
-    """Gọi sau khi đã chấm. Trả None nếu lượt này không thuộc thử thách nào."""
     if attempt.challenge_id is None:
         return None
     challenge = db.get_one(Challenge, attempt.challenge_id)

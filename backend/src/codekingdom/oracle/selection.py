@@ -1,23 +1,20 @@
-"""Chọn câu hỏi vừa sức. Nhận danh sách câu đã lọc sẵn từ database."""
-
 import random
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from uuid import UUID
 
-from codekingdom.core.skills.skills import Skill
+from codekingdom.core.skills.enums import Skill
+from codekingdom.oracle.constants import (
+    PROBABILITY_DECIMALS,
+    RANDOM_SHARE,
+    REPEAT_GAP,
+    SHORTEST_GAP,
+    TARGET_PROBABILITY,
+    TEMPLATE_GAP,
+    WEAKEST_SKILL_SHARE,
+)
 from codekingdom.oracle.elo import Ratings, probability
-
-# Đủ khó để học, đủ dễ để không nản.
-TARGET_PROBABILITY = 0.7
-WEAKEST_SKILL_SHARE = 0.5
-# Các lượt ngẫu nhiên dùng để đánh giá model trên dữ liệu không bị lệch theo chính model đó.
-RANDOM_SHARE = 0.1
-
-REPEAT_GAP = timedelta(days=7)
-SHORTEST_GAP = timedelta(minutes=1)
-TEMPLATE_GAP = timedelta(days=1)
 
 
 @dataclass(frozen=True)
@@ -43,7 +40,6 @@ def choose_question(
     now: datetime,
     rng: random.Random,
 ) -> Choice:
-    """`skills` là trình độ của người chơi ở mọi kỹ năng có trong `candidates`."""
     allowed = _without_repeated_templates(candidates, now)
     if rng.random() < RANDOM_SHARE:
         chosen = rng.choice(_not_recent(allowed, now))
@@ -58,7 +54,6 @@ def choose_question(
 def choose_review(
     candidates: Sequence[Candidate], original: Candidate, skill: float, now: datetime
 ) -> Choice:
-    """Câu cùng kỹ năng, chưa gặp gần đây, có độ khó gần nhất với câu đã trả lời sai."""
     in_skill = [candidate for candidate in candidates if candidate.skill == original.skill]
     allowed = _not_recent(_without_repeated_templates(in_skill, now) or [original], now)
     chosen = min(allowed, key=lambda candidate: abs(candidate.difficulty - original.difficulty))
@@ -84,7 +79,9 @@ def _closest_to_target(
 ) -> Candidate:
     def distance(candidate: Candidate) -> float:
         # Làm tròn để các câu gần như bằng nhau được chọn ngẫu nhiên, không theo thứ tự ID.
-        return round(abs(_probability(candidate, skills) - TARGET_PROBABILITY), 3)
+        return round(
+            abs(_probability(candidate, skills) - TARGET_PROBABILITY), PROBABILITY_DECIMALS
+        )
 
     best = min(map(distance, candidates))
     return rng.choice([candidate for candidate in candidates if distance(candidate) == best])
@@ -97,13 +94,11 @@ def _probability(candidate: Candidate, skills: Mapping[Skill, float]) -> float:
 def _without_repeated_templates(
     candidates: Sequence[Candidate], now: datetime
 ) -> Sequence[Candidate]:
-    """Bỏ mọi biến thể của mẫu câu đã gặp trong ngày, trừ khi không còn câu nào khác."""
     used = {c.template_key for c in candidates if _is_within(c, TEMPLATE_GAP, now)} - {None}
     return [c for c in candidates if c.template_key not in used] or candidates
 
 
 def _not_recent(candidates: Sequence[Candidate], now: datetime) -> Sequence[Candidate]:
-    """Các câu chưa gặp trong 7 ngày. Hết câu thì rút ngắn dần khoảng này cho tới khi có câu."""
     gap = REPEAT_GAP
     while gap > SHORTEST_GAP:
         fresh = [candidate for candidate in candidates if not _is_within(candidate, gap, now)]

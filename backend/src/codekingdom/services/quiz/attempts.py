@@ -1,5 +1,3 @@
-"""Lượt hỏi: chọn câu, ghi vào `attempts`, và tìm lại câu đang dở."""
-
 import random
 from collections.abc import Collection
 from dataclasses import dataclass
@@ -9,17 +7,16 @@ from uuid import UUID
 from sqlalchemy import ColumnElement, func, select
 from sqlalchemy.orm import Session
 
-from codekingdom.core.quiz.questions import AttemptContext, QuestionKind
-from codekingdom.core.quiz.rewards import Difficulty
-from codekingdom.core.skills.skills import Skill
+from codekingdom.core.quiz.enums import AttemptContext, Difficulty, QuestionKind
+from codekingdom.core.skills.enums import Skill
 from codekingdom.db.models import Attempt, Question, Review
-from codekingdom.oracle.elo import MODEL_VERSION, guess_chance
+from codekingdom.oracle.constants import MODEL_VERSION
+from codekingdom.oracle.elo import guess_chance
 from codekingdom.oracle.selection import Candidate, Choice, choose_question, choose_review
 from codekingdom.services.errors import GameError
+from codekingdom.services.quiz.constants import MAX_CANDIDATES, NO_QUESTIONS
 from codekingdom.services.skills.ratings import load_skills
 from codekingdom.services.skills.skills import unlocked_skills
-
-MAX_CANDIDATES = 2000
 
 
 @dataclass(frozen=True)
@@ -71,7 +68,7 @@ def load_candidates(db: Session, user_id: UUID, excluded: Collection[UUID] = ())
         for question_id, skill, difficulty, has_options, key, asked_at in rows
     ]
     if not candidates:
-        raise GameError("NO_QUESTIONS", "Học Viện chưa có câu hỏi nào.")
+        raise GameError(*NO_QUESTIONS)
     # Thà hỏi lại câu cũ còn hơn để người chơi kẹt giữa chừng vì hết câu.
     return [c for c in candidates if c.question_id not in excluded] or candidates
 
@@ -79,13 +76,11 @@ def load_candidates(db: Session, user_id: UUID, excluded: Collection[UUID] = ())
 def ask(
     db: Session, attempt: Attempt, candidates: list[Candidate], rng: random.Random
 ) -> QuestionView:
-    """Chọn câu vừa sức cho `attempt`, vốn đã có người chơi, giờ hỏi và lý do hỏi."""
     skills = load_skills(db, attempt.user_id)
     return _save(db, attempt, choose_question(candidates, skills, attempt.asked_at, rng))
 
 
 def ask_review(db: Session, attempt: Attempt, review: Review) -> QuestionView:
-    """Hỏi một câu tương tự câu đã sai."""
     question = db.get_one(Question, review.question_id)
     skill = load_skills(db, attempt.user_id)[Skill(question.skill)]
     original = Candidate(

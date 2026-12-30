@@ -1,7 +1,7 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
-from codekingdom.core.skills.skills import Skill, Topic
-from codekingdom.oracle.strength import Strength
+from codekingdom.core.skills.enums import Skill, Topic
+from codekingdom.oracle.enums import Strength
 
 
 class SkillOut(BaseModel):
@@ -11,12 +11,12 @@ class SkillOut(BaseModel):
     topic: Topic
     is_unlocked: bool
     strength: Strength
-    rating: int | None = Field(description="null nếu chưa trả lời câu nào")
+    rating: int | None
     answered_count: int
 
 
 class SkillMapOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    unlock_cost: int = Field(description="Điểm Tri Thức để mở thêm một kỹ năng")
+    unlock_cost: int
     skills: list[SkillOut]

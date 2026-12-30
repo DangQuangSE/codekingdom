@@ -30,10 +30,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /**
-         * Start Guest Session
-         * @description Bắt đầu chơi thử. Đang có phiên thì giữ nguyên, để không mất tiến độ.
-         */
+        /** Start Guest Session */
         post: operations["start_guest_session_api_session_guest_post"];
         delete?: never;
         options?: never;
@@ -135,10 +132,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /**
-         * Take Challenge Turn
-         * @description Mở thử thách nâng Tòa Thị Chính, hoặc lấy câu tiếp theo của thử thách đang dở.
-         */
+        /** Take Challenge Turn */
         post: operations["take_challenge_turn_api_challenges_post"];
         delete?: never;
         options?: never;
@@ -155,10 +149,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /**
-         * Next Question
-         * @description Còn câu chưa trả lời thì trả lại đúng câu đó.
-         */
+        /** Next Question */
         post: operations["next_question_api_questions_next_post"];
         delete?: never;
         options?: never;
@@ -192,10 +183,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /**
-         * Report Question
-         * @description Báo lỗi câu hỏi của lượt này, trước hay sau khi trả lời đều được.
-         */
+        /** Report Question */
         post: operations["report_question_api_attempts__attempt_id__report_post"];
         delete?: never;
         options?: never;
@@ -244,10 +232,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /**
-         * Get Reviews
-         * @description Sổ Sửa Bug: các câu chưa vá, câu đến hạn đứng trước.
-         */
+        /** Get Reviews */
         get: operations["get_reviews_api_reviews_get"];
         put?: never;
         post?: never;
@@ -293,23 +278,17 @@ export interface components {
             explanation: string;
             /** Gold Earned */
             gold_earned: number;
-            /**
-             * Gold Lost
-             * @description Phần thưởng bị mất vì Kho Báu đầy
-             */
+            /** Gold Lost */
             gold_lost: number;
             /** Knowledge Earned */
             knowledge_earned: number;
             /** Combo */
             combo: number;
-            /** @description null nếu câu này không thuộc thử thách */
             challenge: components["schemas"]["ChallengeOut"] | null;
-            /** @description null nếu Sổ Sửa Bug không đổi */
             review: components["schemas"]["ReviewResultOut"] | null;
         };
         /**
          * AttemptContext
-         * @description Vì sao người chơi gặp câu này.
          * @enum {string}
          */
         AttemptContext: "learn" | "review" | "challenge" | "boss";
@@ -350,10 +329,7 @@ export interface components {
             progress: components["schemas"]["ChallengeOut"];
             question: components["schemas"]["QuestionOut"];
         };
-        /**
-         * CredentialsIn
-         * @description Chỉ chặn chuỗi quá dài. Quy định về tên và mật khẩu nằm ở `core/credentials.py`.
-         */
+        /** CredentialsIn */
         CredentialsIn: {
             /** Username */
             username: string;
@@ -410,10 +386,7 @@ export interface components {
          * @enum {string}
          */
         QuestionKind: "knowledge" | "output";
-        /**
-         * QuestionOut
-         * @description Không thêm đáp án hay lời giải thích vào đây: người chơi đọc được toàn bộ JSON này.
-         */
+        /** QuestionOut */
         QuestionOut: {
             /**
              * Attempt Id
@@ -428,10 +401,7 @@ export interface components {
             prompt: string;
             /** Code */
             code: string | null;
-            /**
-             * Options
-             * @description null nghĩa là người chơi tự gõ đáp án
-             */
+            /** Options */
             options: string[] | null;
         };
         /** ReportIn */
@@ -452,10 +422,7 @@ export interface components {
             prompt: string;
             /** Code */
             code: string | null;
-            /**
-             * Passed
-             * @description Số lần ôn đúng liên tiếp
-             */
+            /** Passed */
             passed: number;
             /**
              * Due At
@@ -468,10 +435,7 @@ export interface components {
         /** ReviewResultOut */
         ReviewResultOut: {
             status: components["schemas"]["ReviewStatus"];
-            /**
-             * Due At
-             * @description null nếu bug đã vá
-             */
+            /** Due At */
             due_at: string | null;
         };
         /**
@@ -481,10 +445,7 @@ export interface components {
         ReviewStatus: "opened" | "advanced" | "restarted" | "patched";
         /** SessionOut */
         SessionOut: {
-            /**
-             * Username
-             * @description null nghĩa là đang chơi thử
-             */
+            /** Username */
             username: string | null;
         };
         /**
@@ -494,10 +455,7 @@ export interface components {
         Skill: "python_types" | "python_functions" | "python_classes" | "python_iterators" | "sql_join" | "sql_group_by" | "sql_null" | "sql_window";
         /** SkillMapOut */
         SkillMapOut: {
-            /**
-             * Unlock Cost
-             * @description Điểm Tri Thức để mở thêm một kỹ năng
-             */
+            /** Unlock Cost */
             unlock_cost: number;
             /** Skills */
             skills: components["schemas"]["SkillOut"][];
@@ -509,10 +467,7 @@ export interface components {
             /** Is Unlocked */
             is_unlocked: boolean;
             strength: components["schemas"]["Strength"];
-            /**
-             * Rating
-             * @description null nếu chưa trả lời câu nào
-             */
+            /** Rating */
             rating: number | null;
             /** Answered Count */
             answered_count: number;

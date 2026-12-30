@@ -1,15 +1,11 @@
-"""Lịch ôn của Sổ Sửa Bug: đúng cả ba lần, cách nhau 1, 3 và 7 ngày, thì bug được vá."""
-
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime
 
-REVIEW_GAPS = (timedelta(days=1), timedelta(days=3), timedelta(days=7))
+from codekingdom.core.quiz.constants import REVIEW_GAPS
 
 
 @dataclass(frozen=True)
 class ReviewPlan:
-    """`passed` là số lần ôn đúng liên tiếp. `due_at` là None khi bug đã vá."""
-
     passed: int
     due_at: datetime | None
 

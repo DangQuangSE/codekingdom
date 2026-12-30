@@ -5,11 +5,14 @@ from uuid import UUID
 from sqlalchemy import Select, select
 from sqlalchemy.orm import Session
 
-from codekingdom.core.skills.skills import TOPIC_OF, UNLOCK_COST, Skill, Topic
+from codekingdom.core.skills.constants import TOPIC_OF, UNLOCK_COST
+from codekingdom.core.skills.enums import Skill, Topic
 from codekingdom.db.models import UserSkill
-from codekingdom.oracle.strength import Strength, strength_of
+from codekingdom.oracle.enums import Strength
+from codekingdom.oracle.strength import strength_of
 from codekingdom.services.errors import GameError
 from codekingdom.services.kingdom.kingdoms import lock_kingdom
+from codekingdom.services.skills.constants import NOT_ENOUGH_KNOWLEDGE, SKILL_ALREADY_UNLOCKED
 
 
 @dataclass(frozen=True)
@@ -29,7 +32,6 @@ class SkillMapView:
 
 
 def unlocked_skills(user_id: UUID) -> Select[str]:
-    """Câu truy vấn con, để nơi gọi lọc ngay trong database."""
     return select(UserSkill.skill).where(UserSkill.user_id == user_id)
 
 
@@ -45,9 +47,9 @@ def view_skills(db: Session, user_id: UUID) -> SkillMapView:
 def unlock_skill(db: Session, user_id: UUID, skill: Skill, now: datetime) -> SkillMapView:
     kingdom = lock_kingdom(db, user_id)
     if db.get(UserSkill, (user_id, skill)) is not None:
-        raise GameError("SKILL_ALREADY_UNLOCKED", "Bạn đã mở kỹ năng này rồi.")
+        raise GameError(*SKILL_ALREADY_UNLOCKED)
     if kingdom.knowledge_points < UNLOCK_COST:
-        raise GameError("NOT_ENOUGH_KNOWLEDGE", "Không đủ Điểm Tri Thức để mở kỹ năng.")
+        raise GameError(*NOT_ENOUGH_KNOWLEDGE)
     kingdom.knowledge_points -= UNLOCK_COST
     db.add(UserSkill(user_id=user_id, skill=skill, unlocked_at=now))
     db.flush()

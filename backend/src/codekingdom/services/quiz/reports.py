@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from codekingdom.db.models import Attempt, QuestionReport
 from codekingdom.services.errors import GameError
+from codekingdom.services.quiz.constants import ATTEMPT_NOT_FOUND
 
 
 def report_question(
@@ -16,7 +17,7 @@ def report_question(
         select(Attempt.question_id).where(Attempt.id == attempt_id, Attempt.user_id == user_id)
     )
     if question_id is None:
-        raise GameError("ATTEMPT_NOT_FOUND", "Không tìm thấy câu hỏi này.")
+        raise GameError(*ATTEMPT_NOT_FOUND)
     report = insert(QuestionReport).values(
         user_id=user_id, question_id=question_id, reason=reason, reported_at=now
     )

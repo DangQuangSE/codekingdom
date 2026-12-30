@@ -6,15 +6,22 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from codekingdom.core.kingdom.buildings import (
-    Building,
     gold_capacity,
     gold_rate_per_hour,
     is_level_capped,
     upgrade_cost,
 )
+from codekingdom.core.kingdom.enums import Building
 from codekingdom.core.kingdom.gold import GoldState, settle
 from codekingdom.db.models import Challenge, Kingdom
 from codekingdom.services.errors import GameError
+from codekingdom.services.kingdom.constants import (
+    CHALLENGE_OPEN,
+    CHALLENGE_REQUIRED,
+    LEVEL_CAPPED,
+    LEVEL_CHANGED,
+    NOT_ENOUGH_GOLD,
+)
 
 
 @dataclass(frozen=True)
@@ -44,17 +51,16 @@ def view_kingdom(db: Session, user_id: UUID, now: datetime) -> KingdomView:
 def upgrade_building(
     db: Session, user_id: UUID, building: Building, from_level: int, now: datetime
 ) -> KingdomView:
-    """`from_level` là cấp người chơi đang thấy, để bấm đúp không nâng hai cấp."""
     kingdom = lock_kingdom(db, user_id)
     level = _level(kingdom, building)
 
     require_same_level(level, from_level)
     if building is Building.TOWN_HALL:
-        raise GameError("CHALLENGE_REQUIRED", "Cần vượt qua chuỗi câu hỏi để nâng Tòa Thị Chính.")
+        raise GameError(*CHALLENGE_REQUIRED)
     if is_level_capped(building, level, kingdom.town_hall_level):
-        raise GameError("LEVEL_CAPPED", "Hãy nâng cấp Tòa Thị Chính trước.")
+        raise GameError(*LEVEL_CAPPED)
     if find_open_challenge(db, user_id):
-        raise GameError("CHALLENGE_OPEN", "Hãy hoàn thành thử thách Tòa Thị Chính trước.")
+        raise GameError(*CHALLENGE_OPEN)
     require_gold(kingdom, upgrade_cost(building, level), now)
 
     pay_and_level_up(kingdom, building, now)
@@ -71,12 +77,12 @@ def find_open_challenge(db: Session, user_id: UUID) -> Challenge | None:
 
 def require_same_level(level: int, from_level: int) -> None:
     if level != from_level:
-        raise GameError("LEVEL_CHANGED", "Công trình đã đổi cấp, hãy xem lại rồi thử lại.")
+        raise GameError(*LEVEL_CHANGED)
 
 
 def require_gold(kingdom: Kingdom, cost: int, now: datetime) -> None:
     if settled_gold(kingdom, now).gold < cost:
-        raise GameError("NOT_ENOUGH_GOLD", "Không đủ vàng để nâng cấp.")
+        raise GameError(*NOT_ENOUGH_GOLD)
 
 
 def pay_and_level_up(kingdom: Kingdom, building: Building, now: datetime) -> None:

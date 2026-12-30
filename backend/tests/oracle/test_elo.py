@@ -1,14 +1,8 @@
 import pytest
 
-from codekingdom.core.quiz.rewards import Difficulty
-from codekingdom.oracle.elo import (
-    STARTING_DIFFICULTY,
-    Ratings,
-    guess_chance,
-    probability,
-    starting_skill,
-    update,
-)
+from codekingdom.core.quiz.enums import Difficulty
+from codekingdom.oracle.constants import STARTING_DIFFICULTY
+from codekingdom.oracle.elo import Ratings, guess_chance, probability, starting_skill, update
 
 
 def test_equal_ratings_mean_even_odds_plus_guessing():

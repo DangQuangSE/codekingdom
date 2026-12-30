@@ -1,17 +1,12 @@
 from fastapi import APIRouter, Response
 
-from codekingdom.api.deps import (
-    SESSION_COOKIE,
-    CurrentUserId,
-    DbSession,
-    Now,
-    OptionalUserId,
-    SessionToken,
-)
+from codekingdom.api.constants import SESSION_COOKIE
+from codekingdom.api.deps import CurrentUserId, DbSession, Now, OptionalUserId, SessionToken
 from codekingdom.api.schemas.accounts import CredentialsIn, SessionOut
 from codekingdom.api.schemas.common import ErrorOut
 from codekingdom.core.accounts.credentials import Credentials
 from codekingdom.services.accounts import accounts
+from codekingdom.services.accounts.constants import SESSION_LIFETIME
 from codekingdom.settings import get_settings
 
 router = APIRouter(tags=["session"])
@@ -26,7 +21,6 @@ def get_current_session(db: DbSession, user_id: CurrentUserId) -> SessionOut:
 def start_guest_session(
     response: Response, db: DbSession, now: Now, user_id: OptionalUserId
 ) -> None:
-    """Bắt đầu chơi thử. Đang có phiên thì giữ nguyên, để không mất tiến độ."""
     if user_id is None:
         _set_session_cookie(response, accounts.start_guest(db, now))
 
@@ -68,7 +62,7 @@ def _set_session_cookie(response: Response, token: str) -> None:
     response.set_cookie(
         SESSION_COOKIE,
         token,
-        max_age=int(accounts.SESSION_LIFETIME.total_seconds()),
+        max_age=int(SESSION_LIFETIME.total_seconds()),
         httponly=True,
         samesite="lax",
         secure=get_settings().cookie_secure,

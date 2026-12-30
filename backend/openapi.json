@@ -52,7 +52,6 @@
           "session"
         ],
         "summary": "Start Guest Session",
-        "description": "Bắt đầu chơi thử. Đang có phiên thì giữ nguyên, để không mất tiến độ.",
         "operationId": "start_guest_session_api_session_guest_post",
         "responses": {
           "204": {
@@ -321,7 +320,6 @@
           "kingdom"
         ],
         "summary": "Take Challenge Turn",
-        "description": "Mở thử thách nâng Tòa Thị Chính, hoặc lấy câu tiếp theo của thử thách đang dở.",
         "operationId": "take_challenge_turn_api_challenges_post",
         "requestBody": {
           "content": {
@@ -383,7 +381,6 @@
           "quiz"
         ],
         "summary": "Next Question",
-        "description": "Còn câu chưa trả lời thì trả lại đúng câu đó.",
         "operationId": "next_question_api_questions_next_post",
         "responses": {
           "200": {
@@ -518,7 +515,6 @@
           "quiz"
         ],
         "summary": "Report Question",
-        "description": "Báo lỗi câu hỏi của lượt này, trước hay sau khi trả lời đều được.",
         "operationId": "report_question_api_attempts__attempt_id__report_post",
         "parameters": [
           {
@@ -697,7 +693,6 @@
           "reviews"
         ],
         "summary": "Get Reviews",
-        "description": "Sổ Sửa Bug: các câu chưa vá, câu đến hạn đứng trước.",
         "operationId": "get_reviews_api_reviews_get",
         "responses": {
           "200": {
@@ -795,8 +790,7 @@
           },
           "gold_lost": {
             "type": "integer",
-            "title": "Gold Lost",
-            "description": "Phần thưởng bị mất vì Kho Báu đầy"
+            "title": "Gold Lost"
           },
           "knowledge_earned": {
             "type": "integer",
@@ -814,8 +808,7 @@
               {
                 "type": "null"
               }
-            ],
-            "description": "null nếu câu này không thuộc thử thách"
+            ]
           },
           "review": {
             "anyOf": [
@@ -825,8 +818,7 @@
               {
                 "type": "null"
               }
-            ],
-            "description": "null nếu Sổ Sửa Bug không đổi"
+            ]
           }
         },
         "type": "object",
@@ -851,8 +843,7 @@
           "challenge",
           "boss"
         ],
-        "title": "AttemptContext",
-        "description": "Vì sao người chơi gặp câu này."
+        "title": "AttemptContext"
       },
       "Building": {
         "type": "string",
@@ -965,8 +956,7 @@
           "username",
           "password"
         ],
-        "title": "CredentialsIn",
-        "description": "Chỉ chặn chuỗi quá dài. Quy định về tên và mật khẩu nằm ở `core/credentials.py`."
+        "title": "CredentialsIn"
       },
       "Difficulty": {
         "type": "string",
@@ -1139,8 +1129,7 @@
                 "type": "null"
               }
             ],
-            "title": "Options",
-            "description": "null nghĩa là người chơi tự gõ đáp án"
+            "title": "Options"
           }
         },
         "type": "object",
@@ -1154,8 +1143,7 @@
           "code",
           "options"
         ],
-        "title": "QuestionOut",
-        "description": "Không thêm đáp án hay lời giải thích vào đây: người chơi đọc được toàn bộ JSON này."
+        "title": "QuestionOut"
       },
       "ReportIn": {
         "properties": {
@@ -1202,8 +1190,7 @@
           },
           "passed": {
             "type": "integer",
-            "title": "Passed",
-            "description": "Số lần ôn đúng liên tiếp"
+            "title": "Passed"
           },
           "due_at": {
             "type": "string",
@@ -1243,8 +1230,7 @@
                 "type": "null"
               }
             ],
-            "title": "Due At",
-            "description": "null nếu bug đã vá"
+            "title": "Due At"
           }
         },
         "type": "object",
@@ -1275,8 +1261,7 @@
                 "type": "null"
               }
             ],
-            "title": "Username",
-            "description": "null nghĩa là đang chơi thử"
+            "title": "Username"
           }
         },
         "type": "object",
@@ -1303,8 +1288,7 @@
         "properties": {
           "unlock_cost": {
             "type": "integer",
-            "title": "Unlock Cost",
-            "description": "Điểm Tri Thức để mở thêm một kỹ năng"
+            "title": "Unlock Cost"
           },
           "skills": {
             "items": {
@@ -1345,8 +1329,7 @@
                 "type": "null"
               }
             ],
-            "title": "Rating",
-            "description": "null nếu chưa trả lời câu nào"
+            "title": "Rating"
           },
           "answered_count": {
             "type": "integer",

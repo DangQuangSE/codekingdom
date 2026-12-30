@@ -1,26 +1,16 @@
-"""Sổ Sửa Bug: câu trả lời sai được hẹn ôn lại bằng một câu tương tự."""
-
 from dataclasses import dataclass
 from datetime import datetime
-from enum import StrEnum
 from uuid import UUID
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from codekingdom.core.quiz.reviews import REVIEW_GAPS, ReviewPlan, first_plan, next_plan
-from codekingdom.core.quiz.rewards import Difficulty
-from codekingdom.core.skills.skills import Skill
+from codekingdom.core.quiz.constants import REVIEW_GAPS
+from codekingdom.core.quiz.enums import Difficulty, ReviewStatus
+from codekingdom.core.quiz.reviews import ReviewPlan, first_plan, next_plan
+from codekingdom.core.skills.enums import Skill
 from codekingdom.db.models import Attempt, Question, Review
-
-MAX_SHOWN = 50
-
-
-class ReviewStatus(StrEnum):
-    OPENED = "opened"
-    ADVANCED = "advanced"
-    RESTARTED = "restarted"
-    PATCHED = "patched"
+from codekingdom.services.quiz.constants import MAX_SHOWN_REVIEWS
 
 
 @dataclass(frozen=True)
@@ -61,7 +51,6 @@ def find_due_review(db: Session, user_id: UUID, now: datetime) -> Review | None:
 def record_review(
     db: Session, attempt: Attempt, is_correct: bool, now: datetime
 ) -> ReviewResult | None:
-    """Trả None nếu câu trả lời này không làm Sổ Sửa Bug thay đổi."""
     if attempt.review_id is not None:
         review = db.get_one(Review, attempt.review_id)
         plan = next_plan(review.passed, is_correct, now)
@@ -87,7 +76,7 @@ def view_notebook(db: Session, user_id: UUID, now: datetime) -> NotebookView:
         .join(Question, Question.id == Review.question_id)
         .where(*is_open)
         .order_by(Review.due_at, Review.id)
-        .limit(MAX_SHOWN)
+        .limit(MAX_SHOWN_REVIEWS)
     )
     return NotebookView(
         due_count=due_count,
@@ -102,7 +91,6 @@ def view_notebook(db: Session, user_id: UUID, now: datetime) -> NotebookView:
 
 
 def _find_or_add(db: Session, attempt: Attempt) -> Review:
-    """Sai lại một câu đã có trong sổ thì hẹn lại từ đầu, không ghi thành hai bug."""
     review = db.scalar(
         select(Review).where(
             Review.user_id == attempt.user_id, Review.question_id == attempt.question_id

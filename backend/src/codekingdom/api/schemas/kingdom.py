@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict, Field
 
-from codekingdom.core.kingdom.buildings import Building
+from codekingdom.core.kingdom.enums import Building
 
 
 class BuildingOut(BaseModel):

@@ -1,7 +1,5 @@
-"""Nạp câu hỏi đã duyệt vào database: python -m codekingdom.services.content.question_bank"""
-
 import sys
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from sqlalchemy import select
@@ -9,14 +7,18 @@ from sqlalchemy.orm import Session
 
 from codekingdom.db.models import Question
 from codekingdom.db.session import get_engine
-from codekingdom.oracle.elo import STARTING_DIFFICULTY
+from codekingdom.oracle.constants import STARTING_DIFFICULTY
+from codekingdom.services.content.constants import (
+    CONTENT_FOLDER,
+    CONTENT_PATTERN,
+    NO_FILES,
+    SYNC_SUMMARY,
+)
 from codekingdom.services.content.question_records import (
     InvalidQuestionsError,
     QuestionRecord,
     parse_questions,
 )
-
-CONTENT = Path("content/questions")
 
 
 @dataclass(frozen=True)
@@ -27,10 +29,6 @@ class SyncResult:
 
 
 def sync_questions(db: Session, records: list[QuestionRecord]) -> SyncResult:
-    """Đưa bảng `questions` về đúng nội dung các file.
-
-    Câu không còn trong file thì ngừng hỏi chứ không xóa, vì lượt trả lời cũ vẫn trỏ tới nó.
-    """
     existing = {question.id: question for question in db.scalars(select(Question))}
     added = 0
     for record in records:
@@ -41,6 +39,7 @@ def sync_questions(db: Session, records: list[QuestionRecord]) -> SyncResult:
             added += 1
         _copy(record, question)
 
+    # Ngừng hỏi chứ không xóa, vì lượt trả lời cũ vẫn trỏ tới câu này.
     retired = [question for question in existing.values() if question.is_active]
     for question in retired:
         question.is_active = False
@@ -66,14 +65,16 @@ def _copy(record: QuestionRecord, question: Question) -> None:
 
 
 def read_content(folder: Path) -> dict[str, str]:
-    return {path.name: path.read_text(encoding="utf-8") for path in sorted(folder.glob("*.jsonl"))}
+    return {
+        path.name: path.read_text(encoding="utf-8") for path in sorted(folder.glob(CONTENT_PATTERN))
+    }
 
 
 def main() -> int:
-    files = read_content(CONTENT)
+    files = read_content(CONTENT_FOLDER)
     if not files:
         # Không có file mà vẫn chạy tiếp thì mọi câu hỏi sẽ bị gỡ.
-        sys.stderr.write(f"Không thấy file .jsonl nào trong {CONTENT.resolve()}\n")
+        sys.stderr.write(NO_FILES.format(folder=CONTENT_FOLDER.resolve()))
         return 1
     try:
         records = parse_questions(files)
@@ -82,7 +83,7 @@ def main() -> int:
         return 1
     with Session(get_engine()) as db:
         result = sync_questions(db, records)
-    sys.stdout.write(f"Thêm {result.added}, cập nhật {result.updated}, gỡ {result.retired} câu.\n")
+    sys.stdout.write(SYNC_SUMMARY.format(**asdict(result)))
     return 0
 
 

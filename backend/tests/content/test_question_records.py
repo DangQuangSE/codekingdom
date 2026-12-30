@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from codekingdom.core.skills.skills import Skill
+from codekingdom.core.skills.enums import Skill
 from codekingdom.services.content.question_bank import read_content
 from codekingdom.services.content.question_records import InvalidQuestionsError, parse_questions
 

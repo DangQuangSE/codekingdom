@@ -1,18 +1,5 @@
-"""Diễn giải điểm Elo thành lời cho người chơi."""
-
-from enum import StrEnum
-
-# Ít câu quá thì điểm còn dao động mạnh, chưa nên kết luận.
-MIN_ANSWERS = 5
-WEAK_BELOW = 1150
-STRONG_FROM = 1300
-
-
-class Strength(StrEnum):
-    UNKNOWN = "unknown"
-    WEAK = "weak"
-    AVERAGE = "average"
-    STRONG = "strong"
+from codekingdom.oracle.constants import MIN_ANSWERS, STRONG_FROM, WEAK_BELOW
+from codekingdom.oracle.enums import Strength
 
 
 def strength_of(rating: float | None, answered_count: int) -> Strength:

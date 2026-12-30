@@ -35,8 +35,6 @@ class Kingdom(Base):
 
 
 class Challenge(Base):
-    """Một lần thử nâng Tòa Thị Chính. Mỗi người chỉ có một lần đang dở."""
-
     __tablename__ = "challenges"
     __table_args__ = (
         Index(

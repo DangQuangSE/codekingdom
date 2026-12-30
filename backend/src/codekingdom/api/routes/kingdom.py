@@ -4,7 +4,7 @@ from codekingdom.api.deps import CurrentUserId, DbSession, Now, Rng
 from codekingdom.api.schemas.challenges import ChallengeTurnOut
 from codekingdom.api.schemas.common import ErrorOut
 from codekingdom.api.schemas.kingdom import KingdomOut, UpgradeIn
-from codekingdom.core.kingdom.buildings import Building
+from codekingdom.core.kingdom.enums import Building
 from codekingdom.services.kingdom import challenges, kingdoms
 
 router = APIRouter(tags=["kingdom"], responses={401: {"model": ErrorOut}})
@@ -28,5 +28,4 @@ def upgrade_building(
 def take_challenge_turn(
     body: UpgradeIn, db: DbSession, now: Now, rng: Rng, user_id: CurrentUserId
 ) -> challenges.ChallengeTurn:
-    """Mở thử thách nâng Tòa Thị Chính, hoặc lấy câu tiếp theo của thử thách đang dở."""
     return challenges.take_turn(db, user_id, body.from_level, now, rng)

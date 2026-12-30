@@ -1,20 +1,28 @@
-"""Khuôn dạng của một dòng trong `content/questions/*.jsonl`."""
-
 from typing import Self
 from uuid import NAMESPACE_URL, UUID, uuid5
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 from pydantic_core import ErrorDetails
 
-from codekingdom.core.quiz.questions import CHOICE_COUNT, QuestionKind
-from codekingdom.core.quiz.rewards import Difficulty
-from codekingdom.core.skills.skills import Skill
+from codekingdom.core.quiz.constants import CHOICE_COUNT
+from codekingdom.core.quiz.enums import Difficulty, QuestionKind
+from codekingdom.core.skills.enums import Skill
+from codekingdom.services.content.constants import (
+    ANSWER_NOT_IN_OPTIONS,
+    CODE_REQUIRED,
+    DUPLICATE_KEY,
+    ID_NAMESPACE,
+    KEY_PATTERN,
+    MAX_KEY_LENGTH,
+    OPTIONS_REQUIRED,
+    WRONG_OPTION_COUNT,
+)
 
 
 class QuestionRecord(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    key: str = Field(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", max_length=80)
+    key: str = Field(pattern=KEY_PATTERN, max_length=MAX_KEY_LENGTH)
     skill: Skill
     kind: QuestionKind
     difficulty: Difficulty
@@ -23,26 +31,26 @@ class QuestionRecord(BaseModel):
     options: list[str] | None = None
     correct_answer: str = Field(min_length=1)
     explanation: str = Field(min_length=1)
-    template_key: str | None = Field(default=None, max_length=80)
+    template_key: str | None = Field(default=None, max_length=MAX_KEY_LENGTH)
     source: str | None = None
 
     @property
     def question_id(self) -> UUID:
-        """Sinh từ `key`, nên nạp lại file không tạo câu trùng và không làm mất lượt trả lời cũ."""
-        return uuid5(NAMESPACE_URL, f"codekingdom/questions/{self.key}")
+        # Sinh từ `key`, nên nạp lại file không tạo câu trùng.
+        return uuid5(NAMESPACE_URL, f"{ID_NAMESPACE}/{self.key}")
 
     @model_validator(mode="after")
     def check_answer_can_be_given(self) -> Self:
         if self.kind is QuestionKind.OUTPUT and not self.code:
-            raise ValueError("câu đoán output phải có code")
+            raise ValueError(CODE_REQUIRED)
         if self.options is None:
             if self.kind is QuestionKind.KNOWLEDGE:
-                raise ValueError("câu kiến thức phải có lựa chọn, vì không chấm được câu tự gõ")
+                raise ValueError(OPTIONS_REQUIRED)
             return self
         if len(set(self.options)) != CHOICE_COUNT or len(self.options) != CHOICE_COUNT:
-            raise ValueError(f"cần đúng {CHOICE_COUNT} lựa chọn khác nhau")
+            raise ValueError(WRONG_OPTION_COUNT)
         if self.correct_answer not in self.options:
-            raise ValueError("đáp án không nằm trong các lựa chọn")
+            raise ValueError(ANSWER_NOT_IN_OPTIONS)
         return self
 
 
@@ -53,7 +61,6 @@ class InvalidQuestionsError(Exception):
 
 
 def parse_questions(files: dict[str, str]) -> list[QuestionRecord]:
-    """Đọc hết rồi mới báo, để người soạn sửa mọi lỗi trong một lần. `files` là tên -> nội dung."""
     records: dict[str, QuestionRecord] = {}
     problems: list[str] = []
     for name, content in files.items():
@@ -66,7 +73,7 @@ def parse_questions(files: dict[str, str]) -> list[QuestionRecord]:
                 problems += [f"{name}:{number}: {_describe(detail)}" for detail in error.errors()]
                 continue
             if record.key in records:
-                problems.append(f"{name}:{number}: trùng key {record.key}")
+                problems.append(f"{name}:{number}: {DUPLICATE_KEY.format(key=record.key)}")
             records[record.key] = record
     if problems:
         raise InvalidQuestionsError(problems)

@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ConfigDict
 
 from codekingdom.api.schemas.questions import QuestionOut
-from codekingdom.services.kingdom.challenges import ChallengeStatus
+from codekingdom.core.kingdom.enums import ChallengeStatus
 
 
 class ChallengeOut(BaseModel):

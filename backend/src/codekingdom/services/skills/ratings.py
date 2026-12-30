@@ -1,17 +1,15 @@
-"""Trình độ của người chơi theo từng kỹ năng, và độ khó của từng câu hỏi."""
-
 from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from codekingdom.core.skills.skills import TOPIC_OF, Skill
+from codekingdom.core.skills.constants import TOPIC_OF
+from codekingdom.core.skills.enums import Skill
 from codekingdom.db.models import Question, UserSkill
 from codekingdom.oracle.elo import Ratings, guess_chance, starting_skill, update
 
 
 def load_skills(db: Session, user_id: UUID) -> dict[Skill, float]:
-    """Trình độ ở mọi kỹ năng đã mở. Kỹ năng chưa trả lời câu nào thì lấy giá trị đoán."""
     rows = db.scalars(select(UserSkill).where(UserSkill.user_id == user_id)).all()
     known = {Skill(row.skill): row.rating for row in rows if row.rating is not None}
     return {
@@ -20,7 +18,6 @@ def load_skills(db: Session, user_id: UUID) -> dict[Skill, float]:
 
 
 def learn_from_answer(db: Session, user_id: UUID, question: Question, is_correct: bool) -> None:
-    """Gọi khi đang giữ khóa `kingdoms`, nên không có lượt nào khác của người này chen vào."""
     skill = Skill(question.skill)
     before = Ratings(load_skills(db, user_id)[skill], question.difficulty_rating)
     after = update(before, guess_chance(question.options is not None), is_correct)

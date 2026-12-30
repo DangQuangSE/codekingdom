@@ -1,15 +1,16 @@
 from pydantic import BaseModel, ConfigDict, Field
 
+from codekingdom.api.constants import MAX_ANSWER_LENGTH, MAX_REPORT_LENGTH, MIN_REPORT_LENGTH
 from codekingdom.api.schemas.challenges import ChallengeOut
 from codekingdom.api.schemas.reviews import ReviewResultOut
 
 
 class AnswerIn(BaseModel):
-    answer: str = Field(max_length=2000)
+    answer: str = Field(max_length=MAX_ANSWER_LENGTH)
 
 
 class ReportIn(BaseModel):
-    reason: str = Field(min_length=5, max_length=1000)
+    reason: str = Field(min_length=MIN_REPORT_LENGTH, max_length=MAX_REPORT_LENGTH)
 
 
 class AnswerOut(BaseModel):
@@ -19,8 +20,8 @@ class AnswerOut(BaseModel):
     correct_answer: str
     explanation: str
     gold_earned: int
-    gold_lost: int = Field(description="Phần thưởng bị mất vì Kho Báu đầy")
+    gold_lost: int
     knowledge_earned: int
     combo: int
-    challenge: ChallengeOut | None = Field(description="null nếu câu này không thuộc thử thách")
-    review: ReviewResultOut | None = Field(description="null nếu Sổ Sửa Bug không đổi")
+    challenge: ChallengeOut | None
+    review: ReviewResultOut | None

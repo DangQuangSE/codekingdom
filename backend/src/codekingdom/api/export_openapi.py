@@ -1,5 +1,3 @@
-"""Ghi hợp đồng API ra backend/openapi.json: python -m codekingdom.api.export_openapi"""
-
 import json
 from pathlib import Path
 
