@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 from generator.llm.client import LocalModel, Question
 from pydantic import BaseModel, ValidationError
@@ -25,6 +27,14 @@ def test_the_reply_has_the_asked_shape(server):
     assert sent["format"] == Sum.model_json_schema()
     assert sent["options"]["seed"] == 7
     assert sent["think"] is False
+
+
+def test_only_a_thinking_model_may_write_a_long_reply(server):
+    server.reply = reply('{"total": 2}')
+    ask(server)
+    LocalModel(server.url).ask(replace(QUESTION, can_think=True), Sum)
+    short, long = (sent["options"]["num_predict"] for sent in server.received)
+    assert short < long
 
 
 def test_a_reply_of_another_shape_is_refused(server):

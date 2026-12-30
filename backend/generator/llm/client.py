@@ -7,7 +7,8 @@ from generator.llm.constants import (
     CHAT_URL,
     CONTEXT_TOKENS,
     FINISHED,
-    MAX_REPLY_TOKENS,
+    MAX_SHORT_TOKENS,
+    MAX_THINKING_TOKENS,
     MODEL,
     UNFINISHED_REPLY,
 )
@@ -58,7 +59,7 @@ class LocalModel:
                 "seed": question.seed,
                 "temperature": question.temperature,
                 "num_ctx": CONTEXT_TOKENS,
-                "num_predict": MAX_REPLY_TOKENS,
+                "num_predict": MAX_THINKING_TOKENS if question.can_think else MAX_SHORT_TOKENS,
             },
         }
         return post(self._url, body)
