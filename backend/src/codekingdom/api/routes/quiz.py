@@ -3,8 +3,8 @@ from uuid import UUID
 from fastapi import APIRouter
 
 from codekingdom.api.deps import CurrentUserId, DbSession, Now, Rng
-from codekingdom.api.schemas import AnswerIn, AnswerOut, ErrorOut, QuestionOut
-from codekingdom.services import quiz
+from codekingdom.api.schemas import AnswerIn, AnswerOut, ErrorOut, QuestionOut, ReportIn
+from codekingdom.services import quiz, reports
 from codekingdom.services.attempts import QuestionView
 
 router = APIRouter(tags=["quiz"], responses={401: {"model": ErrorOut}, 409: {"model": ErrorOut}})
@@ -25,3 +25,11 @@ def answer_question(
     attempt_id: UUID, body: AnswerIn, db: DbSession, now: Now, user_id: CurrentUserId
 ) -> quiz.AnswerView:
     return quiz.answer_question(db, user_id, attempt_id, body.answer, now)
+
+
+@router.post("/attempts/{attempt_id}/report", status_code=204, responses={404: {"model": ErrorOut}})
+def report_question(
+    attempt_id: UUID, body: ReportIn, db: DbSession, now: Now, user_id: CurrentUserId
+) -> None:
+    """Báo lỗi câu hỏi của lượt này, trước hay sau khi trả lời đều được."""
+    reports.report_question(db, user_id, attempt_id, body.reason, now)

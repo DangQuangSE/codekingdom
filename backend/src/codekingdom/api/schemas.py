@@ -100,6 +100,10 @@ class AnswerIn(BaseModel):
     answer: str = Field(max_length=2000)
 
 
+class ReportIn(BaseModel):
+    reason: str = Field(min_length=5, max_length=1000)
+
+
 class AnswerOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
