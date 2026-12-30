@@ -1,0 +1,28 @@
+# SITE_ADDRESS là tên miền thì Caddy tự xin và gia hạn chứng chỉ HTTPS.
+{$SITE_ADDRESS} {
+	encode
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		Content-Security-Policy "frame-ancestors 'none'"
+		-Server
+	}
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		root * /srv
+		# Tên file có mã băm, nên nội dung không bao giờ đổi.
+		header /_next/static/* Cache-Control "public, max-age=31536000, immutable"
+		try_files {path} {path}.html {path}/index.html
+		file_server
+	}
+
+	handle_errors 404 {
+		root * /srv
+		rewrite * /404.html
+		file_server
+	}
+}
