@@ -1,7 +1,7 @@
 from typing import Self
 from uuid import NAMESPACE_URL, UUID, uuid5
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 from pydantic_core import ErrorDetails
 
 from codekingdom.core.quiz.constants import CHOICE_COUNT
@@ -10,9 +10,11 @@ from codekingdom.core.skills.enums import Skill
 from codekingdom.services.content.constants import (
     ANSWER_NOT_IN_OPTIONS,
     CODE_REQUIRED,
+    CODE_TOO_WIDE,
     DUPLICATE_KEY,
     ID_NAMESPACE,
     KEY_PATTERN,
+    MAX_CODE_LINE_LENGTH,
     MAX_KEY_LENGTH,
     OPTIONS_REQUIRED,
     WRONG_OPTION_COUNT,
@@ -38,6 +40,14 @@ class QuestionRecord(BaseModel):
     def question_id(self) -> UUID:
         # Sinh từ `key`, nên nạp lại file không tạo câu trùng.
         return uuid5(NAMESPACE_URL, f"{ID_NAMESPACE}/{self.key}")
+
+    @field_validator("code")
+    @classmethod
+    def check_code_fits_a_phone(cls, code: str | None) -> str | None:
+        for line in (code or "").splitlines():
+            if len(line) > MAX_CODE_LINE_LENGTH:
+                raise ValueError(CODE_TOO_WIDE.format(line=line.strip()))
+        return code
 
     @model_validator(mode="after")
     def check_answer_can_be_given(self) -> Self:

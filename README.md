@@ -66,6 +66,7 @@ thì chạy lại lệnh nạp ở trên. Database được đưa về đúng n�
 
 - Không đổi `key` của câu đã có, vì lượt trả lời cũ gắn với nó.
 - Đáp án của câu đoán output phải lấy từ kết quả chạy thật.
+- Mỗi dòng code tối đa 34 ký tự để vừa màn hình điện thoại. Lệnh nạp từ chối câu có dòng dài hơn.
 
 Câu đoán output nên viết thành mẫu câu trong `backend/generator/templates/*/*.toml`: một đoạn code có `{{tham_so}}` và
 các bộ giá trị. Lệnh sau chạy từng biến thể trong container cô lập, lấy kết quả làm đáp án, rồi ghi lại hai file

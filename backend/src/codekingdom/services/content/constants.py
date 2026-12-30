@@ -10,7 +10,11 @@ ID_NAMESPACE = "codekingdom/questions"
 KEY_PATTERN = r"^[a-z0-9]+(-[a-z0-9]+)*$"
 MAX_KEY_LENGTH = 80
 
+# Vừa màn hình điện thoại rộng 360px. Dài hơn thì phải vuốt ngang mới đọc hết code.
+MAX_CODE_LINE_LENGTH = 34
+
 CODE_REQUIRED = "câu đoán output phải có code"
+CODE_TOO_WIDE = f"mỗi dòng code tối đa {MAX_CODE_LINE_LENGTH} ký tự để vừa điện thoại: {{line}}"
 OPTIONS_REQUIRED = "câu kiến thức phải có lựa chọn, vì không chấm được câu tự gõ"
 WRONG_OPTION_COUNT = f"cần đúng {CHOICE_COUNT} lựa chọn khác nhau"
 ANSWER_NOT_IN_OPTIONS = "đáp án không nằm trong các lựa chọn"

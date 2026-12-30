@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from codekingdom.core.skills.enums import Skill
+from codekingdom.services.content.constants import MAX_CODE_LINE_LENGTH
 from codekingdom.services.content.question_bank import read_content
 from codekingdom.services.content.question_records import InvalidQuestionsError, parse_questions
 
@@ -60,6 +61,13 @@ def test_typed_output_question_needs_no_options():
 def test_invalid_question_is_refused(change):
     with pytest.raises(InvalidQuestionsError):
         parse(VALID | change)
+
+
+def test_code_must_fit_a_phone():
+    widest = "x" * MAX_CODE_LINE_LENGTH
+    assert parse(VALID | {"code": f"{widest}\n{widest}"})
+    with pytest.raises(InvalidQuestionsError, match="vừa điện thoại"):
+        parse(VALID | {"code": f"{widest}\n{widest}x"})
 
 
 def test_every_problem_is_reported_with_its_line():
