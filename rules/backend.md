@@ -30,7 +30,7 @@ api  ->  services  ->  db  ->  core, oracle
 
 | Vấn đề | Mẫu | Ví dụ |
 |---|---|---|
-| Một thao tác của người chơi chạm nhiều bảng | **Service**: một hàm, một transaction | `services/kingdoms.py: upgrade_building` |
+| Một thao tác của người chơi chạm nhiều bảng | **Service**: một hàm, một transaction | `services/kingdom/kingdoms.py: upgrade_building` |
 | Nhiều cách tính cho cùng một việc | **Strategy** qua `Protocol` | Bộ dự đoán P: Elo, logistic regression |
 | Chọn giá trị hoặc hành vi theo loại | **Bảng tra** `dict[Enum, ...]`, không dùng chuỗi `if/elif` | `FIRST_LEVEL_COST` |
 | Gói vài giá trị luôn đi cùng nhau | **Value object**: `@dataclass(frozen=True)` | `GoldState` |
@@ -74,6 +74,8 @@ def pick_question(candidates: Sequence[Candidate], predictor: Predictor) -> Cand
 | BE-18 | Con số của luật game là hằng số có tên trong `core/` hoặc `oracle/` | |
 | BE-19 | Tên trong code bằng tiếng Anh. Chú thích và thông báo cho người chơi bằng tiếng Việt có dấu | |
 | BE-20 | Chú thích giải thích **vì sao**. Không diễn lại code, không để code đã tắt | |
+| BE-42 | Giới hạn, con số có ý nghĩa và câu chữ nằm trong `constants.py`, enum trong `enums.py` của từng module. Không viết thẳng vào hàm, schema hay docstring | |
+| BE-43 | Mỗi lớp chia theo module (`accounts`, `kingdom`, `quiz`, `skills`...): thư mục riêng trong `core` và `services`, file riêng trong `db/models`, `api/routes` và `api/schemas`. Ở gốc của lớp chỉ để thứ dùng chung cho cả lớp, như `errors.py` | |
 
 ## 4. Database và transaction
 
