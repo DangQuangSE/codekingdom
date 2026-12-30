@@ -31,9 +31,10 @@ packages = ["src/codekingdom"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "--import-mode=importlib"
-markers = ["db: cần PostgreSQL thật"]
+markers = ["db: cần PostgreSQL thật", "docker: cần Docker để chạy sandbox"]
 
 [tool.mypy]
-files = ["src"]
+files = ["src", "generator"]
 strict = true

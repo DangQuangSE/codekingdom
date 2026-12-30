@@ -32,5 +32,7 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run lint-imports
+      # Tải trước để test sandbox không hết giờ vì chờ tải image
+      - run: docker pull -q python:3.13-slim && docker pull -q postgres:17-alpine
       # Gồm cả kiểm tra openapi.json có khớp với code không
       - run: uv run pytest
