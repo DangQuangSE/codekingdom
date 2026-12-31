@@ -1,0 +1,20 @@
+.node {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 28px 4px 0;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: var(--frame);
+}
+/* Đoạn nối lên nút phía trên. */
+.node::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 4px); width: 8px; height: 20px; background: var(--gold); }
+.node[data-unlocked="false"] { background: var(--mist); }
+.node[data-unlocked="false"]::before { background: var(--stone); }
+.icon { --size: 3.5rem; animation: unlock 0.6s; }
+.info { flex: 1; min-width: 0; }
+.name { display: block; font-size: 1.45rem; line-height: 1.15; }
+@keyframes unlock { from { transform: scale(0.3) rotate(-30deg); } 60% { transform: scale(1.3); } }

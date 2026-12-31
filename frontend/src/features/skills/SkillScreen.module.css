@@ -1,0 +1,14 @@
+.sky {
+  min-height: 100%;
+  padding: 1rem;
+  color: var(--paper);
+  text-align: center;
+  background:
+    radial-gradient(var(--snow) 1.5px, transparent 2px) 0 0 / 90px 110px,
+    radial-gradient(var(--gold) 1.5px, transparent 2px) 40px 60px / 150px 130px,
+    linear-gradient(var(--night), var(--night-soft));
+}
+.sky [role="alert"] { color: var(--danger-light); }
+.branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem 3rem; max-width: 56rem; margin: 1.5rem auto; }
+.topic { display: inline-block; padding: 0.25rem 1.5rem; color: var(--ink); background: var(--gold); box-shadow: var(--frame); }
+.branch { display: grid; margin: 0; padding: 0; list-style: none; }

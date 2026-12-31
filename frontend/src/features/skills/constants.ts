@@ -1,4 +1,5 @@
 import type { Skill } from "../../api/client";
+import type { SpriteName } from "../../components/tiles";
 
 export const TOPICS = ["python", "sql"] as const;
 
@@ -11,11 +12,19 @@ export const STRENGTH_NAMES: Record<Skill["strength"], string> = {
   strong: "Vững",
 };
 
+export const LOCKED_SPRITE: SpriteName = "emptyPotion";
+export const STRENGTH_SPRITES: Record<Skill["strength"], SpriteName> = {
+  unknown: "potion",
+  weak: "redPotion",
+  average: "potion",
+  strong: "greenPotion",
+};
+
 export const METER_MIN = 800;
 export const METER_MAX = 1600;
 
 export const TEXT = {
-  title: "Kỹ năng",
+  title: "Tháp Oracle: cây kỹ năng",
   loading: "Đang tải kỹ năng…",
   unlock: "Mở kỹ năng",
   points: "điểm",
