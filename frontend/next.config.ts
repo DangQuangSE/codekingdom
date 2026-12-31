@@ -4,6 +4,8 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 const shared: NextConfig = {
   // Quy tắc cho AI do dự án tự quản lý, không để Next.js tự sinh AGENTS.md.
   agentRules: false,
+  // Huy hiệu của Next.js che mất nút trên thanh chuyển màn khi thử ở màn hình điện thoại.
+  devIndicators: false,
   experimental: { agentUpgrade: false },
 };
 
