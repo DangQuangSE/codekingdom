@@ -1,0 +1,7 @@
+.sprite {
+  display: inline-block;
+  flex: none;
+  width: var(--size, var(--tile, 2rem));
+  height: var(--size, var(--tile, 2rem));
+  image-rendering: pixelated;
+}
