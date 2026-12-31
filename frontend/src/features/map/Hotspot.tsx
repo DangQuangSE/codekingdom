@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Sprite } from "../../components/Sprite";
 import { TileCanvas } from "../../components/TileCanvas";
 import { MESSAGES, PLACE_NAMES, TEXT } from "./constants";
@@ -7,6 +8,12 @@ import type { PlacedBuilding } from "./terrain";
 
 /** Điều cần báo cho người chơi trên bảng tên của một nơi. */
 export type Sign = { level?: number; dueCount?: number; canUpgrade?: boolean };
+
+const RESIDENTS: Partial<Record<Place, ReactNode>> = {
+  boss: <Sprite name="ghost" className={styles.ghost} />,
+  oracle: <Sprite name="wizard" className={styles.oracle} />,
+  academy: <span className={styles.smoke} />,
+};
 
 type Props = { place: Place; sign: Sign; building: PlacedBuilding; onVisit: () => void };
 
@@ -24,18 +31,11 @@ export function Hotspot({ place, sign, building, onVisit }: Props) {
       {/* Đổi key khi lên cấp để công trình dựng lại từ đầu, kèm hiệu ứng. */}
       <span key={sign.level} className={styles.building}>
         <TileCanvas picture={picture} className={styles.picture} />
-        <Resident place={place} />
+        {RESIDENTS[place]}
       </span>
       <SignPost name={PLACE_NAMES[place]} sign={sign} />
     </button>
   );
-}
-
-function Resident({ place }: { place: Place }) {
-  if (place === "boss") return <Sprite name="ghost" className={styles.ghost} />;
-  if (place === "oracle") return <Sprite name="wizard" className={styles.oracle} />;
-  if (place === "academy") return <span className={styles.smoke} />;
-  return null;
 }
 
 function SignPost({ name, sign: { level, dueCount = 0, canUpgrade } }: { name: string; sign: Sign }) {

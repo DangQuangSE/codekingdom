@@ -1,5 +1,5 @@
 import { planRoom } from "../../components/Room";
-import { FURNITURE, SPRITES } from "../../components/tiles";
+import { FURNITURE, SPRITES, type SpriteName } from "../../components/tiles";
 
 const { shelf, table, grille } = FURNITURE;
 const { banner } = SPRITES;
@@ -18,3 +18,14 @@ export const CLASSROOM = planRoom({
     { x: 1, y: 7, tiles: [[table, null, null, null, table, null, null, null, table]] },
   ],
 });
+
+export const ORACLE_SPOT = { x: 2, y: 4.7, scale: 3 } as const;
+
+/** Học trò ngồi quanh lớp, đặt theo ô của căn phòng. */
+export const STUDENTS: readonly { name: SpriteName; x: number; y: number }[] = [
+  { name: "princess", x: -2.6, y: 3.6 },
+  { name: "villager", x: 14.8, y: 3.6 },
+  { name: "farmer", x: 2.6, y: 7.5 },
+  { name: "princess", x: 6.6, y: 7.5 },
+  { name: "ranger", x: 10.6, y: 7.5 },
+];

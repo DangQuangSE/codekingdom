@@ -12,7 +12,8 @@ import type { Place } from "../features/map/layouts";
 import { useReviews } from "../features/reviews/useReviews";
 import { ROUTES, type Route } from "./constants";
 
-const DOORS: Record<Exclude<Place, Building["name"]>, Route> = {
+/** Nơi bấm vào là sang màn khác. Nơi không có ở đây thì mở hộp thoại công trình. */
+const DOORS: Partial<Record<Place, Route>> = {
   oracle: ROUTES.skills,
   boss: ROUTES.battle,
   garden: ROUTES.notebook,
@@ -25,7 +26,7 @@ export function KingdomScreen() {
 
 function KingdomGround({ kingdom, loadedAt }: { kingdom: Kingdom; loadedAt: number }) {
   const router = useRouter();
-  const [openName, setOpenName] = useState<Building["name"] | null>(null);
+  const [openName, setOpenName] = useState<Place | null>(null);
   const gold = useGold(kingdom, loadedAt);
   const dueCount = useReviews().data?.due_count;
   const building = kingdom.buildings.find(({ name }) => name === openName);
@@ -35,7 +36,8 @@ function KingdomGround({ kingdom, loadedAt }: { kingdom: Kingdom; loadedAt: numb
   );
 
   function visit(place: Place) {
-    if (place === "oracle" || place === "boss" || place === "garden") router.push(DOORS[place]);
+    const door = DOORS[place];
+    if (door) router.push(door);
     else setOpenName(place);
   }
 

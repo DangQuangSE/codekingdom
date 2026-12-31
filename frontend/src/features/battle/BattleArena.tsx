@@ -2,7 +2,7 @@ import type { Battle } from "../../api/client";
 import { Actor } from "../../components/Actor";
 import { Room } from "../../components/Room";
 import { useChange } from "../../components/useChange";
-import { ARENA } from "./arena";
+import { ARENA, GHOST_SPOT, KNIGHT_SPOT } from "./arena";
 import styles from "./BattleArena.module.css";
 import { MESSAGES, STANDOFF, TEXT } from "./constants";
 import { Fighter } from "./Fighter";
@@ -31,9 +31,7 @@ export function BattleArena({ battle }: { battle: Battle | undefined }) {
         <Actor
           key={castleHit.count}
           name="knight"
-          x={2.4}
-          y={5.9}
-          scale={2}
+          {...KNIGHT_SPOT}
           className={castleHit.delta < 0 ? styles.struck : styles.ready}
         />
       </div>
@@ -41,9 +39,7 @@ export function BattleArena({ battle }: { battle: Battle | undefined }) {
         <Actor
           key={bossHit.count}
           name="ghost"
-          x={9.2}
-          y={5.9}
-          scale={3}
+          {...GHOST_SPOT}
           className={bossHit.delta < 0 ? styles.struck : styles.floating}
         />
       </div>

@@ -15,3 +15,6 @@ export const ARENA = planRoom({
     { x: 1, y: 8, tiles: [[tombstone, null, null, cross, null, null, tombstone, null, null, cross]] },
   ],
 });
+
+export const KNIGHT_SPOT = { x: 2.4, y: 5.9, scale: 2 } as const;
+export const GHOST_SPOT = { x: 9.2, y: 5.9, scale: 3 } as const;

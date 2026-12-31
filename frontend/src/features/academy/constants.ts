@@ -1,5 +1,4 @@
 import type { Challenge, Question, ReviewResult } from "../../api/client";
-import type { SpriteName } from "../../components/tiles";
 import type { Mood } from "./mood";
 import type { OptionState } from "./options";
 
@@ -36,15 +35,6 @@ export const ORACLE_LINES: Record<Mood, string> = {
   right: "Tuyệt vời! Vương quốc lại vững thêm một viên gạch.",
   wrong: "Không sao. Đọc lời giải, rồi lần sau ta gặp lại câu này.",
 };
-
-/** Học trò ngồi quanh lớp, đặt theo ô của căn phòng. */
-export const STUDENTS: readonly { name: SpriteName; x: number; y: number }[] = [
-  { name: "princess", x: -2.6, y: 3.6 },
-  { name: "villager", x: 14.8, y: 3.6 },
-  { name: "farmer", x: 2.6, y: 7.5 },
-  { name: "princess", x: 6.6, y: 7.5 },
-  { name: "ranger", x: 10.6, y: 7.5 },
-];
 
 export const OPTION_MARKS: Partial<Record<OptionState, string>> = { right: "✓", wrong: "✗" };
 

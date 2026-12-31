@@ -25,7 +25,7 @@ export function BuildingDialog({ building, kingdom, loadedAt, ...actions }: Prop
         {TEXT.level} {building.level}
       </p>
       <p>{BUILDING_EFFECTS[building.name]}</p>
-      <Benefit name={building.name} kingdom={kingdom} />
+      <Benefit name={building.name} rates={kingdom} />
       {upgrade.error && <p role="alert">{upgrade.error.message}</p>}
       <div className="actions">
         {building.name === "academy" && (
@@ -49,15 +49,19 @@ export function BuildingDialog({ building, kingdom, loadedAt, ...actions }: Prop
 
 type Rates = Pick<Kingdom, "gold_rate_per_hour" | "gold_capacity">;
 
-function Benefit({ name, kingdom }: { name: Building["name"]; kingdom: Rates }) {
-  if (name === "town_hall") return null;
-  const [label, amount] =
-    name === "academy"
-      ? [TEXT.rate, kingdom.gold_rate_per_hour]
-      : [TEXT.capacity, kingdom.gold_capacity];
+const BENEFITS: Partial<
+  Record<Building["name"], { label: string; amount: (rates: Rates) => number }>
+> = {
+  academy: { label: TEXT.rate, amount: (rates) => rates.gold_rate_per_hour },
+  treasury: { label: TEXT.capacity, amount: (rates) => rates.gold_capacity },
+};
+
+function Benefit({ name, rates }: { name: Building["name"]; rates: Rates }) {
+  const benefit = BENEFITS[name];
+  if (!benefit) return null;
   return (
     <p className={styles.benefit}>
-      {label}: <strong>{amount}</strong>
+      {benefit.label}: <strong>{benefit.amount(rates)}</strong>
     </p>
   );
 }
