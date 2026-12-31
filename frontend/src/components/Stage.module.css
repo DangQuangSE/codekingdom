@@ -1,0 +1,5 @@
+@media (min-width: 1000px) {
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 100%; }
+  .stage > :first-child { height: 100%; border-right: 4px solid var(--ink); }
+  .content { display: grid; align-items: center; overflow-y: auto; }
+}

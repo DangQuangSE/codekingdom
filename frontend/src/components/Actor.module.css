@@ -1,0 +1,7 @@
+.actor {
+  --size: calc(var(--tile) * var(--scale));
+  position: absolute;
+  left: calc(var(--tile) * var(--x) - var(--size) / 2);
+  top: calc(var(--tile) * var(--y) - var(--size));
+  line-height: 0;
+}

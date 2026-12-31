@@ -1,0 +1,15 @@
+.dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 4px;
+  overflow: auto;
+  color: var(--text);
+  background: none;
+  border: 0;
+  animation: open 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.dialog::backdrop { background: var(--night); opacity: 0.65; }
+.body { padding: 1rem; background: var(--paper); box-shadow: var(--frame), inset 0 -6px var(--paper-dark); }
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+.close { padding: 0 0.9rem; font-size: 1.8rem; }
+@keyframes open { from { transform: scale(0.8); opacity: 0; } }

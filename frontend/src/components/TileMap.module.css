@@ -1,0 +1,21 @@
+.frame { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+
+/* Làm tròn theo bội của 8px để mỗi điểm ảnh của hình đều to bằng nhau. */
+.world {
+  --tile: max(16px, round(down, min(100cqw / var(--columns), 100cqh / var(--rows)), 8px));
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--tile) * var(--columns));
+  height: calc(var(--tile) * var(--rows));
+  translate: -50% -50%;
+}
+
+.ground {
+  position: absolute;
+  left: calc(var(--tile) * var(--bleed) * -1);
+  top: calc(var(--tile) * var(--bleed) * -1);
+  width: calc(100% + var(--tile) * var(--bleed) * 2);
+  height: calc(100% + var(--tile) * var(--bleed) * 2);
+  image-rendering: pixelated;
+}
