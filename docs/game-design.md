@@ -235,6 +235,7 @@ Dòng câu đoán output đo `qwen3.5:9b` trên 207 biến thể của 40 mẫu 
 | Cơ sở dữ liệu | PostgreSQL |
 | Frontend | Next.js (xuất file tĩnh), TypeScript, TanStack Query |
 | Nối frontend với backend | JSON API, type của frontend sinh từ OpenAPI, dữ liệu giả bằng MSW |
+| Hình ảnh | Bộ hình pixel Tiny Town và Tiny Dungeon của Kenney (CC0), ghép cảnh từ ô 16 × 16, chuyển động bằng CSS |
 | Trận Boss | Frontend hỏi lại trạng thái mỗi 2 giây, không cần WebSocket |
 | Tìm kiếm embedding | NumPy, chạy ngoại tuyến. Vài nghìn đoạn tài liệu nên chưa cần pgvector |
 | AI | NumPy (logistic regression), PyTorch (Deep Knowledge Tracing), Ollama (LLM và embedding chạy trên máy) |
@@ -261,9 +262,10 @@ codekingdom/
 │   └── tests/
 ├── frontend/                # Next.js
 │   └── src/
-│       ├── app/             # trang, ghép các màn hình
+│       ├── app/             # mỗi màn hình một trang, ghép các tính năng
 │       ├── api/             # type sinh từ openapi.json
-│       ├── features/        # mỗi màn hình một thư mục
+│       ├── features/        # mỗi tính năng một thư mục
+│       ├── components/      # vẽ cảnh, nhân vật, hộp thoại dùng chung
 │       └── mocks/           # API giả để làm giao diện trước
 ├── docs/
 ├── compose.yml

@@ -189,12 +189,17 @@ backend/generator/  # chạy trên máy người soạn câu hỏi, không có t
 
 ```text
 frontend/src/
-├── app/            # trang Next.js, ghép các màn hình. Build ra file tĩnh, không có server Node
-├── features/       # academy, battle, kingdom, reviews, session, skills: mỗi màn hình một thư mục
-├── components/     # thành phần dùng chung cho nhiều feature
+├── app/            # khung game, thanh chuyển màn, ghép các feature. Build ra file tĩnh, không có server Node
+│   └── (game)/     # mỗi màn hình một trang: /, /academy, /trial, /battle, /notebook, /skills
+├── features/       # academy, battle, kingdom, map, reviews, session, skills: mỗi tính năng một thư mục
+├── components/     # thành phần dùng chung: vẽ cảnh từ ô hình, nhân vật, hộp thoại
 ├── api/            # client, type sinh tự động, khóa cache, tên hiển thị
 └── mocks/          # API giả
 ```
+
+Hình của game là hai bộ Tiny Town và Tiny Dungeon của Kenney, giấy phép CC0, ghép thành một file ở
+`frontend/public/art/`. Tên từng ô nằm trong `components/tiles.ts`, dáng công trình theo cấp nằm trong
+`features/map/prefabs.ts`.
 
 Mỗi module có file hằng số riêng. Không viết thẳng con số, giới hạn hay câu chữ vào code:
 
