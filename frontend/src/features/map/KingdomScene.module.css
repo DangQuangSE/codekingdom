@@ -1,0 +1,18 @@
+.clouds {
+  --cloud: radial-gradient(closest-side, var(--shade) 92%, transparent 94%);
+  position: absolute;
+  inset: calc(var(--tile) * -8);
+  z-index: 60;
+  background:
+    var(--cloud) 0 0 / calc(var(--tile) * 9) calc(var(--tile) * 3.4) no-repeat,
+    var(--cloud) calc(var(--tile) * 4) calc(var(--tile) * 1.4) / calc(var(--tile) * 8) calc(var(--tile) * 3) no-repeat,
+    var(--cloud) calc(var(--tile) * 16) calc(var(--tile) * 13) / calc(var(--tile) * 10) calc(var(--tile) * 4) no-repeat;
+  opacity: 0.1;
+  pointer-events: none;
+  animation: drift 70s linear infinite;
+}
+
+@keyframes drift {
+  from { transform: translateX(-60%); }
+  to { transform: translateX(110%); }
+}

@@ -1,0 +1,8 @@
+.building {
+  position: absolute;
+  left: calc(var(--left) * var(--tile));
+  top: calc(var(--top) * var(--tile));
+  width: calc(var(--wide) * var(--tile));
+  height: calc(var(--high) * var(--tile));
+}
+.picture { display: block; width: 100%; height: 100%; image-rendering: pixelated; }

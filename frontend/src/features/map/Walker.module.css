@@ -1,0 +1,41 @@
+.walker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transform: translate(calc(var(--from-x) * var(--tile)), calc(var(--from-y) * var(--tile)));
+  animation: walk var(--seconds) linear infinite;
+}
+
+.walker::after {
+  content: "";
+  position: absolute;
+  inset: auto 20% 2%;
+  height: 14%;
+  border-radius: 50%;
+  background: var(--shade);
+  opacity: 0.25;
+  z-index: -1;
+}
+
+.body {
+  display: block;
+  animation:
+    turn var(--seconds) step-end infinite,
+    hop 0.42s ease-in-out infinite;
+}
+
+/* Đứng nghỉ một lúc ở mỗi đầu đường rồi mới quay lại. */
+@keyframes walk {
+  0%, 100% { transform: translate(calc(var(--from-x) * var(--tile)), calc(var(--from-y) * var(--tile))); }
+  46%, 54% { transform: translate(calc(var(--to-x) * var(--tile)), calc(var(--to-y) * var(--tile))); }
+}
+
+@keyframes turn {
+  0% { scale: var(--facing) 1; }
+  50% { scale: calc(var(--facing) * -1) 1; }
+}
+
+@keyframes hop {
+  50% { translate: 0 -9%; rotate: 3deg; }
+}

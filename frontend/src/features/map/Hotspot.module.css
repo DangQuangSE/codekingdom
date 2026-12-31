@@ -1,0 +1,98 @@
+.hotspot {
+  position: absolute;
+  left: calc(var(--left) * var(--tile));
+  top: calc(var(--top) * var(--tile));
+  width: calc(var(--wide) * var(--tile));
+  height: calc(var(--high) * var(--tile));
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.building {
+  position: absolute;
+  inset: 0;
+  transform-origin: bottom;
+  transition: translate 0.15s, filter 0.15s;
+  animation: rise 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+.hotspot:hover .building, .hotspot:focus-visible .building { translate: 0 -4%; filter: brightness(1.12); }
+.hotspot:active .building { translate: 0 2%; }
+
+.picture { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+.sign {
+  position: absolute;
+  top: calc(100% + var(--tile) * 0.1);
+  left: 50%;
+  display: flex;
+  gap: 0.4em;
+  align-items: baseline;
+  padding: 0 0.5em;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-size: clamp(1.05rem, calc(var(--tile) * 0.5), 1.5rem);
+  line-height: 1.25;
+  color: var(--ink);
+  background: var(--wood-light);
+  box-shadow: 0 -3px var(--ink), 0 3px var(--ink), -3px 0 var(--ink), 3px 0 var(--ink), inset 0 -3px var(--wood);
+}
+.hotspot:hover .sign, .hotspot:focus-visible .sign { background: var(--gold); }
+
+.level { font-size: 0.8em; color: var(--wood-dark); }
+
+.marker {
+  position: absolute;
+  right: -0.7em;
+  top: -1em;
+  min-width: 1.4em;
+  padding: 0 0.3em;
+  text-align: center;
+  color: var(--snow);
+  background: var(--danger);
+  box-shadow: 0 -2px var(--ink), 0 2px var(--ink), -2px 0 var(--ink), 2px 0 var(--ink);
+  animation: bob 0.9s ease-in-out infinite;
+}
+
+.upgrade { background: var(--good); }
+
+.ghost, .oracle { position: absolute; }
+.ghost {
+  --size: calc(var(--tile) * 2);
+  left: calc(50% - var(--tile));
+  bottom: 4%;
+  animation: haunt 3.2s ease-in-out infinite;
+}
+.oracle { left: 25%; top: -9%; animation: bob 2.4s ease-in-out infinite; }
+
+.smoke, .smoke::before, .smoke::after {
+  position: absolute;
+  width: calc(var(--tile) * 0.4);
+  height: calc(var(--tile) * 0.4);
+  background: var(--snow);
+  opacity: 0;
+  animation: smoke 3.6s linear infinite;
+}
+.smoke { right: 18%; top: 0; }
+.smoke::before, .smoke::after { content: ""; }
+.smoke::before { animation-delay: 1.2s; }
+.smoke::after { animation-delay: 2.4s; }
+
+@keyframes rise {
+  from { transform: scale(1.1, 0); }
+}
+@keyframes bob {
+  50% { transform: translateY(-22%); }
+}
+@keyframes haunt {
+  25% { transform: translate(-12%, -10%); }
+  50% { transform: translate(0, -18%); }
+  75% { transform: translate(12%, -10%); }
+}
+@keyframes smoke {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  20% { opacity: 0.75; }
+  100% { opacity: 0; transform: translate(60%, -260%) scale(1.5); }
+}
