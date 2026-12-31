@@ -1,0 +1,7 @@
+.feedback { position: relative; margin: 1rem 4px; padding: 0.75rem 1rem; border-left: 8px solid; animation: appear 0.3s; }
+.feedback pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.right { border-color: var(--good); background: var(--good-light); }
+.wrong { border-color: var(--danger); background: var(--danger-light); }
+.verdict { font-size: 1.7rem; line-height: 1.1; }
+.reward { font-size: 1.35rem; line-height: 1.2; }
+@keyframes appear { from { opacity: 0; transform: translateY(12px); } }

@@ -1,0 +1,7 @@
+.burst { position: absolute; top: 0; left: 50%; pointer-events: none; }
+.coin { --size: 2.5rem; position: absolute; opacity: 0; animation: toss 1s cubic-bezier(0.2, 0.7, 0.5, 1); }
+@keyframes toss {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x)), var(--y)) rotate(200deg); }
+}

@@ -2,42 +2,43 @@ import type { FormEvent } from "react";
 import type { Question } from "../../api/client";
 import { DIFFICULTY_NAMES, SKILL_NAMES } from "../../api/labels";
 import { QUESTION_LABELS, TEXT } from "./constants";
+import { OptionList } from "./OptionList";
+import type { Reply } from "./options";
+import styles from "./QuestionCard.module.css";
 
 type Props = {
   question: Question;
-  locked: boolean;
+  reply: Reply | undefined;
   onAnswer: (answer: string) => void;
 };
 
-export function QuestionCard({ question, locked, onAnswer }: Props) {
+export function QuestionCard({ question, reply, onAnswer }: Props) {
+  const label = QUESTION_LABELS[question.context];
   return (
     <article>
-      <p className="meta">
-        {QUESTION_LABELS[question.context]}
-        {SKILL_NAMES[question.skill]} · {DIFFICULTY_NAMES[question.difficulty]}
+      <p className={`pixel ${styles.tags}`}>
+        {label && <span className={styles.context}>{label}</span>}
+        <span>{SKILL_NAMES[question.skill]}</span>
+        <span>{DIFFICULTY_NAMES[question.difficulty]}</span>
       </p>
-      <p>{question.prompt}</p>
+      <p className={styles.prompt}>{question.prompt}</p>
       {question.code && (
         <pre>
           <code>{question.code}</code>
         </pre>
       )}
       {question.options ? (
-        <div className="options">
-          {question.options.map((option) => (
-            <button key={option} type="button" disabled={locked} onClick={() => onAnswer(option)}>
-              {option}
-            </button>
-          ))}
-        </div>
+        <OptionList options={question.options} reply={reply} onAnswer={onAnswer} />
       ) : (
-        <TypedAnswer locked={locked} onAnswer={onAnswer} />
+        <TypedAnswer locked={reply !== undefined} onAnswer={onAnswer} />
       )}
     </article>
   );
 }
 
-function TypedAnswer({ locked, onAnswer }: Omit<Props, "question">) {
+type TypedAnswerProps = { locked: boolean; onAnswer: (answer: string) => void };
+
+function TypedAnswer({ locked, onAnswer }: TypedAnswerProps) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     onAnswer(String(new FormData(event.currentTarget).get("answer") ?? ""));
@@ -49,9 +50,11 @@ function TypedAnswer({ locked, onAnswer }: Omit<Props, "question">) {
         {TEXT.typedAnswer}
         <textarea name="answer" rows={3} required disabled={locked} />
       </label>
-      <button type="submit" disabled={locked}>
-        {TEXT.submit}
-      </button>
+      {!locked && (
+        <button type="submit" className="primary">
+          {TEXT.submit}
+        </button>
+      )}
     </form>
   );
 }

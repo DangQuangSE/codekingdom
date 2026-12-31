@@ -1,0 +1,23 @@
+.options { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin: 1rem 0; }
+
+.option { justify-content: flex-start; padding: 0.35rem 0.5rem; text-align: left; background: var(--snow); }
+.option:hover:enabled { background: var(--gold); filter: none; }
+.option:disabled { color: var(--ink); background: var(--paper); }
+.letter {
+  flex: none;
+  min-width: 2rem;
+  padding: 0.25rem 0;
+  text-align: center;
+  color: var(--paper);
+  background: var(--night-soft);
+}
+.text { font: 0.9rem/1.4 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.option.right { background: var(--good-light); animation: correct 0.4s; }
+.right .letter { background: var(--good); }
+.option.wrong { background: var(--danger-light); animation: shake 0.35s; }
+.wrong .letter { background: var(--danger); }
+.option.other { opacity: 0.55; }
+
+@keyframes correct { 40% { transform: scale(1.03); } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }

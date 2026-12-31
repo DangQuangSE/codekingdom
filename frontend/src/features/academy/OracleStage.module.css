@@ -1,0 +1,38 @@
+.classroom { height: clamp(140px, 25dvh, 240px); }
+
+.speech {
+  position: absolute;
+  left: calc(var(--tile) * 4);
+  top: calc(var(--tile) * 0.7);
+  display: grid;
+  align-items: center;
+  width: calc(var(--tile) * 8);
+  min-height: calc(var(--tile) * 2.6);
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: clamp(1.15rem, calc(var(--tile) * 0.55), 1.7rem);
+  line-height: 1.1;
+  background: var(--snow);
+  box-shadow: var(--frame);
+}
+.speech::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 55%;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(90deg, var(--ink) 4px, var(--snow) 4px);
+  box-shadow: 0 -4px var(--ink), 0 4px var(--ink);
+}
+
+.student { animation: breathe 2.6s ease-in-out infinite; }
+.greeting, .asking { animation: breathe 2.2s ease-in-out infinite; }
+.thinking { animation: ponder 0.7s ease-in-out infinite; }
+.right { animation: cheer 0.45s ease-out 3; }
+.wrong { animation: refuse 0.35s linear 2; }
+
+@keyframes breathe { 50% { transform: translateY(-3%); } }
+@keyframes ponder { 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+@keyframes cheer { 50% { transform: translateY(-22%); } }
+@keyframes refuse { 25% { transform: translateX(-6%); } 75% { transform: translateX(6%); } }

@@ -1,0 +1,4 @@
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; font-size: 1.2rem; line-height: 1.2; }
+.tags span { padding: 0.1rem 0.6rem; color: var(--paper); background: var(--wood-dark); }
+.tags .context { background: var(--danger); }
+.prompt { font-size: 1.1rem; font-weight: 600; }
