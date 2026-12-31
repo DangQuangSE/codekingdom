@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { AnswerResult } from "../../api/client";
-import { optionForKey, optionLetter, optionState } from "./options";
+import { isShortcut, optionForKey, optionLetter, optionState } from "./options";
 
 const graded: AnswerResult = {
   is_correct: false,
@@ -35,4 +35,11 @@ test("chọn bằng chữ cái hoặc chữ số", () => {
   expect(optionForKey(options, "9")).toBeUndefined();
   expect(optionForKey(options, "Enter")).toBeUndefined();
   expect(optionLetter(1)).toBe("B");
+});
+
+test("không nhận tổ hợp phím của trình duyệt", () => {
+  const plain = { ctrlKey: false, metaKey: false, altKey: false, repeat: false };
+  expect(isShortcut(plain)).toBe(true);
+  expect(isShortcut({ ...plain, ctrlKey: true })).toBe(false);
+  expect(isShortcut({ ...plain, repeat: true })).toBe(false);
 });

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { OPTION_MARKS } from "./constants";
 import styles from "./OptionList.module.css";
-import { optionForKey, optionLetter, optionState, type Reply } from "./options";
+import { isShortcut, optionForKey, optionLetter, optionState, type Reply } from "./options";
 
 type Props = { options: readonly string[]; reply: Reply | undefined; onAnswer: (answer: string) => void };
 
@@ -11,8 +11,8 @@ export function OptionList({ options, reply, onAnswer }: Props) {
   useEffect(() => {
     if (isLocked) return;
     function chooseByKey(event: KeyboardEvent) {
-      const isTyping = event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLInputElement;
-      if (isTyping || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+      // Hộp thoại đang mở thì phím bấm không dành cho câu hỏi phía sau.
+      if (document.querySelector("dialog[open]") || !isShortcut(event)) return;
       const option = optionForKey(options, event.key);
       if (option !== undefined) onAnswer(option);
     }

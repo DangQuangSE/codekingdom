@@ -13,6 +13,12 @@ export function optionState(option: string, reply: Reply | undefined): OptionSta
   return isChosen ? "wrong" : "other";
 }
 
+type KeyPress = Pick<KeyboardEvent, "ctrlKey" | "metaKey" | "altKey" | "repeat">;
+
+/** Bỏ qua tổ hợp phím của trình duyệt và phím bị giữ. */
+export const isShortcut = ({ ctrlKey, metaKey, altKey, repeat }: KeyPress) =>
+  !(ctrlKey || metaKey || altKey || repeat);
+
 /** Phím A đến D hoặc 1 đến 4 chọn đáp án theo thứ tự. */
 export function optionForKey(options: readonly string[], key: string): string | undefined {
   if (!/^[a-z1-9]$/i.test(key)) return undefined;
