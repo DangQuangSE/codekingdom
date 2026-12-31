@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { LogInForm } from "./AccountForms";
 import { TEXT } from "./constants";
+import styles from "./StartPanel.module.css";
 import { useStartGuest } from "./useSession";
 
 export function StartPanel() {
@@ -8,11 +9,11 @@ export function StartPanel() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
   return (
-    <section className="panel">
+    <section className={`panel ${styles.start}`}>
       <p>{TEXT.intro}</p>
       <button
         type="button"
-        className="primary"
+        className={`primary ${styles.play}`}
         disabled={startGuest.isPending}
         onClick={() => startGuest.mutate()}
       >

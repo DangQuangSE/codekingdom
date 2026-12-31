@@ -20,7 +20,7 @@ export function CredentialsForm({ submitLabel, passwordAutoComplete, request, ch
   }
 
   return (
-    <form className="credentials" onSubmit={submit}>
+    <form onSubmit={submit}>
       {children}
       <label>
         {TEXT.username}

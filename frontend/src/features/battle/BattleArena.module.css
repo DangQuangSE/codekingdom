@@ -1,0 +1,35 @@
+/* Ghim lại để luôn thấy đòn đánh, kể cả khi đang đọc câu hỏi dài. */
+.arena { position: sticky; top: 0; z-index: 1; height: clamp(172px, 26dvh, 260px); }
+
+.sides { position: absolute; top: 0; left: 0; display: flex; gap: 10%; justify-content: space-between; width: 100%; }
+
+.ready { animation: breathe 1.8s ease-in-out infinite; }
+.floating { animation: hover 2.8s ease-in-out infinite; }
+.struck { animation: struck 0.5s linear; }
+.knight-lost { opacity: 0.6; filter: grayscale(1); }
+.ghost-won { opacity: 0; transition: opacity 1.4s; }
+
+.countdown {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  margin: 0;
+  padding: 0 0.6rem;
+  translate: -50% 0;
+  white-space: nowrap;
+  color: var(--snow);
+  font-size: 1.2rem;
+  background: var(--night);
+}
+
+@keyframes breathe { 50% { transform: translateY(-3%); } }
+@keyframes hover {
+  25% { transform: translate(-4%, -6%); }
+  50% { transform: translate(0, -10%); }
+  75% { transform: translate(4%, -6%); }
+}
+@keyframes struck {
+  0%, 40% { filter: brightness(3); }
+  20%, 60% { transform: translateX(-9%); filter: none; }
+  40%, 80% { transform: translateX(9%); }
+}

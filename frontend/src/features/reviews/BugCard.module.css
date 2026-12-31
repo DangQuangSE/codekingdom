@@ -1,0 +1,8 @@
+.card { min-width: 0; padding: 0.75rem; background: var(--snow); box-shadow: var(--frame); }
+.card[data-due="true"] { background: var(--danger-light); }
+.head { --size: 3rem; display: flex; gap: 0.75rem; align-items: center; }
+.due { margin: 0; font-size: 1.15rem; line-height: 1.1; }
+.pips { display: flex; gap: 0.5rem; margin: 0.75rem 3px; }
+.pips span { flex: 1; height: 0.7rem; background: var(--paper-dark); box-shadow: 0 0 0 3px var(--ink); }
+.pips [data-filled="true"] { background: var(--grass); }
+.card summary { min-height: 32px; cursor: pointer; }

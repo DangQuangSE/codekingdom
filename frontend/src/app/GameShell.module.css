@@ -1,0 +1,29 @@
+.shell { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; }
+
+.top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.4rem 1rem;
+  color: var(--paper);
+  background: var(--night);
+  border-bottom: 4px solid var(--ink);
+}
+.logo { margin: 0; font-size: 1.9rem; line-height: 1; color: var(--gold); }
+
+.stage {
+  position: relative;
+  overflow: hidden auto;
+  background: repeating-linear-gradient(var(--wood-dark) 0 44px, var(--ink) 44px 48px);
+}
+
+.waiting { display: grid; place-content: center; height: 100dvh; padding: 1rem; color: var(--paper); font: 1.5rem var(--pixel-font); }
+.waiting [role="alert"] { color: var(--danger-light); }
+
+@media (max-width: 1000px) {
+  .top { padding: 0.35rem 0.5rem; }
+  /* Màn hình hẹp nhường chỗ cho tài nguyên, tên game vẫn đọc được bằng trình đọc màn hình. */
+  .logo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

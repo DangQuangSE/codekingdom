@@ -15,6 +15,7 @@ export function UpgradeButton({ building, gold, hasOpenChallenge, isPending, ...
   return (
     <button
       type="button"
+      className="primary"
       disabled={isPending || state.status === "blocked"}
       onClick={building.name === "town_hall" ? actions.onChallenge : actions.onUpgrade}
     >

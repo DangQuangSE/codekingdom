@@ -11,7 +11,10 @@ export const TEXT = {
   loading: "Đang tải tài khoản…",
   player: "Thành Chủ",
   guest: "Đang chơi thử. Tạo tài khoản để không mất tiến độ.",
-  saveProgress: "Lưu tiến độ",
+  account: "Tài khoản",
+  close: "Đóng",
+  guestName: "Lưu tiến độ",
+  noAccount: "Chưa có tài khoản? Tạo mới",
   logInWarning: "Đăng nhập vào tài khoản khác thì tiến độ chơi thử này sẽ bị bỏ lại.",
 } as const;
 

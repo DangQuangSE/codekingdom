@@ -1,0 +1,41 @@
+.bar { display: flex; flex: 1; gap: 0.5rem 1.25rem; justify-content: center; margin: 0; font: 1.5rem/1 var(--pixel-font); }
+.resource { display: flex; align-items: center; gap: 0.5rem; }
+.label { color: var(--mist); font-size: 1.15rem; }
+.amount { --size: 2.25rem; position: relative; display: flex; align-items: center; gap: 0.35rem; margin: 0; }
+.icon { animation: pop 0.35s; }
+
+.gold {
+  min-width: 8.5rem;
+  padding: 0.2rem 0.5rem;
+  text-align: center;
+  color: var(--snow);
+  text-shadow: 0 2px var(--ink), 2px 0 var(--ink), -2px 0 var(--ink), 0 -2px var(--ink);
+  background: linear-gradient(90deg, var(--gold-dark) var(--filled), var(--night-soft) var(--filled));
+  box-shadow: 0 -3px var(--ink), 0 3px var(--ink), -3px 0 var(--ink), 3px 0 var(--ink);
+}
+.gold[data-full="true"] { background: var(--danger); }
+
+.gain {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  color: var(--gold);
+  text-shadow: 0 2px var(--ink), 2px 0 var(--ink), -2px 0 var(--ink), 0 -2px var(--ink);
+  font-size: 1.8rem;
+  opacity: 0;
+  animation: gain 1.6s ease-out;
+}
+
+@keyframes pop { 40% { transform: scale(1.45); } }
+@keyframes gain {
+  0% { opacity: 0; transform: translateY(120%); }
+  20%, 70% { opacity: 1; transform: translateY(20%); }
+  100% { opacity: 0; transform: translateY(-40%); }
+}
+
+@media (max-width: 1000px) {
+  .bar { justify-content: space-between; gap: 0.5rem; font-size: 1.3rem; }
+  .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .amount { --size: 1.9rem; }
+  .gold { min-width: 6.2rem; }
+}
