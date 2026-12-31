@@ -5,14 +5,186 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/session": {
+      "get": {
+        "tags": [
+          "session"
+        ],
+        "summary": "Get Current Session",
+        "operationId": "get_current_session_api_session_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/session/guest": {
       "post": {
         "tags": [
           "session"
         ],
         "summary": "Start Guest Session",
-        "description": "Bắt đầu chơi thử. Đang có phiên thì giữ nguyên, để không mất tiến độ.",
         "operationId": "start_guest_session_api_session_guest_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session/register": {
+      "post": {
+        "tags": [
+          "session"
+        ],
+        "summary": "Register",
+        "operationId": "register_api_session_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session/login": {
+      "post": {
+        "tags": [
+          "session"
+        ],
+        "summary": "Log In",
+        "operationId": "log_in_api_session_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session/logout": {
+      "post": {
+        "tags": [
+          "session"
+        ],
+        "summary": "Log Out",
+        "operationId": "log_out_api_session_logout_post",
         "responses": {
           "204": {
             "description": "Successful Response"
@@ -142,6 +314,67 @@
         }
       }
     },
+    "/api/challenges": {
+      "post": {
+        "tags": [
+          "kingdom"
+        ],
+        "summary": "Take Challenge Turn",
+        "operationId": "take_challenge_turn_api_challenges_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpgradeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChallengeTurnOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/questions/next": {
       "post": {
         "tags": [
@@ -170,8 +403,8 @@
               }
             }
           },
-          "501": {
-            "description": "Not Implemented",
+          "409": {
+            "description": "Conflict",
             "content": {
               "application/json": {
                 "schema": {
@@ -243,7 +476,7 @@
             },
             "description": "Unauthorized"
           },
-          "501": {
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -251,7 +484,393 @@
                 }
               }
             },
-            "description": "Not Implemented"
+            "description": "Conflict"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/attempts/{attempt_id}/report": {
+      "post": {
+        "tags": [
+          "quiz"
+        ],
+        "summary": "Report Question",
+        "operationId": "report_question_api_attempts__attempt_id__report_post",
+        "parameters": [
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Attempt Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/skills": {
+      "get": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "Get Skills",
+        "operationId": "get_skills_api_skills_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillMapOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/skills/{name}/unlock": {
+      "post": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "Unlock Skill",
+        "operationId": "unlock_skill_api_skills__name__unlock_post",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Skill"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillMapOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews": {
+      "get": {
+        "tags": [
+          "reviews"
+        ],
+        "summary": "Get Reviews",
+        "operationId": "get_reviews_api_reviews_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotebookOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/battles": {
+      "post": {
+        "tags": [
+          "battle"
+        ],
+        "summary": "Start Battle",
+        "operationId": "start_battle_api_battles_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BattleOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/battles/{battle_id}": {
+      "get": {
+        "tags": [
+          "battle"
+        ],
+        "summary": "Get Battle",
+        "operationId": "get_battle_api_battles__battle_id__get",
+        "parameters": [
+          {
+            "name": "battle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Battle Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BattleOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/battles/{battle_id}/questions/next": {
+      "post": {
+        "tags": [
+          "battle"
+        ],
+        "summary": "Next Battle Question",
+        "operationId": "next_battle_question_api_battles__battle_id__questions_next_post",
+        "parameters": [
+          {
+            "name": "battle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Battle Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuestionOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
           },
           "404": {
             "content": {
@@ -346,6 +965,10 @@
             "type": "integer",
             "title": "Gold Earned"
           },
+          "gold_lost": {
+            "type": "integer",
+            "title": "Gold Lost"
+          },
           "knowledge_earned": {
             "type": "integer",
             "title": "Knowledge Earned"
@@ -353,6 +976,36 @@
           "combo": {
             "type": "integer",
             "title": "Combo"
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChallengeOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReviewResultOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "battle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BattleOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -361,10 +1014,95 @@
           "correct_answer",
           "explanation",
           "gold_earned",
+          "gold_lost",
           "knowledge_earned",
-          "combo"
+          "combo",
+          "challenge",
+          "review",
+          "battle"
         ],
         "title": "AnswerOut"
+      },
+      "AttemptContext": {
+        "type": "string",
+        "enum": [
+          "learn",
+          "review",
+          "challenge",
+          "boss"
+        ],
+        "title": "AttemptContext"
+      },
+      "BattleOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BattleStatus"
+          },
+          "boss_health": {
+            "type": "integer",
+            "title": "Boss Health"
+          },
+          "boss_max_health": {
+            "type": "integer",
+            "title": "Boss Max Health"
+          },
+          "castle_health": {
+            "type": "integer",
+            "title": "Castle Health"
+          },
+          "castle_max_health": {
+            "type": "integer",
+            "title": "Castle Max Health"
+          },
+          "seconds_to_next_hit": {
+            "type": "integer",
+            "title": "Seconds To Next Hit"
+          },
+          "scores": {
+            "items": {
+              "$ref": "#/components/schemas/SkillScoreOut"
+            },
+            "type": "array",
+            "title": "Scores"
+          },
+          "skill_to_review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Skill"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "boss_health",
+          "boss_max_health",
+          "castle_health",
+          "castle_max_health",
+          "seconds_to_next_hit",
+          "scores",
+          "skill_to_review"
+        ],
+        "title": "BattleOut"
+      },
+      "BattleStatus": {
+        "type": "string",
+        "enum": [
+          "open",
+          "won",
+          "lost"
+        ],
+        "title": "BattleStatus"
       },
       "Building": {
         "type": "string",
@@ -401,6 +1139,83 @@
           "level_capped"
         ],
         "title": "BuildingOut"
+      },
+      "ChallengeOut": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ChallengeStatus"
+          },
+          "answered": {
+            "type": "integer",
+            "title": "Answered"
+          },
+          "correct": {
+            "type": "integer",
+            "title": "Correct"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "pass_mark": {
+            "type": "integer",
+            "title": "Pass Mark"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "answered",
+          "correct",
+          "total",
+          "pass_mark"
+        ],
+        "title": "ChallengeOut"
+      },
+      "ChallengeStatus": {
+        "type": "string",
+        "enum": [
+          "open",
+          "passed",
+          "failed"
+        ],
+        "title": "ChallengeStatus"
+      },
+      "ChallengeTurnOut": {
+        "properties": {
+          "progress": {
+            "$ref": "#/components/schemas/ChallengeOut"
+          },
+          "question": {
+            "$ref": "#/components/schemas/QuestionOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "progress",
+          "question"
+        ],
+        "title": "ChallengeTurnOut"
+      },
+      "CredentialsIn": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "CredentialsIn"
       },
       "Difficulty": {
         "type": "string",
@@ -464,6 +1279,10 @@
             "type": "integer",
             "title": "Combo"
           },
+          "has_open_challenge": {
+            "type": "boolean",
+            "title": "Has Open Challenge"
+          },
           "buildings": {
             "items": {
               "$ref": "#/components/schemas/BuildingOut"
@@ -479,9 +1298,41 @@
           "gold_capacity",
           "knowledge_points",
           "combo",
+          "has_open_challenge",
           "buildings"
         ],
         "title": "KingdomOut"
+      },
+      "NotebookOut": {
+        "properties": {
+          "due_count": {
+            "type": "integer",
+            "title": "Due Count"
+          },
+          "open_count": {
+            "type": "integer",
+            "title": "Open Count"
+          },
+          "reviews_to_patch": {
+            "type": "integer",
+            "title": "Reviews To Patch"
+          },
+          "reviews": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewOut"
+            },
+            "type": "array",
+            "title": "Reviews"
+          }
+        },
+        "type": "object",
+        "required": [
+          "due_count",
+          "open_count",
+          "reviews_to_patch",
+          "reviews"
+        ],
+        "title": "NotebookOut"
       },
       "QuestionKind": {
         "type": "string",
@@ -498,9 +1349,11 @@
             "format": "uuid",
             "title": "Attempt Id"
           },
+          "context": {
+            "$ref": "#/components/schemas/AttemptContext"
+          },
           "skill": {
-            "type": "string",
-            "title": "Skill"
+            "$ref": "#/components/schemas/Skill"
           },
           "kind": {
             "$ref": "#/components/schemas/QuestionKind"
@@ -535,13 +1388,13 @@
                 "type": "null"
               }
             ],
-            "title": "Options",
-            "description": "null nghĩa là người chơi tự gõ đáp án"
+            "title": "Options"
           }
         },
         "type": "object",
         "required": [
           "attempt_id",
+          "context",
           "skill",
           "kind",
           "difficulty",
@@ -549,8 +1402,249 @@
           "code",
           "options"
         ],
-        "title": "QuestionOut",
-        "description": "Không thêm đáp án hay lời giải thích vào đây: người chơi đọc được toàn bộ JSON này."
+        "title": "QuestionOut"
+      },
+      "ReportIn": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 5,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "ReportIn"
+      },
+      "ReviewOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "skill": {
+            "$ref": "#/components/schemas/Skill"
+          },
+          "difficulty": {
+            "$ref": "#/components/schemas/Difficulty"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "passed": {
+            "type": "integer",
+            "title": "Passed"
+          },
+          "due_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Due At"
+          },
+          "is_due": {
+            "type": "boolean",
+            "title": "Is Due"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "skill",
+          "difficulty",
+          "prompt",
+          "code",
+          "passed",
+          "due_at",
+          "is_due"
+        ],
+        "title": "ReviewOut"
+      },
+      "ReviewResultOut": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ReviewStatus"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "due_at"
+        ],
+        "title": "ReviewResultOut"
+      },
+      "ReviewStatus": {
+        "type": "string",
+        "enum": [
+          "opened",
+          "advanced",
+          "restarted",
+          "patched"
+        ],
+        "title": "ReviewStatus"
+      },
+      "SessionOut": {
+        "properties": {
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username"
+        ],
+        "title": "SessionOut"
+      },
+      "Skill": {
+        "type": "string",
+        "enum": [
+          "python_types",
+          "python_functions",
+          "python_classes",
+          "python_iterators",
+          "sql_join",
+          "sql_group_by",
+          "sql_null",
+          "sql_window"
+        ],
+        "title": "Skill"
+      },
+      "SkillMapOut": {
+        "properties": {
+          "unlock_cost": {
+            "type": "integer",
+            "title": "Unlock Cost"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillOut"
+            },
+            "type": "array",
+            "title": "Skills"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unlock_cost",
+          "skills"
+        ],
+        "title": "SkillMapOut"
+      },
+      "SkillOut": {
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Skill"
+          },
+          "topic": {
+            "$ref": "#/components/schemas/Topic"
+          },
+          "is_unlocked": {
+            "type": "boolean",
+            "title": "Is Unlocked"
+          },
+          "strength": {
+            "$ref": "#/components/schemas/Strength"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "answered_count": {
+            "type": "integer",
+            "title": "Answered Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "topic",
+          "is_unlocked",
+          "strength",
+          "rating",
+          "answered_count"
+        ],
+        "title": "SkillOut"
+      },
+      "SkillScoreOut": {
+        "properties": {
+          "skill": {
+            "$ref": "#/components/schemas/Skill"
+          },
+          "correct": {
+            "type": "integer",
+            "title": "Correct"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill",
+          "correct",
+          "total"
+        ],
+        "title": "SkillScoreOut"
+      },
+      "Strength": {
+        "type": "string",
+        "enum": [
+          "unknown",
+          "weak",
+          "average",
+          "strong"
+        ],
+        "title": "Strength"
+      },
+      "Topic": {
+        "type": "string",
+        "enum": [
+          "python",
+          "sql"
+        ],
+        "title": "Topic"
       },
       "UpgradeIn": {
         "properties": {

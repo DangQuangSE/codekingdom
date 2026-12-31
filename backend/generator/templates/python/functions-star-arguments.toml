@@ -1,0 +1,32 @@
+key = "py-functions-star-arguments"
+skill = "python_functions"
+difficulty = "MEDIUM"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+def show(first, *rest, last=0):
+    print(first, rest, last)
+
+show({{arguments}})
+'''
+explanation = "*rest gom các đối số vị trí còn lại vào một tuple. last đứng sau *rest nên chỉ nhận giá trị khi được gọi bằng tên."
+source = "https://docs.python.org/3/tutorial/controlflow.html"
+
+[[variants]]
+values = { arguments = "1, 2, 3" }
+distractors = ["1 (2,) 3", "1 [2, 3] 0", "1 2 3"]
+
+[[variants]]
+values = { arguments = "1, 2, last=3" }
+distractors = ["1 (2, 3) 0", "1 2 3", "1 [2] 3"]
+
+[[variants]]
+values = { arguments = "1, last=2" }
+distractors = ["1 (2,) 0", "1 None 2", "1 [] 2"]
+
+[[variants]]
+values = { arguments = "*[1, 2, 3], last=4" }
+distractors = ["[1, 2, 3] () 4", "1 [2, 3] 4", "1 (2, 3, 4) 0"]
+
+[[variants]]
+values = { arguments = "[1, 2], 3" }
+distractors = ["1 (2, 3) 0", "[1, 2] () 3", "[1, 2] 3 0"]

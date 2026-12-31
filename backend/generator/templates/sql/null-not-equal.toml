@@ -1,0 +1,35 @@
+key = "sql-null-not-equal"
+skill = "sql_null"
+difficulty = "HARD"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH heroes(name, guild) AS (
+  VALUES
+    ('An', 'red'),
+    ('Bo', NULL),
+    ('Chi', 'blue')
+)
+SELECT name
+FROM heroes
+WHERE {{condition}}
+ORDER BY name;
+'''
+explanation = "So sánh NULL bằng = hay <> đều cho kết quả NULL, nên WHERE bỏ dòng đó. IS DISTINCT FROM và IS NULL thì coi NULL như một giá trị bình thường để so sánh."
+source = "https://www.postgresql.org/docs/current/functions-comparison.html"
+
+[[variants]]
+values = { condition = "guild <> 'red'" }
+
+[[variants]]
+values = { condition = "guild IS DISTINCT FROM 'red'" }
+distractors = ["An\nBo\nChi", "Chi", "An"]
+
+[[variants]]
+values = { condition = "NOT (guild = 'blue')" }
+
+[[variants]]
+values = { condition = "guild IS NULL" }
+
+[[variants]]
+values = { condition = "guild = 'red'\n  OR guild <> 'red'" }
+distractors = ["An\nBo\nChi", "Chi", "Bo\nChi"]

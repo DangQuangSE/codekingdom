@@ -8,6 +8,7 @@ const kingdom: Kingdom = {
   gold_capacity: 200,
   knowledge_points: 0,
   combo: 0,
+  has_open_challenge: false,
   buildings: [],
 };
 

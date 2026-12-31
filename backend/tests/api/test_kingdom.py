@@ -85,7 +85,3 @@ def test_double_click_upgrades_once(player, db, clock):
         statuses = list(pool.map(lambda _: upgrade(player, "academy").status_code, range(2)))
     assert sorted(statuses) == [200, 409]
     assert player.get("/api/kingdom").json()["gold"] == 100
-
-
-def test_questions_are_not_built_yet(player):
-    assert player.post("/api/questions/next").status_code == 501

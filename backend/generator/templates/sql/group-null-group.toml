@@ -1,0 +1,41 @@
+key = "sql-group-null-group"
+skill = "sql_group_by"
+difficulty = "HARD"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH heroes(name, guild) AS (
+  VALUES
+    ('An', 'red'),
+    ('Bo', NULL),
+    ('Chi', 'red'),
+    ('Dũng', NULL),
+    ('Em', NULL)
+)
+SELECT guild,
+  {{expression}}
+FROM heroes
+GROUP BY guild
+ORDER BY guild;
+'''
+explanation = "GROUP BY gom mọi dòng có guild là NULL vào chung một nhóm, và ORDER BY tăng dần xếp nhóm đó cuối cùng. count(guild) của nhóm này bằng 0 vì count(cột) bỏ qua NULL."
+source = "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+
+[[variants]]
+values = { expression = "count(*)" }
+distractors = ["NULL | 3\nred | 2", "red | 3\nNULL | 2", "red | 2\nNULL | 0"]
+
+[[variants]]
+values = { expression = "count(guild)" }
+distractors = ["red | 2\nNULL | 3", "NULL | 2\nred | 3", "NULL | 3\nred | 2"]
+
+[[variants]]
+values = { expression = "min(name)" }
+distractors = ["NULL | Bo\nred | An", "red | An\nNULL | NULL", "red | Chi\nNULL | Em"]
+
+[[variants]]
+values = { expression = "count(*) - count(guild)" }
+distractors = ["red | 0\nNULL | 2", "red | 2\nNULL | 3", "red | 2\nNULL | 0"]
+
+[[variants]]
+values = { expression = "count(DISTINCT guild)" }
+distractors = ["NULL | 5\nred | 2", "red | 1\nNULL | 1", "red | 2\nNULL | 3"]

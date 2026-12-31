@@ -1,0 +1,32 @@
+key = "py-functions-rebinding"
+skill = "python_functions"
+difficulty = "MEDIUM"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+def change(numbers):
+    {{action}}
+
+values = [1, 2]
+change(values)
+print(values)
+'''
+explanation = "Tham số numbers ban đầu chỉ cùng danh sách với values. Sửa danh sách đó thì bên ngoài thấy, còn gán numbers = ... chỉ làm tên numbers trỏ sang danh sách khác."
+source = "https://docs.python.org/3/tutorial/controlflow.html"
+
+[[variants]]
+values = { action = "numbers.append(3)" }
+
+[[variants]]
+values = { action = "numbers = numbers + [3]" }
+
+[[variants]]
+values = { action = "numbers += [4]" }
+
+[[variants]]
+values = { action = "numbers[0] = 9" }
+
+[[variants]]
+values = { action = "numbers.append(5)\n    numbers = []" }
+
+[[variants]]
+values = { action = "numbers[:] = [7]" }

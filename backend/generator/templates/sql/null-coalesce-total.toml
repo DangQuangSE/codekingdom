@@ -1,0 +1,35 @@
+key = "sql-null-coalesce-total"
+skill = "sql_null"
+difficulty = "MEDIUM"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH results(score) AS (
+  VALUES
+    {{scores}}
+)
+SELECT count(score),
+  sum(coalesce(score, {{fallback}}))
+FROM results;
+'''
+explanation = "count(score) bỏ qua NULL. coalesce thay mỗi NULL bằng {{fallback}} trước khi cộng, nên sum tính cả các dòng đó."
+source = "https://www.postgresql.org/docs/current/functions-conditional.html"
+
+[[variants]]
+values = { scores = "(4), (NULL), (6)", fallback = 0 }
+distractors = ["3 | 10", "2 | NULL", "3 | NULL"]
+
+[[variants]]
+values = { scores = "(4), (NULL), (6)", fallback = 5 }
+distractors = ["3 | 15", "2 | 10", "3 | 10"]
+
+[[variants]]
+values = { scores = "(NULL), (NULL), (3)", fallback = 1 }
+distractors = ["3 | 5", "1 | 3", "3 | 3"]
+
+[[variants]]
+values = { scores = "(NULL::int), (NULL)", fallback = 2 }
+distractors = ["2 | 4", "0 | NULL", "0 | 0"]
+
+[[variants]]
+values = { scores = "(1), (2), (NULL), (NULL)", fallback = 10 }
+distractors = ["4 | 23", "2 | 3", "4 | 3"]

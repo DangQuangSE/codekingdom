@@ -1,0 +1,31 @@
+key = "py-types-slice-bounds"
+skill = "python_types"
+difficulty = "HARD"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+letters = list("abcde")
+print(letters[{{slice}}])
+'''
+explanation = "Cắt danh sách không báo lỗi khi chỉ số vượt quá độ dài, phần thừa bị bỏ qua. Bước âm thì đi từ phải sang trái. Phần tử ở chỉ số kết thúc không được lấy."
+source = "https://docs.python.org/3/tutorial/introduction.html"
+
+[[variants]]
+values = { slice = "3:10" }
+
+[[variants]]
+values = { slice = "7:10" }
+
+[[variants]]
+values = { slice = "::-2" }
+distractors = ["['e', 'd', 'c', 'b', 'a']", "['e', 'c']", "['a', 'c', 'e']"]
+
+[[variants]]
+values = { slice = "3:0:-1" }
+distractors = ["['d', 'c', 'b', 'a']", "['c', 'b', 'a']", "[]"]
+
+[[variants]]
+values = { slice = "-4:-1" }
+distractors = ["['b', 'c', 'd', 'e']", "['c', 'd']", "['a', 'b', 'c']"]
+
+[[variants]]
+values = { slice = "10:2:-1" }

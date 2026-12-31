@@ -1,20 +1,18 @@
 import { useEffect, useState } from "react";
-import type { Building, Kingdom } from "../../api/client";
+import type { Kingdom } from "../../api/client";
+import { BUILDING_NAMES, TEXT, TICK_MS } from "./constants";
 import { goldAt } from "./gold";
+import { UpgradeButton } from "./UpgradeButton";
 import { useUpgrade } from "./useKingdom";
 
-const BUILDING_NAMES: Record<Building["name"], string> = {
-  town_hall: "Tòa Thị Chính",
-  academy: "Học Viện",
-  treasury: "Kho Báu",
-};
+type Props = { kingdom: Kingdom; loadedAt: number; onChallenge: () => void };
 
-export function KingdomPanel({ kingdom, loadedAt }: { kingdom: Kingdom; loadedAt: number }) {
+export function KingdomPanel({ kingdom, loadedAt, onChallenge }: Props) {
   const [now, setNow] = useState(Date.now);
   const upgrade = useUpgrade();
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 1000);
+    const timer = setInterval(() => setNow(Date.now()), TICK_MS);
     return () => clearInterval(timer);
   }, []);
 
@@ -22,39 +20,40 @@ export function KingdomPanel({ kingdom, loadedAt }: { kingdom: Kingdom; loadedAt
 
   return (
     <section className="panel">
-      <h2>Thành trì</h2>
+      <h2>{TEXT.title}</h2>
       <dl className="stats">
         <div>
-          <dt>Vàng</dt>
+          <dt>{TEXT.gold}</dt>
           <dd>
             {gold} / {kingdom.gold_capacity}
           </dd>
         </div>
         <div>
-          <dt>Điểm Tri Thức</dt>
+          <dt>{TEXT.knowledge}</dt>
           <dd>{kingdom.knowledge_points}</dd>
         </div>
         <div>
-          <dt>Combo</dt>
+          <dt>{TEXT.combo}</dt>
           <dd>{kingdom.combo}</dd>
         </div>
       </dl>
-      <ul className="buildings">
+      <ul className="card-list">
         {kingdom.buildings.map((building) => (
           <li key={building.name}>
             <div>
               <strong>{BUILDING_NAMES[building.name]}</strong>
-              <span>Cấp {building.level}</span>
+              <span>
+                {TEXT.level} {building.level}
+              </span>
             </div>
-            <button
-              type="button"
-              disabled={upgrade.isPending || building.level_capped || gold < building.upgrade_cost}
-              onClick={() => upgrade.mutate(building)}
-            >
-              {building.level_capped
-                ? "Cần nâng Tòa Thị Chính"
-                : `Nâng cấp: ${building.upgrade_cost} vàng`}
-            </button>
+            <UpgradeButton
+              building={building}
+              gold={gold}
+              hasOpenChallenge={kingdom.has_open_challenge}
+              isPending={upgrade.isPending}
+              onUpgrade={() => upgrade.mutate(building)}
+              onChallenge={onChallenge}
+            />
           </li>
         ))}
       </ul>

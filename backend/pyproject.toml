@@ -5,6 +5,7 @@ description = "Web game ôn Python và SQL"
 requires-python = ">=3.12"
 dependencies = [
   "alembic>=1.14",
+  "argon2-cffi>=25.1",
   "fastapi>=0.121",
   "psycopg[binary]>=3.2",
   "pydantic-settings>=2.7",
@@ -17,9 +18,20 @@ dev = [
     "httpx2",
     "import-linter>=2.1",
     "mypy>=2.5.0",
+    "numpy>=2.2",
     "pytest>=8.3",
     "ruff>=0.8",
+    "torch>=2.9",
 ]
+
+# Bản chỉ dùng CPU: đủ nhanh cho LSTM nhỏ, và nhẹ hơn bản có CUDA vài GB.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [build-system]
 requires = ["hatchling"]
@@ -30,9 +42,10 @@ packages = ["src/codekingdom"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "--import-mode=importlib"
-markers = ["db: cần PostgreSQL thật"]
+markers = ["db: cần PostgreSQL thật", "docker: cần Docker để chạy sandbox"]
 
 [tool.mypy]
-files = ["src"]
+files = ["src", "generator", "training"]
 strict = true

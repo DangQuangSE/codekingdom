@@ -1,0 +1,39 @@
+key = "sql-group-having"
+skill = "sql_group_by"
+difficulty = "MEDIUM"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH orders(city, total) AS (
+  VALUES
+    ('Huế', 10),
+    ('Huế', 30),
+    ('Sa Pa', 25),
+    ('Vinh', 5),
+    ('Vinh', 6)
+)
+SELECT city, sum(total)
+FROM orders
+GROUP BY city
+HAVING {{condition}}
+ORDER BY city;
+'''
+explanation = "HAVING lọc cả nhóm sau khi đã gom và tính tổng. Nhóm được giữ thì mọi đơn của nhóm đều nằm trong tổng."
+source = "https://www.postgresql.org/docs/current/tutorial-agg.html"
+
+[[variants]]
+values = { condition = "count(*) > 1" }
+distractors = ["Vinh | 11\nHuế | 40", "Huế | 40\nSa Pa | 25", "Sa Pa | 25"]
+
+[[variants]]
+values = { condition = "sum(total) > 20" }
+distractors = ["Huế | 40", "Sa Pa | 25\nHuế | 40", "Huế | 40\nVinh | 11"]
+
+[[variants]]
+values = { condition = "count(*) = 1" }
+
+[[variants]]
+values = { condition = "max(total) < 30" }
+distractors = ["Sa Pa | 80\nVinh | 11", "Huế | 40\nSa Pa | 25\nVinh | 11", "Huế | 40\nVinh | 11"]
+
+[[variants]]
+values = { condition = "avg(total) = 20" }

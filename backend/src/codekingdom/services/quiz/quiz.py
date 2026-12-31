@@ -1,0 +1,105 @@
+import random
+from dataclasses import dataclass
+from datetime import datetime
+from uuid import UUID
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from codekingdom.core.quiz.constants import ACADEMY_CONTEXTS
+from codekingdom.core.quiz.enums import AttemptContext
+from codekingdom.core.quiz.questions import is_answer_correct
+from codekingdom.db.models import Attempt, Question
+from codekingdom.services.battle.battles import BattleView
+from codekingdom.services.errors import GameError
+from codekingdom.services.kingdom.challenges import ChallengeView
+from codekingdom.services.kingdom.kingdoms import lock_kingdom
+from codekingdom.services.quiz.attempts import (
+    QuestionView,
+    ask,
+    ask_review,
+    find_pending,
+    load_candidates,
+    new_attempt,
+)
+from codekingdom.services.quiz.constants import ALREADY_ANSWERED, ATTEMPT_NOT_FOUND
+from codekingdom.services.quiz.outcomes import Answered, settle_answer
+from codekingdom.services.quiz.reviews import ReviewResult, find_due_review
+
+
+@dataclass(frozen=True)
+class AnswerView:
+    is_correct: bool
+    correct_answer: str
+    explanation: str
+    gold_earned: int
+    gold_lost: int
+    knowledge_earned: int
+    combo: int
+    challenge: ChallengeView | None
+    review: ReviewResult | None
+    battle: BattleView | None
+
+
+def next_question(db: Session, user_id: UUID, now: datetime, rng: random.Random) -> QuestionView:
+    # Khóa thành trì để bấm đúp không tạo hai lượt hỏi.
+    lock_kingdom(db, user_id)
+    # Trả lại câu đang dở, để không đổi câu nhằm né câu khó mà vẫn giữ combo.
+    view = find_pending(db, Attempt.user_id == user_id, Attempt.context.in_(ACADEMY_CONTEXTS))
+    if view is None:
+        view = _ask_due_review(db, user_id, now) or ask(
+            db,
+            new_attempt(user_id, AttemptContext.LEARN, now),
+            load_candidates(db, user_id),
+            rng,
+        )
+    db.commit()
+    return view
+
+
+def answer_question(
+    db: Session, user_id: UUID, attempt_id: UUID, answer: str, now: datetime
+) -> AnswerView:
+    attempt = _lock_attempt(db, user_id, attempt_id)
+    question = db.get_one(Question, attempt.question_id)
+    kingdom = lock_kingdom(db, user_id)
+
+    is_correct = is_answer_correct(answer, question.correct_answer, question.options is not None)
+    attempt.answer = answer
+    attempt.answered_at = now
+    attempt.is_correct = is_correct
+    outcome = settle_answer(db, Answered(attempt, question, kingdom, is_correct, now))
+    view = AnswerView(
+        is_correct=is_correct,
+        correct_answer=question.correct_answer,
+        explanation=question.explanation,
+        gold_earned=outcome.reward.gold_earned,
+        gold_lost=outcome.reward.gold_lost,
+        knowledge_earned=outcome.reward.knowledge_earned,
+        combo=kingdom.combo,
+        challenge=outcome.challenge,
+        review=outcome.review,
+        battle=outcome.battle,
+    )
+    db.commit()
+    return view
+
+
+def _ask_due_review(db: Session, user_id: UUID, now: datetime) -> QuestionView | None:
+    review = find_due_review(db, user_id, now)
+    if review is None:
+        return None
+    return ask_review(db, new_attempt(user_id, AttemptContext.REVIEW, now), review)
+
+
+def _lock_attempt(db: Session, user_id: UUID, attempt_id: UUID) -> Attempt:
+    attempt = db.scalar(
+        select(Attempt)
+        .where(Attempt.id == attempt_id, Attempt.user_id == user_id)
+        .with_for_update()
+    )
+    if attempt is None:
+        raise GameError(*ATTEMPT_NOT_FOUND)
+    if attempt.answered_at is not None:
+        raise GameError(*ALREADY_ANSWERED)
+    return attempt

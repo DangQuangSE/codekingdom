@@ -1,10 +1,19 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { type AnswerResult, api, type Question, unwrap } from "../../api/client";
-import { queryKeys } from "../../api/queryKeys";
+import { type AnswerResult, api, type ChallengeTurn, type Question, unwrap } from "../../api/client";
+import { progressKeys, queryKeys } from "../../api/queryKeys";
 
 export function useNextQuestion() {
   return useMutation({
     mutationFn: () => unwrap<Question>(api.POST("/api/questions/next")),
+  });
+}
+
+export function useChallengeTurn() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (townHallLevel: number) =>
+      unwrap<ChallengeTurn>(api.POST("/api/challenges", { body: { from_level: townHallLevel } })),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.kingdom }),
   });
 }
 
@@ -18,6 +27,19 @@ export function useAnswer() {
           body: { answer },
         }),
       ),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.kingdom }),
+    onSuccess: () =>
+      Promise.all(progressKeys.map((queryKey) => queryClient.invalidateQueries({ queryKey }))),
+  });
+}
+
+export function useReportQuestion() {
+  return useMutation({
+    mutationFn: ({ attemptId, reason }: { attemptId: string; reason: string }) =>
+      unwrap(
+        api.POST("/api/attempts/{attempt_id}/report", {
+          params: { path: { attempt_id: attemptId } },
+          body: { reason },
+        }),
+      ),
   });
 }

@@ -76,6 +76,7 @@ app  ->  features/<tên>  ->  components, api
 | FE-22 | `key` là ID của dữ liệu, không dùng số thứ tự nếu danh sách đổi được | |
 | FE-23 | Chữ hiển thị bằng tiếng Việt có dấu, tên trong code bằng tiếng Anh | |
 | FE-24 | Chú thích giải thích **vì sao**. Không diễn lại code, không để code đã tắt | |
+| FE-36 | Câu chữ, giới hạn và con số có ý nghĩa nằm trong `constants.ts` của từng thư mục (`TEXT`, `MESSAGES`, `LIMITS`). Không viết thẳng vào component hay hàm | |
 
 ## 5. Giao diện
 

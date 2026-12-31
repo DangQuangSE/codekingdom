@@ -1,79 +1,25 @@
 /** API giả cho `pnpm dev:mock`, để làm giao diện mà không cần chạy backend. */
-import { http, HttpResponse } from "msw";
 import { setupWorker } from "msw/browser";
-import type { AnswerResult, Kingdom, Question } from "../api/client";
+import { battleHandlers } from "./battle";
+import { kingdomHandlers } from "./kingdom";
+import { quizHandlers } from "./quiz";
+import { reviewHandlers } from "./reviews";
+import { sessionHandlers } from "./session";
+import { skillHandlers } from "./skills";
 
-const kingdom: Kingdom = {
-  gold: 120,
-  gold_rate_per_hour: 60,
-  gold_capacity: 200,
-  knowledge_points: 0,
-  combo: 0,
-  buildings: [
-    { name: "town_hall", level: 2, upgrade_cost: 300, level_capped: false },
-    { name: "academy", level: 1, upgrade_cost: 80, level_capped: false },
-    { name: "treasury", level: 2, upgrade_cost: 200, level_capped: true },
-  ],
-};
-
-type MockQuestion = { question: Question; answer: string; explanation: string };
-
-const questions: MockQuestion[] = [
-  {
-    question: {
-      attempt_id: "00000000-0000-4000-8000-000000000001",
-      skill: "Kiểu dữ liệu",
-      kind: "output",
-      difficulty: "EASY",
-      prompt: "Đoạn code này in ra gì?",
-      code: "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
-      options: ["[1, 2]", "[1, 2, 3]", "[3]", "Báo lỗi"],
-    },
-    answer: "[1, 2, 3]",
-    explanation: "a và b cùng trỏ tới một list, nên thêm vào b cũng là thêm vào a.",
-  },
-  {
-    question: {
-      attempt_id: "00000000-0000-4000-8000-000000000002",
-      skill: "Hàm và phạm vi biến",
-      kind: "output",
-      difficulty: "MEDIUM",
-      prompt: "Đoạn code này in ra gì?",
-      code: "def add(x, items=[]):\n    items.append(x)\n    return items\n\nadd(1)\nprint(add(2))",
-      options: null,
-    },
-    answer: "[1, 2]",
-    explanation: "Giá trị mặc định chỉ được tạo một lần, nên hai lần gọi dùng chung một list.",
-  },
-];
-let asked = 0;
-
-function refuse(status: number, code: string, message: string) {
-  return HttpResponse.json({ code, message }, { status });
-}
-
-export const worker = setupWorker(
-  http.post("/api/session/guest", () => new HttpResponse(null, { status: 204 })),
-  http.get("/api/kingdom", () => HttpResponse.json(kingdom)),
-  http.post("/api/buildings/:name/upgrade", () =>
-    refuse(409, "LEVEL_CHANGED", "Bản giả lập chưa hỗ trợ nâng cấp."),
-  ),
-  http.post("/api/questions/next", () =>
-    HttpResponse.json(questions[asked++ % questions.length]?.question),
-  ),
-  http.post("/api/attempts/:id/answer", async ({ params, request }) => {
-    const asking = questions.find(({ question }) => question.attempt_id === params.id);
-    if (!asking) return refuse(404, "ATTEMPT_NOT_FOUND", "Không tìm thấy câu hỏi.");
-    const { answer } = (await request.json()) as { answer: string };
-    const isCorrect = answer.trim() === asking.answer;
-    kingdom.combo = isCorrect ? kingdom.combo + 1 : 0;
-    return HttpResponse.json<AnswerResult>({
-      is_correct: isCorrect,
-      correct_answer: asking.answer,
-      explanation: asking.explanation,
-      gold_earned: isCorrect ? 10 : 0,
-      knowledge_earned: isCorrect ? 1 : 0,
-      combo: kingdom.combo,
-    });
-  }),
+const worker = setupWorker(
+  ...sessionHandlers,
+  ...kingdomHandlers,
+  ...quizHandlers,
+  ...battleHandlers,
+  ...reviewHandlers,
+  ...skillHandlers,
 );
+
+let starting: ReturnType<typeof worker.start> | undefined;
+
+/** Ở chế độ dev, React chạy effect hai lần, còn MSW báo lỗi nếu bị bật lần thứ hai. */
+export function startWorker() {
+  starting ??= worker.start({ onUnhandledFrame: "bypass" });
+  return starting;
+}

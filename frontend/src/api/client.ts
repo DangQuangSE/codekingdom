@@ -1,10 +1,21 @@
 import createClient from "openapi-fetch";
+import { CONNECTION_ERROR, MAX_RETRIES } from "./constants";
 import type { components, paths } from "./schema";
 
 type Schemas = components["schemas"];
+export type SessionInfo = Schemas["SessionOut"];
+export type Credentials = Schemas["CredentialsIn"];
 export type Kingdom = Schemas["KingdomOut"];
 export type Building = Schemas["BuildingOut"];
+export type SkillMap = Schemas["SkillMapOut"];
+export type Skill = Schemas["SkillOut"];
 export type Question = Schemas["QuestionOut"];
+export type Challenge = Schemas["ChallengeOut"];
+export type ChallengeTurn = Schemas["ChallengeTurnOut"];
+export type Battle = Schemas["BattleOut"];
+export type Notebook = Schemas["NotebookOut"];
+export type Review = Schemas["ReviewOut"];
+export type ReviewResult = Schemas["ReviewResultOut"];
 export type AnswerResult = Schemas["AnswerOut"];
 
 export const api = createClient<paths>();
@@ -29,7 +40,7 @@ export async function unwrap<T>(
   throw new ApiError(
     response.status,
     code ?? "UNKNOWN",
-    message ?? "Không kết nối được máy chủ. Hãy thử lại.",
+    message ?? CONNECTION_ERROR,
   );
 }
 
@@ -39,5 +50,5 @@ export function isSignedOut(error: unknown): boolean {
 
 /** Lỗi có chủ đích từ server (401, 409...) thì thử lại cũng vô ích. */
 export function shouldRetry(failureCount: number, error: unknown): boolean {
-  return !(error instanceof ApiError && error.status < 500) && failureCount < 2;
+  return !(error instanceof ApiError && error.status < 500) && failureCount < MAX_RETRIES;
 }

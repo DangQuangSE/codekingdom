@@ -45,7 +45,7 @@ Người chơi hóa thân thành một **Thành Chủ (Lord of Code)**, một tr
 
 ### 3.1. Quản Lý Thành Trì (Base Management)
 
-* **Tòa Thị Chính (Main Core / CPU):** Cấp của Tòa Thị Chính giới hạn cấp tối đa của các công trình khác. Muốn nâng cấp phải trả vàng và trả lời đúng ít nhất **4 trên 5** câu hỏi tổng hợp.
+* **Tòa Thị Chính (Main Core / CPU):** Cấp của Tòa Thị Chính giới hạn cấp tối đa của các công trình khác. Muốn nâng cấp phải trả vàng và trả lời đúng ít nhất **4 trên 5** câu hỏi tổng hợp. Vàng chỉ bị trừ khi vượt qua; trượt thì thử lại ngay với câu khác. Trong lúc thử thách còn dở, người chơi chưa nâng được công trình khác.
 * **Học Viện Hoàng Gia (The Academy):** Nơi trả lời câu hỏi, nguồn thu vàng và Điểm Tri Thức chính. Cấp càng cao, vàng sinh ra theo giây càng nhiều.
 * **Kho Báu (Memory / RAM):** Giới hạn lượng vàng tối đa. Khi đầy, phần dư bị mất (Memory Leak), nên người chơi có lý do quay lại và nâng cấp.
 
@@ -72,8 +72,10 @@ Bản đầu chỉ dùng hai loại tài nguyên: **Vàng** để nâng cấp v�
 | MEDIUM | 20 | x2 | x3 |
 | HARD | 35 | x2 | x3 |
 
+* **Điểm Tri Thức:** EASY 1, MEDIUM 2, HARD 3 điểm, không nhân combo. Ban đầu mở sẵn Kiểu dữ liệu và JOIN; mỗi kỹ năng sau tốn 10 điểm.
+* **Bỏ dở câu hỏi:** lần sau vẫn nhận đúng câu đó, để không né được câu khó.
 * **Trả lời sai:** không mất tài nguyên và không phải chờ. Combo về 0, game hiện lời giải thích, rồi đưa câu đó vào **Sổ Sửa Bug**.
-* **Sổ Sửa Bug:** một câu cùng kỹ năng và gần độ khó sẽ xuất hiện lại sau 1 ngày, 3 ngày, rồi 7 ngày. Trả lời đúng cả ba lần thì bug được "vá" và nhận thưởng.
+* **Sổ Sửa Bug:** một câu cùng kỹ năng và gần độ khó sẽ xuất hiện lại sau 1 ngày, 3 ngày, rồi 7 ngày. Trả lời đúng cả ba lần thì bug được "vá" và nhận thêm phần thưởng bằng một câu HARD, không nhân combo. Sai lần nào thì hẹn lại từ đầu.
 
 Phần thưởng tính theo độ khó và trả lời sai làm mất combo, nên cố tình trả lời sai để nhận câu dễ không có lợi về lâu dài.
 
@@ -90,14 +92,16 @@ Phần thưởng tính theo độ khó và trả lời sai làm mất combo, nê
 
 Tính năng này chỉ làm khi còn thời gian.
 
-* **Lối chơi:** Boss có 100 máu, thành trì có 100 máu. Trả lời đúng gây sát thương theo độ khó.
-* **Nhịp tấn công (Tick Rate):** cứ 12 giây Boss ra đòn một lần. Trả lời sai không bị phạt thêm, nhưng đã mất thời gian.
+* **Lối chơi:** Boss có 100 máu, thành trì có 100 máu. Trả lời đúng gây sát thương theo độ khó: EASY 10, MEDIUM 15, HARD 20.
+* **Nhịp tấn công (Tick Rate):** cứ 12 giây Boss ra đòn một lần, mỗi đòn trừ 5 máu, nên một trận dài nhất 4 phút. Trả lời sai không bị phạt thêm, nhưng đã mất thời gian.
 * **Cách tính đòn:** server không chạy bộ đếm. Mỗi lần có yêu cầu, server tính lại từ mốc bắt đầu: `so_don = (bay_gio - bat_dau) // 12`. Server khởi động lại cũng không mất trận.
 * **Boss thích nghi:** khoảng 60% câu hỏi rơi vào kỹ năng yếu nhất của người chơi theo The Oracle, 40% còn lại chia cho các kỹ năng khác.
-* **Không cập nhật trình độ từ trận Boss:** áp lực thời gian đo cả tốc độ đọc, nên kết quả trận chỉ dùng để thưởng.
+* **Không cập nhật trình độ từ trận Boss:** áp lực thời gian đo cả tốc độ đọc, nên kết quả trận chỉ dùng để thưởng. Câu sai cũng không vào Sổ Sửa Bug, combo giữ nguyên.
+* **Thắng:** nhận 100 vàng và 5 Điểm Tri Thức. **Thua:** không mất gì, đánh lại được ngay.
+* **Rời trận:** Boss vẫn ra đòn. Quay lại khi trận chưa kết thúc thì đánh tiếp đúng câu đang dở.
 * **Sau trận:** hiện bảng điểm theo kỹ năng và gợi ý phần nên ôn.
 
-Boss đầu tiên là `NoneType Phantom`. Chỉ số máu và nhịp ra đòn là giá trị khởi điểm, cần chỉnh lại sau khi chơi thử.
+Boss đầu tiên là `NoneType Phantom`. Máu, sát thương, nhịp ra đòn và phần thưởng là giá trị khởi điểm, cần chỉnh lại sau khi chơi thử.
 
 ### 3.4. Các Tính Năng Làm Sau
 
@@ -137,7 +141,7 @@ do_kho   = do_kho   - K * (ket_qua - P)
 | Độ khó câu hỏi | EASY 1000, MEDIUM 1200, HARD 1400 |
 | `K` | 32 cho người chơi, 16 cho câu hỏi |
 
-**Dữ liệu:** ASSISTments hoặc EdNet.
+**Dữ liệu:** ASSISTments 2009-2010. Cách tải và chạy nằm ở [evaluation.md](evaluation.md).
 
 * Kiểm tra giấy phép sử dụng trước khi dùng.
 * Kiểm tra và bỏ bản ghi trùng. Một lượt trả lời gắn nhiều kỹ năng có thể bị lặp thành nhiều dòng, làm AUC cao giả.
@@ -170,10 +174,18 @@ LLM chỉ viết đoạn code hoặc câu truy vấn. **Đáp án lấy từ k�
 
 1. LLM mã nguồn mở viết một **mẫu câu có tham số**. Mỗi mẫu tạo ra nhiều biến thể bằng cách đổi giá trị đầu vào.
 2. Chạy từng biến thể trong sandbox để lấy đáp án.
-3. Cho LLM đoán output nhiều lần. Các lần đoán sai trở thành lựa chọn nhiễu.
+3. Cho LLM đoán output mười lần, mỗi lần nháp một hai câu ngắn. Các lần đoán sai trở thành lựa chọn nhiễu.
 4. Nếu không đủ 3 lựa chọn nhiễu khác nhau thì chuyển thành câu tự gõ.
 5. Tỷ lệ LLM đoán sai dùng để gợi ý độ khó ban đầu. Elo sẽ chỉnh lại theo người chơi thật.
 6. Người duyệt xem từng mẫu câu qua pull request trước khi đưa vào game.
+
+**Công cụ:** `qwen3.5:9b` (giấy phép Apache 2.0) chạy bằng Ollama ngay trên máy người soạn, vừa card đồ họa 12 GB.
+
+**Kinh nghiệm khi thử:**
+
+* Cả 18 bản nháp LLM viết đều chạy được, nhưng không bản nào dùng nguyên được. Biến thể thường chỉ đổi con số, và 4 bản không hề chạm tới chỗ dễ nhầm cần kiểm tra. Người soạn giữ ý tưởng rồi viết lại; 14 mẫu SQL cuối viết tay từ đầu.
+* Bắt LLM trả lời ngay thì nó đoán bừa: đúng 5/24 lần, so với 15/24 khi được nháp ngắn. Có nháp thì các lần sai cũng giống lỗi của người học hơn.
+* Người soạn đọc hết lựa chọn nhiễu và bỏ cái vô lý. Câu có đáp án dài hoặc nhiều dòng mà thiếu lựa chọn thì lấy thêm đáp án của biến thể cùng mẫu, vì gõ tay đáp án dài trên điện thoại rất khó.
 
 **Sandbox:**
 
@@ -187,12 +199,14 @@ LLM chỉ viết đoạn code hoặc câu truy vấn. **Đáp án lấy từ k�
 
 Chạy ngoại tuyến theo lô trên máy cá nhân hoặc Google Colab. Server game chỉ đọc câu hỏi đã duyệt, nên không cần GPU.
 
-1. Cắt tài liệu chính thức (Python, PostgreSQL) thành đoạn và tạo embedding.
+1. Cắt tài liệu chính thức (Python, PostgreSQL) thành đoạn theo từng mục và tạo embedding bằng `qwen3-embedding:0.6b`.
 2. Tìm các đoạn liên quan đến kỹ năng cần thêm câu hỏi.
 3. LLM mã nguồn mở viết câu hỏi dạng JSON, kiểm tra khuôn dạng bằng Pydantic.
-4. Lọc tự động: đủ 4 lựa chọn khác nhau, không trùng câu cũ (so embedding).
-5. Cho LLM trả lời lại câu hỏi mà không thấy đáp án. Nếu kết quả khác đáp án đã ghi thì loại.
-6. Xuất ra file JSONL, kèm đoạn tài liệu gốc. Người duyệt xem qua pull request và xác nhận chỉ có một đáp án đúng. Chỉ câu đã merge mới được nạp vào game.
+4. Lọc tự động: đủ 4 lựa chọn khác nhau, câu trích dẫn có thật trong tài liệu, không trùng câu cũ (so embedding).
+5. Cho LLM đọc lại đoạn tài liệu và trả lời ba lần mà không thấy đáp án. Có lần nào khác đáp án đã ghi thì loại.
+6. Xuất ra file TOML, kèm câu trích dẫn và link tới mục nguồn. Người duyệt xem qua pull request và xác nhận chỉ có một đáp án đúng. Chỉ câu đã merge mới được nạp vào game.
+
+**Kết quả lần đầu:** từ 48 chủ đề, LLM viết 129 câu, 99 câu qua bộ lọc, duyệt sơ bộ giữ 43 câu. Lý do bỏ nhiều nhất là sai kiến thức và câu chữ khó hiểu (mỗi loại 15 câu), rồi tới có hơn một đáp án đúng (10 câu). Bước cho LLM tự trả lời lại gần như không bắt được lỗi nào trong số này, nên không thể thay người duyệt.
 
 ### 4.5. Chỉ Số Đo Lường
 
@@ -202,10 +216,12 @@ Chạy ngoại tuyến theo lô trên máy cá nhân hoặc Google Colab. Server
 | Elo | AUC / log loss | *điền sau* |
 | Logistic regression | AUC / log loss | *điền sau* |
 | Deep Knowledge Tracing | AUC / log loss | *điền sau* |
-| Câu đoán output | % LLM tự đoán đúng output, so với kết quả chạy thật | *điền sau* |
-| Sinh câu hỏi từ tài liệu | % dùng được, duyệt tay 100 câu | *điền sau* |
+| Câu đoán output | % LLM tự đoán đúng output, so với kết quả chạy thật | 52,9% (Python 69,7%, SQL 34,6%) |
+| Sinh câu hỏi từ tài liệu | % dùng được, duyệt tay 100 câu | 43% (43/99, Claude duyệt sơ bộ, chờ người duyệt xác nhận) |
 
 Bốn dòng đầu đo trên cùng một tập test của dữ liệu công khai.
+
+Dòng câu đoán output đo `qwen3.5:9b` trên 207 biến thể của 40 mẫu câu, mỗi câu đoán 10 lần và chỉ nháp ngắn. Khác nhau ở dấu cách, dấu nháy hay dấu phẩy vẫn tính là đúng. Số này cho thấy vì sao đáp án phải lấy từ kết quả chạy thật.
 
 ---
 
@@ -221,7 +237,7 @@ Bốn dòng đầu đo trên cùng một tập test của dữ liệu công khai
 | Nối frontend với backend | JSON API, type của frontend sinh từ OpenAPI, dữ liệu giả bằng MSW |
 | Trận Boss | Frontend hỏi lại trạng thái mỗi 2 giây, không cần WebSocket |
 | Tìm kiếm embedding | NumPy, chạy ngoại tuyến. Vài nghìn đoạn tài liệu nên chưa cần pgvector |
-| AI | scikit-learn, PyTorch, Hugging Face Transformers |
+| AI | NumPy (logistic regression), PyTorch (Deep Knowledge Tracing), Ollama (LLM và embedding chạy trên máy) |
 | Kiểm thử, đóng gói | pytest, Ruff, import-linter, Vitest, Docker Compose, GitHub Actions |
 
 ### 5.2. Cấu Trúc Thư Mục
@@ -233,9 +249,9 @@ codekingdom/
 ├── backend/                 # một project Python
 │   ├── src/codekingdom/     # phần được deploy
 │   │   ├── api/             # route, khuôn dạng JSON
-│   │   ├── services/        # thao tác của người chơi, giữ transaction
-│   │   ├── core/            # luật game thuần Python
-│   │   ├── oracle/          # Elo, chọn câu hỏi (tuần 3)
+│   │   ├── services/        # thao tác của người chơi, giữ transaction; chia theo module
+│   │   ├── core/            # luật game thuần Python; chia theo module
+│   │   ├── oracle/          # Elo, chọn câu hỏi
 │   │   └── db/              # bảng dữ liệu, kết nối
 │   ├── migrations/
 │   ├── content/questions/   # câu đã duyệt, dạng JSONL (tuần 2)
@@ -257,7 +273,7 @@ codekingdom/
 * Lớp trên chỉ gọi xuống lớp dưới: `api` -> `services` -> `db` -> `core`. CI kiểm tra bằng import-linter.
 * `core/` và `oracle/` không import FastAPI hay SQLAlchemy, nên test rất nhanh. `training/` dùng chung đúng file Elo với game.
 * Next.js chỉ làm giao diện, không viết Route Handler hay Server Action. Luật game chỉ nằm ở backend.
-* Server không cài PyTorch hay Transformers.
+* Server không cài NumPy hay PyTorch, và không gọi LLM.
 * Frontend không tự tính thưởng. Vàng và combo luôn lấy từ server.
 
 ### 5.3. Bảng Dữ Liệu Chính
@@ -265,10 +281,13 @@ codekingdom/
 | Bảng | Nội dung |
 |---|---|
 | `users` | Tài khoản, gồm cả người chơi thử. Khi đăng ký thì giữ nguyên tiến độ |
+| `login_sessions` | Phiên đăng nhập, gồm cả người chơi thử |
 | `kingdoms` | Vàng, Điểm Tri Thức, cấp công trình, combo, thời điểm cập nhật cuối |
 | `questions` | Nội dung, dạng câu, lựa chọn, đáp án, giải thích, kỹ năng, điểm độ khó, mẫu câu gốc, còn dùng hay đã gỡ, nguồn |
 | `attempts` | Ai trả lời câu nào, đúng/sai, mất bao lâu, và các cột phục vụ đánh giá bên dưới |
-| `skills` | Trình độ của từng người theo từng kỹ năng |
+| `challenges` | Mỗi lần thử nâng Tòa Thị Chính và kết quả |
+| `skills` | Kỹ năng đã mở, trình độ của từng người theo từng kỹ năng |
+| `question_reports` | Câu hỏi bị người chơi báo lỗi, kèm lý do |
 | `reviews` | Sổ Sửa Bug: câu cần ôn và ngày đến hạn |
 | `battles` | Trận Boss: thời điểm bắt đầu, máu và kết quả |
 
@@ -289,14 +308,24 @@ Mọi đường dẫn có tiền tố `/api`, nhận và trả JSON.
 
 | Phương thức | Đường dẫn | Việc |
 |---|---|---|
+| GET | `/health` | Server còn chạy không |
+| GET | `/session` | Tên người chơi, rỗng nếu đang chơi thử |
 | POST | `/session/guest` | Bắt đầu chơi thử |
+| POST | `/session/register` | Tạo tài khoản, giữ nguyên tiến độ chơi thử |
+| POST | `/session/login` | Đăng nhập. Sai 5 lần thì khóa 15 phút |
+| POST | `/session/logout` | Đăng xuất |
 | GET | `/kingdom` | Xem thành trì, tính vàng đã sinh ra |
 | POST | `/buildings/{name}/upgrade` | Nâng cấp công trình |
+| POST | `/challenges` | Mở thử thách nâng Tòa Thị Chính, hoặc lấy câu tiếp theo |
 | POST | `/questions/next` | The Oracle chọn câu tiếp theo |
 | POST | `/attempts/{id}/answer` | Trả lời, nhận thưởng |
+| POST | `/attempts/{id}/report` | Báo lỗi câu hỏi |
 | GET | `/skills` | Bản đồ kỹ năng của người chơi |
-| POST | `/battles` | Bắt đầu trận Boss |
+| POST | `/skills/{name}/unlock` | Mở kỹ năng bằng Điểm Tri Thức |
+| GET | `/reviews` | Sổ Sửa Bug: câu chưa vá và ngày đến hạn |
+| POST | `/battles` | Bắt đầu trận Boss, hoặc quay lại trận đang dở |
 | GET | `/battles/{id}` | Trạng thái trận Boss, tính lại số đòn đã ra |
+| POST | `/battles/{id}/questions/next` | Câu tiếp theo trong trận |
 
 ### 5.5. Quy Tắc Chống Lỗi Và Gian Lận
 

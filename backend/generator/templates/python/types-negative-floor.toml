@@ -1,0 +1,29 @@
+key = "py-types-negative-floor"
+skill = "python_types"
+difficulty = "MEDIUM"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+print({{a}} // {{b}}, {{a}} % {{b}})
+'''
+explanation = "Phép // làm tròn xuống về phía âm vô cực, không cắt về 0. Phép % lấy phần còn lại sao cho cùng dấu với số chia {{b}}."
+source = "https://docs.python.org/3/reference/expressions.html"
+
+[[variants]]
+values = { a = -7, b = 2 }
+distractors = ["-3 -1", "-4 -1", "-3 1"]
+
+[[variants]]
+values = { a = 7, b = -2 }
+distractors = ["-3 1", "-4 1", "-3 -1"]
+
+[[variants]]
+values = { a = -9, b = 4 }
+distractors = ["-2 -1", "-3 -1", "-2 3"]
+
+[[variants]]
+values = { a = 9, b = -4 }
+distractors = ["-2 1", "-3 3", "-2 -3"]
+
+[[variants]]
+values = { a = -8, b = 3 }
+distractors = ["-2 -2", "-3 -2", "-2 1"]

@@ -1,0 +1,14 @@
+**
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/alembic.ini
+!backend/src
+!backend/migrations
+!backend/content
+!frontend
+frontend/node_modules
+frontend/.next
+frontend/out
+!docker
+**/__pycache__
+**/.env*

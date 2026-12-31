@@ -1,0 +1,35 @@
+key = "sql-join-null-keys"
+skill = "sql_join"
+difficulty = "MEDIUM"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH a(k) AS (
+  VALUES {{left}}
+), b(k) AS (
+  VALUES {{right}}
+)
+SELECT count(*)
+FROM a
+{{join}} b ON a.k = b.k;
+'''
+explanation = "NULL = NULL cho kết quả NULL, không phải đúng, nên hai dòng có khóa NULL không ghép với nhau. LEFT JOIN vẫn giữ các dòng của bảng a, FULL JOIN giữ các dòng của cả hai bảng."
+source = "https://www.postgresql.org/docs/current/functions-comparison.html"
+
+[[variants]]
+values = { left = "(1), (NULL)", right = "(1), (NULL)", join = "JOIN" }
+
+[[variants]]
+values = { left = "(1), (NULL)", right = "(1), (NULL)", join = "LEFT JOIN" }
+distractors = ["1", "4", "3"]
+
+[[variants]]
+values = { left = "(1), (1), (NULL)", right = "(1), (1), (NULL)", join = "JOIN" }
+distractors = ["2", "1", "5"]
+
+[[variants]]
+values = { left = "(NULL::int), (NULL)", right = "(NULL::int), (NULL)", join = "JOIN" }
+distractors = ["1", "2", "4"]
+
+[[variants]]
+values = { left = "(1), (NULL), (NULL)", right = "(1), (NULL)", join = "FULL JOIN" }
+distractors = ["3", "5", "2"]

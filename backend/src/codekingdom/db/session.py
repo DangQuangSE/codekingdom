@@ -13,6 +13,5 @@ def get_engine() -> Engine:
 
 
 def get_session() -> Iterator[Session]:
-    """Service tự commit. Thoát ra mà chưa commit thì mọi thay đổi bị hủy."""
     with Session(get_engine()) as session:
         yield session

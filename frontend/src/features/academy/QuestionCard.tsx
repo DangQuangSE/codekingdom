@@ -1,5 +1,7 @@
 import type { FormEvent } from "react";
 import type { Question } from "../../api/client";
+import { DIFFICULTY_NAMES, SKILL_NAMES } from "../../api/labels";
+import { QUESTION_LABELS, TEXT } from "./constants";
 
 type Props = {
   question: Question;
@@ -11,7 +13,8 @@ export function QuestionCard({ question, locked, onAnswer }: Props) {
   return (
     <article>
       <p className="meta">
-        {question.skill} · {question.difficulty}
+        {QUESTION_LABELS[question.context]}
+        {SKILL_NAMES[question.skill]} · {DIFFICULTY_NAMES[question.difficulty]}
       </p>
       <p>{question.prompt}</p>
       {question.code && (
@@ -43,11 +46,11 @@ function TypedAnswer({ locked, onAnswer }: Omit<Props, "question">) {
   return (
     <form onSubmit={submit}>
       <label>
-        Kết quả in ra
+        {TEXT.typedAnswer}
         <textarea name="answer" rows={3} required disabled={locked} />
       </label>
       <button type="submit" disabled={locked}>
-        Trả lời
+        {TEXT.submit}
       </button>
     </form>
   );

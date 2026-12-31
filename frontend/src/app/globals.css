@@ -17,23 +17,41 @@ main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
 .layout { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
 .panel { min-width: 0; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
 .panel h2 { margin-top: 0; }
+.panel h3 { margin: 1rem 0 0.5rem; font-size: 1rem; }
 .stats { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0 0 1rem; }
 .stats dt, .meta { color: var(--muted); font-size: 0.875rem; }
 .stats dd { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
-.buildings { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.buildings li { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; padding: 0.75rem; border: 1px solid var(--line); border-radius: 8px; }
-.buildings span { margin-left: 0.5rem; color: var(--muted); }
-button, textarea { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; }
+.card-list { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.card-list li { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; padding: 0.75rem; border: 1px solid var(--line); border-radius: 8px; }
+.card-list span { margin-left: 0.5rem; color: var(--muted); }
+button, input, textarea { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; }
 button { min-height: 44px; padding: 0.5rem 1rem; cursor: pointer; }
 button:hover:enabled { border-color: var(--gold); }
 button:disabled { opacity: 0.55; cursor: default; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .primary { margin-top: 1rem; background: var(--gold); border-color: var(--gold); color: #1b1505; font-weight: 700; }
 .options { display: grid; gap: 0.5rem; }
-.options button { text-align: left; font-family: ui-monospace, monospace; }
-pre { overflow-x: auto; padding: 0.75rem; background: var(--bg); border-radius: 8px; }
-textarea { display: block; width: 100%; margin: 0.25rem 0 0.5rem; padding: 0.5rem; font-family: ui-monospace, monospace; }
+.options button { text-align: left; font-family: ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* 34 ký tự mỗi dòng, giới hạn của câu hỏi, phải vừa màn hình 360px. */
+pre { overflow-x: auto; padding: 0.75rem 0.5rem; background: var(--bg); border-radius: 8px; font-size: 0.8rem; }
+input, textarea { display: block; width: 100%; margin: 0.25rem 0 0.5rem; padding: 0.5rem; }
+input { min-height: 44px; }
+textarea { font-family: ui-monospace, monospace; }
+.account { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.account form { flex-basis: 100%; }
+.credentials { max-width: 360px; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.link { border-color: transparent; color: var(--muted); text-decoration: underline; }
 .result { margin-top: 1rem; padding: 0.75rem; border-left: 4px solid; border-radius: 4px; background: var(--bg); }
+.result p, .result pre { margin: 0.5rem 0 0; }
+.result pre { background: var(--panel); white-space: pre-wrap; overflow-wrap: anywhere; }
 .correct { border-color: var(--good); }
 .wrong { border-color: var(--bad); }
+.card-list details { flex-basis: 100%; min-width: 0; }
+.card-list meter { flex-basis: 100%; width: 100%; }
 [role="alert"] { color: var(--bad); }
+.battle { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.battle meter { display: block; width: 100%; }
+.battle p { margin: 0; }
+.boss-art { width: 80px; justify-self: center; fill: var(--muted); }
+.boss-art circle { fill: var(--bg); }

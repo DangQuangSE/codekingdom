@@ -1,0 +1,31 @@
+key = "py-functions-late-closure"
+skill = "python_functions"
+difficulty = "EASY"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+actions = []
+for n in range({{count}}):
+    actions.append(
+        {{function}}
+    )
+print([run() for run in actions])
+'''
+explanation = "Hàm tìm biến n lúc được gọi, khi vòng lặp đã xong, nên mọi hàm thấy giá trị cuối cùng. Viết n=n thì mỗi hàm giữ giá trị tại lúc nó được tạo."
+source = "https://docs.python.org/3/faq/programming.html"
+
+[[variants]]
+values = { count = 3, function = "lambda: n * 10" }
+
+[[variants]]
+values = { count = 3, function = "lambda n=n: n * 10" }
+
+[[variants]]
+values = { count = 4, function = "lambda value=n: n * 10" }
+distractors = ["[0, 10, 20, 30]", "[0, 20, 40, 60]", "[20, 20, 20]"]
+
+[[variants]]
+values = { count = 4, function = "lambda n=n: n * 10" }
+distractors = ["[30, 20, 10, 0]", "[30, 30, 30, 30]", "[20, 20, 20]"]
+
+[[variants]]
+values = { count = 2, function = "lambda: n * 10" }

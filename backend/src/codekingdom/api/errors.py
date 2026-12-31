@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from codekingdom.api.constants import DEFAULT_ERROR_STATUS, STATUS_BY_CODE
 from codekingdom.services.errors import GameError
 
 
@@ -19,7 +20,9 @@ def register_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(GameError)
     def handle_game_error(_: Request, error: GameError) -> JSONResponse:
-        return _response(409, error.code, error.message)
+        return _response(
+            STATUS_BY_CODE.get(error.code, DEFAULT_ERROR_STATUS), error.code, error.message
+        )
 
 
 def _response(status: int, code: str, message: str) -> JSONResponse:

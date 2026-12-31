@@ -1,0 +1,42 @@
+key = "sql-join-left-on"
+skill = "sql_join"
+difficulty = "MEDIUM"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH heroes(id, name) AS (
+  VALUES (1, 'An'), (2, 'Bo')
+), pets(owner, kind) AS (
+  VALUES
+    (1, 'cat'),
+    (1, 'dog'),
+    (2, 'cat')
+)
+SELECT name, kind
+FROM heroes
+LEFT JOIN pets
+  ON owner = id
+  AND {{condition}}
+ORDER BY name, kind;
+'''
+explanation = "Điều kiện trong ON chỉ quyết định dòng nào của pets được ghép. LEFT JOIN vẫn giữ mọi dòng của heroes, dòng không ghép được thì kind là NULL."
+source = "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+
+[[variants]]
+values = { condition = "kind = 'dog'" }
+distractors = ["An | dog\nNULL | NULL", "An | dog", "An | dog\nBo | cat"]
+
+[[variants]]
+values = { condition = "kind = 'cat'" }
+distractors = ["NULL | cat\nAn | cat", "An | dog\nBo | NULL", "An | NULL\nBo | NULL"]
+
+[[variants]]
+values = { condition = "kind = 'fox'" }
+distractors = ["An | dog\nBo | NULL", "An | cat\nBo | cat", "An | NULL\nBo | cat"]
+
+[[variants]]
+values = { condition = "name = 'Bo'" }
+distractors = ["Bo | cat", "Bo | cat\nBo | dog\nNULL | NULL", "Bo | cat\nAn | NULL"]
+
+[[variants]]
+values = { condition = "kind > 'cat' OR name = 'Bo'" }
+distractors = ["Bo | cat\nBo | dog\nAn | NULL", "An | NULL\nBo | NULL", "An | dog\nBo | NULL"]

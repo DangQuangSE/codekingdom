@@ -1,0 +1,36 @@
+key = "py-types-list-alias"
+skill = "python_types"
+difficulty = "EASY"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+first = [1, 2]
+second = first
+{{change}}
+print(first, second)
+'''
+explanation = "second = first không sao chép, hai tên cùng chỉ một danh sách. += và append sửa chính danh sách đó, còn first = ... gắn first vào một danh sách mới."
+source = "https://docs.python.org/3/faq/programming.html"
+
+[[variants]]
+values = { change = "first += [3]" }
+distractors = ["[1, 2, 3] [1, 2]", "[1, 2] [1, 2]", "[1, 2] [1, 2, 3]"]
+
+[[variants]]
+values = { change = "first = first + [3]" }
+distractors = ["[1, 2, 3] [1, 2, 3]", "[1, 2] [1, 2]", "[1, 2] [1, 2, 3]"]
+
+[[variants]]
+values = { change = "second.append(4)" }
+distractors = ["[1, 2] [1, 2, 4]", "[1, 2] [1, 2]", "[1, 2, 4] [1, 2]"]
+
+[[variants]]
+values = { change = "second = second[:]\nsecond.append(4)" }
+distractors = ["[1, 2, 4] [1, 2, 4]", "[1, 2] [1, 2]", "[1, 2, 4] [1, 2]"]
+
+[[variants]]
+values = { change = "first[0] = 9" }
+distractors = ["[9, 2] [1, 2]", "[1, 2] [1, 2]", "[1, 2] [9, 2]"]
+
+[[variants]]
+values = { change = "first = [9, 2]" }
+distractors = ["[9, 2] [9, 2]", "[1, 2] [1, 2]", "[1, 2] [9, 2]"]

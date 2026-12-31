@@ -1,11 +1,11 @@
 from pathlib import Path
 
 from codekingdom.api.export_openapi import render
-from codekingdom.api.schemas import QuestionOut
+from codekingdom.api.schemas.questions import QuestionOut
 
 
 def test_question_never_exposes_the_answer():
-    allowed = {"attempt_id", "skill", "kind", "difficulty", "prompt", "code", "options"}
+    allowed = {"attempt_id", "context", "skill", "kind", "difficulty", "prompt", "code", "options"}
     assert set(QuestionOut.model_fields) == allowed
 
 

@@ -1,0 +1,39 @@
+key = "py-iterators-lazy-body"
+skill = "python_iterators"
+difficulty = "MEDIUM"
+prompt = "Đoạn code này in ra gì?"
+code = '''
+def steps():
+    print("start")
+    yield 1
+    print("middle")
+    yield 2
+
+{{use}}
+print("end")
+'''
+explanation = "Gọi hàm generator chưa chạy dòng nào trong thân hàm. Mỗi lần next, thân hàm chạy tiếp đến yield kế tiếp rồi dừng lại."
+source = "https://docs.python.org/3/reference/expressions.html"
+
+[[variants]]
+values = { use = "steps()" }
+
+[[variants]]
+values = { use = "next(steps())" }
+distractors = ["end", "start\nmiddle\nend", "start\n1\nend"]
+
+[[variants]]
+values = { use = "list(steps())" }
+distractors = ["start\nmiddle\n2\nend", "start\nmiddle\n2\n1\nend", "end"]
+
+[[variants]]
+values = { use = "print(next(steps()))" }
+distractors = ["start\nend", "start", "1\nend"]
+
+[[variants]]
+values = { use = "next(steps())\nnext(steps())" }
+distractors = ["start\nmiddle\nstart\nmiddle\nend", "start\nstart", "end"]
+
+[[variants]]
+values = { use = "print(sum(steps()))" }
+distractors = ["start\nmiddle\n2\nend", "start\nmiddle\n0\nend", "end"]

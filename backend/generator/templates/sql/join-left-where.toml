@@ -1,0 +1,39 @@
+key = "sql-join-left-where"
+skill = "sql_join"
+difficulty = "HARD"
+prompt = "Câu truy vấn này trả về gì?"
+code = '''
+WITH heroes(id, name) AS (
+  VALUES
+    (1, 'An'),
+    (2, 'Bo'),
+    (3, 'Chi')
+), pets(owner, kind) AS (
+  VALUES (1, 'cat'), (2, 'dog')
+)
+SELECT name, kind
+FROM heroes
+LEFT JOIN pets ON owner = id
+WHERE {{condition}}
+ORDER BY name;
+'''
+explanation = "LEFT JOIN giữ Chi với kind là NULL, rồi WHERE mới lọc. So sánh với NULL không cho kết quả đúng, nên điều kiện trên cột của bảng phải thường làm mất các dòng không khớp."
+source = "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+
+[[variants]]
+values = { condition = "kind <> 'dog'" }
+
+[[variants]]
+values = { condition = "kind IS NULL" }
+
+[[variants]]
+values = { condition = "kind = 'dog' OR kind IS NULL" }
+distractors = ["An | NULL\nBo | dog\nChi | NULL", "An | NULL\nBo | dog", "An | NULL\nBo | dog\nChi | dog"]
+
+[[variants]]
+values = { condition = "name <> 'An'" }
+distractors = ["Bo | dog\nChi | cat", "Bo | NULL\nChi | NULL", "An | cat"]
+
+[[variants]]
+values = { condition = "kind LIKE '%'" }
+distractors = ["An | cat\nBo | dog\nChi | NULL", "An | cat\nAn | dog\nBo | dog\nChi | NULL", "Bo | dog\nAn | cat"]
